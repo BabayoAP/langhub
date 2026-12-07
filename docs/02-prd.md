@@ -1,0 +1,127 @@
+# LangHub: PRD
+_v1 · 2026-12-07 · Source: 01-brief.md · Status: approved 2026-12-07_
+
+## 1. Problem & value
+**Problem:** A self-taught Mandarin/Japanese learner needs separate tools for script drills, SRS flashcards, grammar and reading, and those tools don't share vocabulary or progress. Today they switch between Duolingo, Anki and readers, and streak mechanics punish missed days.
+**Value proposition:** LangHub lets a learner do the whole daily loop (script → review → sentence → read) for Chinese or Japanese in one app, where every word met in reading or script practice feeds one SRS deck.
+**Success looks like:**
+- The user does a daily session 5+ days/week for a month without opening another app.
+- A new language (Korean) can be added as a content pack plus one config file, with no core code changes.
+- MVP live (deployed URL) within ~2 weeks.
+
+## 2. Users
+- **Primary:** the user: beginner→intermediate in Mandarin (priority 1) and Japanese (priority 2), studying on a laptop or phone browser.
+- **Secondary (later):** other self-taught CJK learners, if it becomes a product.
+
+## 3. Features
+### MVP (max 7)
+| ID | Feature | Acceptance criterion | Source |
+|---|---|---|---|
+| F1 | **Dashboard + Today session**: language toggle (zh/ja), daily XP goal ring, gentle streak with freeze days, module nav, one "Start today" button that chains due reviews + a script lesson + a reading | Given a fresh browser, when I open the app and press Start today, then I get a mixed session and the goal ring fills; switching language swaps all content and progress | stated (+ streak freeze inferred) |
+| F2 | **Japanese script trainer**: Hiragana / Katakana / Kanji tabs; character grid with mastery shading; tap-to-match, audio-to-character, stroke-order animation + "write it" quiz, radical breakdown for kanji; furigana toggle | Given the Hiragana tab, when I finish a lesson of 5 kana, then their mastery updates on the grid and I can replay stroke order for each | stated |
+| F3 | **Mandarin script & tone trainer**: Pinyin chart (initials × finals with audio), tone drills (hear → pick tone 1–4 + neutral, tone pairs), Hanzi recognition with stroke order + radicals; Simplified/Traditional toggle | Given the Tones tab, when I hear a syllable and pick a tone, then I get instant feedback with the tone contour drawn, and the toggle switches every Hanzi on screen | stated |
+| F4 | **Unified vocab SRS** (FSRS scheduling): one deck per language; cards show word, reading (pinyin/furigana), meaning, example sentence, audio; any word can be added from F2/F5/F6 | Given 20 seeded cards, when I review and grade them, then next-due dates follow FSRS and the dashboard "due" count drops | stated (FSRS inferred) |
+| F5 | **Sentence builder / grammar in context**: short grammar points (e.g. 了, 是…的, は vs が, て-form) each with an explanation + tap-the-tiles-in-order exercises and translate-choice | Given a grammar point, when I order the tiles correctly, then I get the sentence read aloud and the point's progress increases | stated |
+| F6 | **Graded reader**: short beginner/intermediate passages per language; tap a word for reading + meaning + "add to SRS"; furigana / pinyin toggle; read-aloud | Given a passage, when I tap a word and add it, then it appears as a new card in F4 | stated |
+| F7 | **Language-pack architecture + local persistence**: each language = a pack (scripts, vocab, grammar, readings, locale/TTS config) registered in one place; progress in localStorage behind a storage interface; JSON export/import | Given a stub `ko` pack with 5 items, when I register it, then it appears in the toggle and F4/F6 work for it with no core changes | stated (export inferred) |
+
+### Nice-to-have
+- Handwriting input check for characters (draw and get graded), beyond the stroke-order quiz
+- Listening-only mode / shadowing with mic recording
+- PWA install + offline
+- Dark mode
+- Pitch-accent marks for Japanese
+
+### Later / not now
+- Korean pack (Hangul trainer) as the first proof of F7 beyond the stub
+- Accounts + cloud sync (Supabase or similar), multi-device
+- Import your own text / Anki decks; full dictionary lookup on arbitrary text (CC-CEDICT, JMdict)
+- AI tutor / conversation practice, speech scoring
+- Leaderboards / social
+
+### Non-goals
+- Korean content in the MVP (only the stub pack that proves F7)
+- Punitive mechanics: no hearts/lives that block learning, no streak loss without a freeze buffer
+
+## 4. Technical approach
+- **Stack (suggested):** Vite + React + TypeScript + Tailwind, deployed as a static site (Vercel). Fastest path to a usable MVP and matches CRUX/Slipwave; the storage interface keeps a later move to a backend (or to Next.js) cheap.
+- **Architecture sketch:**
+  ```
+  UI modules (Dashboard, Script, SRS, Grammar, Reader)
+        │ use
+  Core engines (session builder, FSRS scheduler, exercise generators, TTS service)
+        │ read                         │ write
+  Language packs (/packs/zh, /packs/ja, /packs/ko-stub)    Storage adapter (localStorage → later API)
+  ```
+- **Data:** `LanguagePack {id, locale, ttsLang, scripts[], vocab[], grammar[], readings[], features{tones?, furigana?, variants?}}`; `Progress {lang, cards: FSRS state per vocab id, charMastery, grammarProgress, xpByDay, streak}`. All local; packs are static JSON/TS.
+- **External dependencies:** browser Web Speech API for audio (free; voice quality depends on OS); stroke-order data and an SRS library to be chosen in the audit. No paid services.
+
+## 5. Edge cases & risks
+| Risk / edge case | Impact | Mitigation or spike |
+|---|---|---|
+| Browser TTS lacks a zh-CN or ja-JP voice on some machines, or reads single tones wrongly | Audio exercises (F2, F3) break | **Spike 1:** test `speechSynthesis` voices on Windows Chrome/Edge + phone; fallback = pre-recorded tone audio for the ~400 pinyin syllables if a free-licensed set exists |
+| Stroke-order data licenses (likely share-alike / LGPL-style) | Matters if sold | Audit flags it; keep data in a separate, attributable package |
+| Japanese kanji stroke order needs different data from Chinese hanzi (same character, different strokes) | Wrong stroke order taught | Use a Japanese-specific source for ja; test 5 differing characters (e.g. 必, 右) |
+| Hand-authoring enough content is slow | MVP delayed | Seed small: ~46+46 kana, 50 kanji, 100 hanzi, 150 vocab/lang, 6 grammar points, 4 readings/lang; packs grow later |
+| localStorage wiped / 5 MB limit | Progress lost | JSON export/import (F7); store progress only, not content |
+| Simplified/Traditional mapping is not 1:1 | Wrong characters shown | Store both forms per item in content instead of converting at runtime |
+
+## 6. Assumptions to confirm
+- [ ] Stack = Vite + React + TS + Tailwind (you left the stack question open; Next.js is the alternative if accounts come soon)
+- [ ] Core action = one daily "Today" session that chains the modules
+- [ ] Audio = free browser TTS for the MVP, not recorded audio
+- [ ] Scheduler = FSRS (not SM-2)
+- [ ] Streak = gentle, with freeze days; no hearts/lives
+- [ ] Might be sold later → share-alike/copyleft data gets flagged in the audit
+- [ ] MVP content volume as listed in the risks table is enough
+- [ ] Korean ships only as a stub pack in the MVP
+
+## 7. Open questions
+- Recorded audio worth paying for later?
+- Mobile: is a responsive web/PWA enough, or is a native app planned?
+
+<!-- Stage 4 appends "## 8. Build Acceleration" below this line -->
+
+## 8. Build Acceleration
+_From 03-audit.md, checked 2026-12-07. License flags are not legal advice._
+
+### Verdict: Build
+Apps exist that cover one language well (Chinese Guru, ChineseSkill for zh; Tenjin for ja) or one mode across both (LingQ's reader). None found combines Duolingo-style script + tone trainers, one SRS deck fed from every module, and reading for both Chinese and Japanese on the web. That combination, plus non-punitive streaks and context-first cards (word + sentence + audio), is the gap. All core libraries are MIT; only the stroke-order *data* carries share-alike/LGPL-style terms.
+
+### Direct competitors
+| Product | Pricing | Does that we won't | We do that it doesn't |
+|---|---|---|---|
+| LingQ | subscription | Huge imported-content library, many languages | Script + tone trainers, Duolingo-style lessons |
+| Chinese Guru | free + IAP | Native iPad handwriting polish, HSK courses | Japanese, web, one cross-module deck |
+| Tenjin Reader | — | Japanese text import + parsing | Chinese + tones |
+| ChineseSkill | free + IAP | AI tutor, full course | Japanese, reader |
+| Duolingo | free + Super | Huge course content, social | SRS with real scheduling, reading in context, no-hearts learning |
+
+### Reusable assets
+| Feature | Asset | Mode | License | Health | Notes |
+|---|---|---|---|---|---|
+| F1 | build: commodity | — | — | — | React + Tailwind |
+| F2 | [KanjiVG](https://github.com/KanjiVG/kanjivg) subset | fork/copy (build script) | ⚠ CC BY-SA 3.0 | active | Japanese stroke order for kana + kanji; credit in About |
+| F2 | [wanakana](https://www.npmjs.com/package/wanakana) | dependency | MIT · permissive | active | romaji ↔ kana |
+| F3 | [hanzi-writer](https://github.com/chanind/hanzi-writer) | dependency | MIT · permissive | slowing | animation + writing quiz |
+| F3 | hanzi-writer-data via CDN | service | ⚠ Arphic PL + LGPL | stale | loaded at runtime from jsDelivr; credit in About |
+| F4 | [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) | dependency | MIT · permissive | active | |
+| F5 | build: commodity | — | — | — | |
+| F6 | build: commodity | — | — | — | hand-annotated content; pinyin-pro / kuroshiro later for user text |
+| F7 | build: commodity | — | — | — | storage adapter over localStorage |
+
+**License warnings:**
+- KanjiVG (CC BY-SA 3.0): attribution required; the derived stroke JSON must stay under CC BY-SA. Keep it in its own file under `src/packs/ja/strokes/` with a LICENSE note. Fine for a sold app, as long as that data file stays share-alike.
+- hanzi-writer-data (Arphic PL + LGPL): served unmodified from a CDN, with attribution. Check again before bundling it into a paid build.
+
+### Implementation roadmap
+1. **Spike: audio + stroke data** (F2, F3) · done when zh-CN/ja-JP voices are detected (with a visible fallback when missing), hanzi-writer animates 你, and a KanjiVG kana animates.
+2. **Scaffold Vite + React + TS + Tailwind** · done when `npm run build` + `npm test` (vitest) pass.
+3. **F7 pack registry + storage adapter** · done when zh, ja and the ko stub register and progress survives a reload.
+4. **F4 SRS via ts-fsrs** · done when seeded cards schedule and the due count drops.
+5. **F1 dashboard + Today session** · done when Start today chains reviews + lesson + reading and fills the goal ring.
+6. **F2 Japanese script trainer** · done when the acceptance criterion holds.
+7. **F3 Mandarin script + tone trainer** · done when the acceptance criterion holds.
+8. **F5 sentence builder** · done when the acceptance criterion holds.
+9. **F6 reader** · done when a tapped word becomes an F4 card.
+10. **Polish + deploy** · done when it's live and used 5 days in a row.

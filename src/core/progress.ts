@@ -1,0 +1,124 @@
+// Progress state + pure update helpers. Persisted through a StorageAdapter.
+
+export interface StoredCard {
+  due: string
+  stability: number
+  difficulty: number
+  elapsed_days: number
+  scheduled_days: number
+  learning_steps: number
+  reps: number
+  lapses: number
+  state: number
+  last_review?: string
+}
+
+export interface LangProgress {
+  /** SRS cards keyed by vocab id (plain word). */
+  cards: Record<string, StoredCard>
+  /** Mastery 0–5 per character id. */
+  chars: Record<string, number>
+  /** Exercises completed per grammar point. */
+  grammar: Record<string, number>
+  readingsDone: string[]
+  /** Day (YYYY-MM-DD) → new cards added, for the daily new-card cap. */
+  newByDay: Record<string, number>
+}
+
+export interface Settings {
+  activeLang: string
+  dailyGoal: number
+  showReadings: boolean
+  /** Use the variant script (Traditional) where the pack has one. */
+  useVariant: boolean
+  newPerDay: number
+  speechRate: number
+}
+
+export interface Streak {
+  count: number
+  best: number
+  lastDay: string | null
+  freezes: number
+}
+
+export interface Progress {
+  version: 1
+  settings: Settings
+  langs: Record<string, LangProgress>
+  xpByDay: Record<string, number>
+  streak: Streak
+}
+
+export const MAX_FREEZES = 2
+
+export function emptyLang(): LangProgress {
+  return { cards: {}, chars: {}, grammar: {}, readingsDone: [], newByDay: {} }
+}
+
+export function initialProgress(activeLang = 'zh'): Progress {
+  return {
+    version: 1,
+    settings: { activeLang, dailyGoal: 50, showReadings: true, useVariant: false, newPerDay: 8, speechRate: 0.85 },
+    langs: {},
+    xpByDay: {},
+    streak: { count: 0, best: 0, lastDay: null, freezes: 1 },
+  }
+}
+
+export function dayKey(d: Date = new Date()): string {
+  const y = d.getFullYear()
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${y}-${m}-${day}`
+}
+
+export function daysBetween(a: string, b: string): number {
+  const da = new Date(a + 'T00:00:00')
+  const db = new Date(b + 'T00:00:00')
+  return Math.round((db.getTime() - da.getTime()) / 86400000)
+}
+
+/** Streak after studying on `today`. Missed days are covered by freezes when possible;
+ *  a freeze is earned every 7 streak days (max MAX_FREEZES). Never punishes beyond a reset. */
+export function bumpStreak(s: Streak, today: string): Streak {
+  if (s.lastDay === today) return s
+  let { count, freezes } = s
+  if (s.lastDay === null) count = 1
+  else {
+    const gap = daysBetween(s.lastDay, today)
+    const missed = gap - 1
+    if (gap <= 0) return s
+    if (missed === 0) count += 1
+    else if (missed <= freezes) {
+      freezes -= missed
+      count += 1
+    } else count = 1
+  }
+  if (count > 0 && count % 7 === 0) freezes = Math.min(MAX_FREEZES, freezes + 1)
+  return { count, best: Math.max(s.best, count), lastDay: today, freezes }
+}
+
+/** What the streak shows today without studying (a lapsed streak shows 0). */
+export function visibleStreak(s: Streak, today: string): number {
+  if (!s.lastDay) return 0
+  const missed = daysBetween(s.lastDay, today) - 1
+  return missed <= s.freezes ? s.count : 0
+}
+
+export function addXp(p: Progress, amount: number, now = new Date()): Progress {
+  const today = dayKey(now)
+  return {
+    ...p,
+    xpByDay: { ...p.xpByDay, [today]: (p.xpByDay[today] ?? 0) + amount },
+    streak: bumpStreak(p.streak, today),
+  }
+}
+
+export function langOf(p: Progress, lang: string): LangProgress {
+  return p.langs[lang] ?? emptyLang()
+}
+
+export function withLang(p: Progress, lang: string, fn: (l: LangProgress) => LangProgress): Progress {
+  return { ...p, langs: { ...p.langs, [lang]: fn(langOf(p, lang)) } }
+}

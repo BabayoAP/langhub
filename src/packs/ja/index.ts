@@ -1,0 +1,51 @@
+import { toRomaji } from 'wanakana'
+import type { LanguagePack } from '../../core/types'
+import { GLOSSARY, GRAMMAR, READINGS, VOCAB } from './content'
+import { kanaGrid, kanaRows } from './kana'
+import { KANJI } from './kanji'
+
+const kanaSet = (kind: 'hiragana' | 'katakana') => {
+  const rows = kanaRows(kind)
+  const prefix = kind === 'hiragana' ? 'h-' : 'k-'
+  return {
+    id: kind,
+    name: kind === 'hiragana' ? 'Hiragana' : 'Katakana',
+    badge: kind === 'hiragana' ? 'あ' : 'ア',
+    description:
+      kind === 'hiragana'
+        ? 'The core Japanese syllabary, used for grammar endings and native words. Learn it first.'
+        : 'The same sounds in an angular script, used for foreign words like コーヒー (coffee).',
+    quiz: 'reading' as const,
+    lessonSize: 5,
+    items: rows.map((r) => ({ id: prefix + r.id, char: r.char, reading: r.romaji })),
+    layout: kanaGrid().map((row) => row.map((id) => (id ? prefix + id : null))),
+  }
+}
+
+export const ja: LanguagePack = {
+  id: 'ja',
+  name: 'Japanese',
+  native: '日本語',
+  badge: '日',
+  locale: 'ja-JP',
+  readingLabel: 'Furigana',
+  romanize: (r) => toRomaji(r),
+  scripts: [
+    kanaSet('hiragana'),
+    kanaSet('katakana'),
+    {
+      id: 'kanji', name: 'Kanji', badge: '字', quiz: 'meaning', lessonSize: 4,
+      description: 'Characters borrowed from Chinese, each with a meaning. Readings are listed as on-yomi (katakana) · kun-yomi (hiragana).',
+      items: KANJI,
+    },
+  ],
+  strokes: { type: 'svg', load: () => import('./strokes.json').then((m) => m.default as Record<string, string[]>) },
+  vocab: VOCAB,
+  glossary: GLOSSARY,
+  grammar: GRAMMAR,
+  readings: READINGS,
+  credits: [
+    'Stroke order: KanjiVG by Ulrich Apel and contributors, CC BY-SA 3.0 (kanjivg.tagaini.net).',
+    'Romaji: WanaKana (MIT).',
+  ],
+}

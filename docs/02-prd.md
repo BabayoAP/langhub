@@ -25,8 +25,10 @@ _v1 · 2026-12-07 · Source: 01-brief.md · Status: approved 2026-12-07_
 | F6 | **Graded reader**: short beginner/intermediate passages per language; tap a word for reading + meaning + "add to SRS"; furigana / pinyin toggle; read-aloud | Given a passage, when I tap a word and add it, then it appears as a new card in F4 | stated |
 | F7 | **Language-pack architecture + local persistence**: each language = a pack (scripts, vocab, grammar, readings, locale/TTS config) registered in one place; progress in localStorage behind a storage interface; JSON export/import | Given a stub `ko` pack with 5 items, when I register it, then it appears in the toggle and F4/F6 work for it with no core changes | stated (export inferred) |
 
-### Next milestone (M2): proposed
-_Proposed by /away 2026-12-07, needs review. MVP F1–F7 is built, so these form the next milestone. Each answers a learner complaint from the 03-audit.md research._
+### Next milestone (M2)
+_Proposed by /away 2026-12-07. **F9–F12 approved by the user 2026-12-08 and built on branch `m2`**; F8 not chosen (grammar v2's typed drills cover part of it). Each answers a learner complaint from the 03-audit.md research._
+
+Build notes (2026-12-08): F11 splits words with the browser's `Intl.Segmenter` plus a dictionary longest-match (no kuromoji/kuroshiro, ~12 MB saved) and a small Japanese deinflector; readings come from the dictionaries (CC-CEDICT, JMdict common words, both CC BY-SA 4.0), built by `npm run fetch:dict`. F12 uses a build-generated service worker (no plugin); the dictionaries are cached on first use, not at install.
 
 | ID | Feature | Problem → value | Acceptance criterion |
 |---|---|---|---|

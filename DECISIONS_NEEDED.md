@@ -9,12 +9,6 @@ _Write your answer under each entry, then run /away again (or ask Claude). Answe
 **What I did meanwhile:** nothing. Branch pushed to GitHub. To try it: `npm install && npm run dev`.
 **Your answer:**
 
-### D2 · Approve the proposed M2 (F8–F12)? · important
-**Context:** `docs/02-prd.md` now has "Next milestone (M2): proposed": production drills (typing answers), listening mode, review load guard, bring-your-own-text, offline PWA. Each comes from a learner complaint in the research.
-**Options:** (a) approve all (b) approve some (list the IDs) (c) swap in Korean (see BACKLOG) first
-**What I did meanwhile:** nothing built; they're marked "needs review".
-**Your answer:**
-
 ### D3 · Get the content checked by a native speaker? · when you get to it
 **Context:** All Chinese/Japanese content (≈115 words per language, 41 grammar points with example sentences and "common mistakes" since grammar v2, 8 stories, tone pairs, character breakdowns) was written by Claude. Tests check structure (every word resolves, readings present), not accuracy. Mnemonic "parts" are simplified folk breakdowns, not etymology.
 **Options:** (a) ask a teacher/native speaker to skim `src/packs/zh/content.ts`, `src/packs/ja/content.ts` (b) trust it and fix as you spot issues
@@ -27,10 +21,16 @@ _Write your answer under each entry, then run /away again (or ask Claude). Answe
 **What I did meanwhile:** TTS with a "no voice" warning and a speed slider (default 0.85×).
 **Your answer:**
 
+## Resolved
+
+### D2 · Approve the proposed M2 (F8–F12)? · important
+**Context:** `docs/02-prd.md` now has "Next milestone (M2): proposed": production drills (typing answers), listening mode, review load guard, bring-your-own-text, offline PWA. Each comes from a learner complaint in the research.
+**Options:** (a) approve all (b) approve some (list the IDs) (c) swap in Korean (see BACKLOG) first
+**What I did meanwhile:** nothing built; they're marked "needs review".
+**Your answer:** (b) F9, F10, F11, F12 (2026-12-08). **Applied:** all four built on branch `m2`; F8 left out.
+
 ### D5 · Dictionary data license for "bring your own text" (F11) · when you get to it
 **Context:** Looking up arbitrary text needs CC-CEDICT / JMdict, both CC BY-SA (share-alike). That's fine for personal use; if sold, the dictionary data (not your code) must stay share-alike, with attribution.
 **Options:** (a) OK, use them (b) only hand-made content for now
 **What I did meanwhile:** nothing; F11 is only proposed.
-**Your answer:**
-
-## Resolved
+**Your answer:** Implied by approving F11 (2026-12-08). **Applied:** CC-CEDICT + JMdict (common words) bundled as `public/dict/*.tsv`, credited in Settings → About and under each pasted text. If LangHub is ever sold, those two files stay CC BY-SA; the app code does not.

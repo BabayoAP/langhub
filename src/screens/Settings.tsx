@@ -59,6 +59,15 @@ export function Settings() {
             className="w-20 rounded-xl border-2 border-line px-3 py-2 font-bold"
           />
         </Row>
+        <Row label="Appearance" hint="Dark mode is easier on the eyes at night. Auto follows your device.">
+          <div className="flex gap-2">
+            {(['system', 'light', 'dark'] as const).map((t) => (
+              <button key={t} onClick={() => set('theme', t)} className={`choice py-2 ${p.settings.theme === t ? 'sel' : ''}`}>
+                {t === 'system' ? 'Auto' : t === 'light' ? 'Light' : 'Dark'}
+              </button>
+            ))}
+          </div>
+        </Row>
         <Row label={`Show ${pack.readingLabel.toLowerCase()}`} hint="Reading aids above characters. Turn off to test yourself.">
           <Toggle on={p.settings.showReadings} set={(v) => set('showReadings', v)} />
         </Row>
@@ -141,7 +150,7 @@ function Toggle({ on, set }: { on: boolean; set: (v: boolean) => void }) {
       role="switch" aria-checked={on} onClick={() => set(!on)}
       className={`relative h-8 w-14 rounded-full transition-colors ${on ? 'bg-brand-500' : 'bg-gray-300'}`}
     >
-      <span className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all ${on ? 'left-7' : 'left-1'}`} />
+      <span className={`absolute top-1 h-6 w-6 rounded-full bg-surface shadow transition-all ${on ? 'left-7' : 'left-1'}`} />
     </button>
   )
 }

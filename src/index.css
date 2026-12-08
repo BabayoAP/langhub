@@ -12,6 +12,7 @@
   --color-ink: #1f2937;
   --color-mute: #6b7280;
   --color-line: #e5e7eb;
+  --color-surface: #ffffff;
 }
 
 /* CJK text: the lang attribute picks the right glyph forms; these are fallbacks. */
@@ -22,6 +23,48 @@
 
 html { background: #f8faf9; color: var(--color-ink); -webkit-tap-highlight-color: transparent; }
 body { margin: 0; font-family: var(--font-sans); }
+
+/* Dark mode: `dark` class on <html> (set from Settings → Appearance, default = device).
+   Neutrals and light tints swap through the theme variables; dark text shades are
+   overridden by class so the 3D button edges keep their dark colour. */
+html.dark {
+  color-scheme: dark;
+  background: #111815;
+  --color-surface: #1a2320;
+  --color-ink: #e6ece9;
+  --color-mute: #9aa8a1;
+  --color-line: #2e3a35;
+  --color-gray-50: #1f2925;
+  --color-gray-100: #25302b;
+  --color-gray-200: #2e3a35;
+  --color-gray-300: #3b4842;
+  --color-gray-400: #7c8a84;
+  --color-brand-50: #0f2a20;
+  --color-brand-100: #123528;
+  --color-brand-200: #17463a;
+  --color-sky-50: #0d2433;
+  --color-sky-100: #10304a;
+  --color-sky-200: #153d5c;
+  --color-amber-50: #2a2110;
+  --color-amber-100: #3a2c12;
+  --color-amber-200: #4d3a15;
+  --color-rose-50: #2e1519;
+  --color-rose-100: #3d1a20;
+  --color-violet-100: #2a1f45;
+}
+html.dark .text-brand-700, html.dark .text-brand-700\/80, html.dark .choice.good { color: #6ee7b7; }
+html.dark .text-brand-600 { color: #34d399; }
+html.dark .text-sky-700, html.dark .choice.sel { color: #7dd3fc; }
+html.dark .text-sky-600 { color: #38bdf8; }
+html.dark .text-rose-600, html.dark .choice.bad { color: #fb7185; }
+html.dark .text-amber-700 { color: #fcd34d; }
+html.dark .text-amber-800 { color: #fde68a; }
+html.dark .text-amber-900 { color: #fef3c7; }
+html.dark .text-violet-700 { color: #c4b5fd; }
+html.dark .bg-ink { background: #2e3a35; }
+/* Stroke-order panels stay on white paper (their stroke colours are fixed). */
+.paper { background: #fff; border-radius: 1rem; }
+html.dark .paper { --color-gray-200: #e5e7eb; }
 
 ruby rt { font-size: 0.5em; color: var(--color-mute); font-weight: 700; }
 .hide-rt rt { visibility: hidden; }
@@ -34,13 +77,13 @@ ruby rt { font-size: 0.5em; color: var(--color-mute); font-weight: 700; }
 .btn:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
 .btn:disabled { @apply opacity-50 cursor-not-allowed; }
 .btn-primary { @apply bg-brand-500 text-white border-brand-700 hover:bg-brand-400; }
-.btn-ghost { @apply bg-white text-ink border-2 border-line hover:bg-gray-50; border-bottom-width: 4px; }
+.btn-ghost { @apply bg-surface text-ink border-2 border-line hover:bg-gray-50; border-bottom-width: 4px; }
 .btn-danger { @apply bg-rose-500 text-white border-rose-700; }
 .btn-sky { @apply bg-sky-500 text-white border-sky-700 hover:bg-sky-400; }
 
-.card { @apply rounded-3xl border-2 border-line bg-white; }
+.card { @apply rounded-3xl border-2 border-line bg-surface; }
 .choice {
-  @apply rounded-2xl border-2 border-line bg-white px-4 py-3 font-bold transition-colors select-none;
+  @apply rounded-2xl border-2 border-line bg-surface px-4 py-3 font-bold transition-colors select-none;
   border-bottom-width: 4px;
 }
 .choice:hover:not(:disabled) { @apply bg-gray-50; }

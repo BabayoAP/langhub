@@ -128,7 +128,7 @@ export function Review() {
         <Word t={v.w} readings={false} className="text-6xl font-bold" />
         {flipped ? <CardBack v={v} /> : <div className="font-bold text-mute">Recall the reading and meaning, then flip.</div>}
       </div>
-      <div className="fixed inset-x-0 bottom-0 border-t-2 border-line bg-white">
+      <div className="fixed inset-x-0 bottom-0 border-t-2 border-line bg-surface">
         <div className="mx-auto max-w-3xl px-4 py-4">
           {!flipped ? (
             <button className="btn btn-sky w-full" onClick={() => setFlipped(true)}>Show answer (space)</button>
@@ -214,7 +214,7 @@ export function Learn() {
         </div>
         <CardBack v={v} />
       </div>
-      <div className="fixed inset-x-0 bottom-0 border-t-2 border-line bg-white">
+      <div className="fixed inset-x-0 bottom-0 border-t-2 border-line bg-surface">
         <div className="mx-auto grid max-w-3xl grid-cols-2 gap-3 px-4 py-4">
           <button className="btn btn-ghost" onClick={() => add(true)}>I know this</button>
           <button className="btn btn-primary" onClick={() => add(false)} autoFocus>Add to deck</button>
@@ -244,7 +244,7 @@ export function Words() {
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder="Search word, reading or meaning"
-        className="mb-4 w-full rounded-2xl border-2 border-line bg-white px-4 py-3 font-bold outline-none focus:border-sky-300"
+        className="mb-4 w-full rounded-2xl border-2 border-line bg-surface px-4 py-3 font-bold outline-none focus:border-sky-300"
       />
       {leeches > 0 && (
         <button onClick={() => setLeechOnly((x) => !x)} className={`choice mb-4 py-2 text-sm ${leechOnly ? 'sel' : ''}`} title={`Forgotten ${LEECH_LAPSES}+ times`}>

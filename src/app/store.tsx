@@ -3,6 +3,7 @@ import { addXp, dayKey, initialProgress, langOf, withLang, type LangProgress, ty
 import { localStorageAdapter, type StorageAdapter } from '../core/storage'
 import { parseToken, variantText, type Token } from '../core/tokens'
 import type { LanguagePack } from '../core/types'
+import { resolveTheme, THEME_COLOR } from '../core/theme'
 import { speak } from '../core/tts'
 import { getPack } from '../packs'
 
@@ -28,6 +29,20 @@ export function AppProvider({ children, storage = localStorageAdapter }: { child
   const [p, setP] = useState<Progress>(() => storage.load() ?? initialProgress())
   const [toast, setToast] = useState<string | null>(null)
   useEffect(() => storage.save(p), [p, storage])
+
+  // Colour scheme: class on <html> drives the dark palette in index.css.
+  const themePref = p.settings.theme
+  useEffect(() => {
+    const mq = window.matchMedia?.('(prefers-color-scheme: dark)')
+    const apply = () => {
+      const t = resolveTheme(themePref, !!mq?.matches)
+      document.documentElement.classList.toggle('dark', t === 'dark')
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[t])
+    }
+    apply()
+    mq?.addEventListener?.('change', apply)
+    return () => mq?.removeEventListener?.('change', apply)
+  }, [themePref])
 
   const pack = getPack(p.settings.activeLang)
   const setProgress = useCallback((fn: (p: Progress) => Progress) => setP(fn), [])

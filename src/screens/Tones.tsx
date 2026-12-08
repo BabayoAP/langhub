@@ -24,7 +24,7 @@ export function Contour({ contour, n, w = 64, h = 48 }: { contour: number[]; n: 
   return (
     <svg width={w} height={h}>
       {[1, 2, 3, 4, 5].map((v) => (
-        <line key={v} x1={0} x2={w} y1={y(v)} y2={y(v)} stroke="#f3f4f6" />
+        <line key={v} x1={0} x2={w} y1={y(v)} y2={y(v)} style={{ stroke: 'var(--color-gray-100)' }} />
       ))}
       <polyline points={pts} fill="none" stroke={TONE_COLORS[n]} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
     </svg>

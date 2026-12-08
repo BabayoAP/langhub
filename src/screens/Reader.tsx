@@ -246,7 +246,7 @@ export function ReaderView({ id, story, mine }: { id: string; story?: Reading; m
               {listen && !heard[k] ? (
                 <button
                   onClick={() => setHeard((h) => ({ ...h, [k]: true }))}
-                  className="mt-1 w-full rounded-2xl border-2 border-dashed border-line px-4 py-3 text-left font-extrabold text-mute hover:bg-white"
+                  className="mt-1 w-full rounded-2xl border-2 border-dashed border-line px-4 py-3 text-left font-extrabold text-mute hover:bg-surface"
                 >
                   Line {k + 1}: play it, then tap to reveal
                 </button>
@@ -261,7 +261,7 @@ export function ReaderView({ id, story, mine }: { id: string; story?: Reading; m
               <AudioButton size="sm" text={plain(l.s)} />
               {l.en && <button
                 onClick={() => setShowEn((s) => ({ ...s, [k]: !s[k] }))}
-                className="h-8 rounded-xl border-2 border-line px-2 text-xs font-extrabold text-mute hover:bg-white"
+                className="h-8 rounded-xl border-2 border-line px-2 text-xs font-extrabold text-mute hover:bg-surface"
                 aria-label="Show translation"
               >
                 EN

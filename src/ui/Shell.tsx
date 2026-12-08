@@ -54,7 +54,7 @@ export function LangSwitcher() {
     <div className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-2 rounded-2xl border-2 border-line bg-white px-3 py-1.5 font-extrabold hover:bg-gray-50"
+        className="flex items-center gap-2 rounded-2xl border-2 border-line bg-surface px-3 py-1.5 font-extrabold hover:bg-gray-50"
         aria-label="Switch language"
       >
         <span lang={pack.locale} className="text-xl">{pack.badge}</span>
@@ -62,7 +62,7 @@ export function LangSwitcher() {
         <span className="text-mute">▾</span>
       </button>
       {open && (
-        <div className="pop absolute left-0 z-30 mt-2 w-56 rounded-2xl border-2 border-line bg-white p-2 shadow-lg">
+        <div className="pop absolute left-0 z-30 mt-2 w-56 rounded-2xl border-2 border-line bg-surface p-2 shadow-lg">
           {PACKS.map((pk) => (
             <button
               key={pk.id}
@@ -105,7 +105,7 @@ export function Shell({ route, children }: { route: string[]; children: ReactNod
   const current = '/' + (route[0] ?? '')
   return (
     <div className="min-h-screen pb-24 md:pb-8 md:pl-60">
-      <aside className="fixed inset-y-0 left-0 z-10 hidden w-60 flex-col gap-1 border-r-2 border-line bg-white px-4 py-6 md:flex">
+      <aside className="fixed inset-y-0 left-0 z-10 hidden w-60 flex-col gap-1 border-r-2 border-line bg-surface px-4 py-6 md:flex">
         <a href="#/" className="mb-5 px-3 text-3xl font-black tracking-tight text-brand-500">langhub</a>
         {sections.map((sec) => (
           <div key={sec.title} className="mb-3">
@@ -134,7 +134,7 @@ export function Shell({ route, children }: { route: string[]; children: ReactNod
         </a>
       </aside>
 
-      <header className="sticky top-0 z-10 border-b-2 border-line bg-white/90 backdrop-blur">
+      <header className="sticky top-0 z-10 border-b-2 border-line bg-surface/90 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-2.5">
           <LangSwitcher />
           <div className="flex items-center gap-3">
@@ -146,7 +146,7 @@ export function Shell({ route, children }: { route: string[]; children: ReactNod
 
       <main className="mx-auto max-w-3xl px-4 py-6">{children}</main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-10 flex justify-around border-t-2 border-line bg-white py-1.5 md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-10 flex justify-around border-t-2 border-line bg-surface py-1.5 md:hidden">
         {MOBILE_NAV.map((it) => (
           <a
             key={it.path}
@@ -170,7 +170,7 @@ export function Shell({ route, children }: { route: string[]; children: ReactNod
 export function Focus({ progress, onClose, children }: { progress: number; onClose: () => void; children: ReactNode }) {
   const { toast } = useApp()
   return (
-    <div className="min-h-screen bg-white pb-40">
+    <div className="min-h-screen bg-surface pb-40">
       <div className="mx-auto flex max-w-3xl items-center gap-4 px-4 pt-6">
         <button onClick={onClose} className="text-2xl font-black text-gray-400 hover:text-ink" aria-label="Close">✕</button>
         <div className="flex-1">

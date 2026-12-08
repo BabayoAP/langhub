@@ -100,7 +100,7 @@ export function Ring({ value, size = 120, stroke = 12, children, color = '#10b98
   return (
     <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="#e5e7eb" strokeWidth={stroke} fill="none" />
+        <circle cx={size / 2} cy={size / 2} r={r} style={{ stroke: 'var(--color-line)' }} strokeWidth={stroke} fill="none" />
         <circle
           cx={size / 2} cy={size / 2} r={r} stroke={color} strokeWidth={stroke} fill="none" strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={c * (1 - v)} style={{ transition: 'stroke-dashoffset .6s ease' }}
@@ -133,7 +133,7 @@ export function CheckBar({
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [state, canCheck, onCheck, onNext])
-  const bg = state === 'right' ? 'bg-brand-100' : state === 'wrong' ? 'bg-rose-100' : 'bg-white'
+  const bg = state === 'right' ? 'bg-brand-100' : state === 'wrong' ? 'bg-rose-100' : 'bg-surface'
   return (
     <div className={`fixed inset-x-0 bottom-0 z-20 border-t-2 border-line ${bg} transition-colors`}>
       <div className="mx-auto flex max-w-3xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">

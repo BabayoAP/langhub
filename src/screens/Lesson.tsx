@@ -121,7 +121,7 @@ function Intro({ item, onDone }: { item: CharItem; onDone: () => void }) {
       )}
       {item.note && <p className="max-w-md font-semibold text-amber-800">💡 {item.note}</p>}
       {pack.strokes.type !== 'none' && <StrokeView char={item.char} source={pack.strokes} size={170} />}
-      <div className="fixed inset-x-0 bottom-0 border-t-2 border-line bg-white">
+      <div className="fixed inset-x-0 bottom-0 border-t-2 border-line bg-surface">
         <div className="mx-auto flex max-w-3xl justify-end px-4 py-4">
           <button className="btn btn-primary min-w-40" onClick={onDone} autoFocus>Got it</button>
         </div>

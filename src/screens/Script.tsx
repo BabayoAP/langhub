@@ -8,7 +8,7 @@ import { AudioButton, PageTitle, ProgressBar, VoiceNotice, Word } from '../ui/ki
 import { StrokeView } from '../ui/StrokeView'
 
 const shade = (m: number) =>
-  m >= 5 ? 'bg-brand-500 text-white border-brand-700' : m >= 3 ? 'bg-brand-200 border-brand-400' : m >= 1 ? 'bg-brand-50 border-brand-200' : 'bg-white border-line'
+  m >= 5 ? 'bg-brand-500 text-white border-brand-700' : m >= 3 ? 'bg-brand-200 border-brand-400' : m >= 1 ? 'bg-brand-50 border-brand-200' : 'bg-surface border-line'
 
 export function ScriptHub({ setId }: { setId?: string }) {
   const { pack, lang } = useApp()
@@ -27,7 +27,7 @@ export function ScriptHub({ setId }: { setId?: string }) {
             <a
               key={s.id}
               href={`#/script/${s.id}`}
-              className={`flex items-center gap-2 rounded-2xl border-2 px-4 py-2 font-extrabold ${s.id === set.id ? 'border-sky-300 bg-sky-50 text-sky-600' : 'border-line bg-white text-mute'}`}
+              className={`flex items-center gap-2 rounded-2xl border-2 px-4 py-2 font-extrabold ${s.id === set.id ? 'border-sky-300 bg-sky-50 text-sky-600' : 'border-line bg-surface text-mute'}`}
             >
               <span lang={pack.locale} className="text-lg">{s.badge}</span>
               {s.name}
@@ -90,7 +90,7 @@ function CharDetail({ item, set, onClose }: { item: CharItem; set: ScriptSet; on
   const mastery = lang.chars[item.id] ?? 0
   return (
     <div className="fixed inset-0 z-30 flex items-end justify-center bg-black/40 sm:items-center" onClick={onClose}>
-      <div className="pop max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-white p-6 sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
+      <div className="pop max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-surface p-6 sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between">
           <div>
             <div lang={textLocale} className="text-6xl font-bold">{show(tok)}</div>

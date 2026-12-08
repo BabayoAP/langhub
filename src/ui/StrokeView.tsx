@@ -64,7 +64,7 @@ function HanziStroke({ char, size }: { char: string; size: number }) {
     return <div className="text-sm font-bold text-mute">Stroke data couldn't load (offline?).</div>
   return (
     <div className="flex flex-col items-center gap-2">
-      <div className="relative" style={{ width: size, height: size }}>
+      <div className="paper relative" style={{ width: size, height: size }}>
         <Grid size={size} />
         <div ref={el} className="relative" />
       </div>
@@ -100,7 +100,7 @@ function SvgStroke({ char, source, size }: { char: string; source: Extract<Strok
   const per = 0.55
   return (
     <div className="flex flex-col items-center gap-2">
-      <div className="relative" style={{ width: size, height: size }}>
+      <div className="paper relative" style={{ width: size, height: size }}>
         <Grid size={size} />
         <svg key={run} viewBox="0 0 109 109" width={size} height={size} className="relative">
           {paths.map((d, i) => (
@@ -168,7 +168,7 @@ function TraceQuiz({ paths, size, onExit }: { paths: string[]; size: number; onE
 
   return (
     <div className="flex flex-col items-center gap-2">
-      <div className="relative touch-none" style={{ width: size, height: size }}>
+      <div className="paper relative touch-none" style={{ width: size, height: size }}>
         <Grid size={size} />
         <svg
           ref={svg} viewBox="0 0 109 109" width={size} height={size} className={`relative cursor-crosshair ${flash ? 'shake' : ''}`}

@@ -53,7 +53,11 @@ export interface Settings {
   reviewCap: number
   /** Day (YYYY-MM-DD) marked as a light day: reviews only, no new material. */
   lightDay: string | null
+  /** Colour scheme: follow the device, or force light/dark. */
+  theme: ThemePref
 }
+
+export type ThemePref = 'system' | 'light' | 'dark'
 
 export interface Streak {
   count: number
@@ -79,7 +83,7 @@ export function emptyLang(): LangProgress {
 export function initialProgress(activeLang = 'zh'): Progress {
   return {
     version: 1,
-    settings: { activeLang, dailyGoal: 50, showReadings: true, useVariant: false, newPerDay: 8, speechRate: 0.85, reviewCap: 100, lightDay: null },
+    settings: { activeLang, dailyGoal: 50, showReadings: true, useVariant: false, newPerDay: 8, speechRate: 0.85, reviewCap: 100, lightDay: null, theme: 'system' },
     langs: {},
     xpByDay: {},
     streak: { count: 0, best: 0, lastDay: null, freezes: 1 },

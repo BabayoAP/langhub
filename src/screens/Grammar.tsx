@@ -72,7 +72,7 @@ export function GrammarList() {
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder="Search patterns (e.g. past, because, 了)"
-        className="mb-5 w-full rounded-2xl border-2 border-line bg-white px-4 py-2.5 font-bold outline-none focus:border-sky-300"
+        className="mb-5 w-full rounded-2xl border-2 border-line bg-surface px-4 py-2.5 font-bold outline-none focus:border-sky-300"
       />
 
       <div className="flex flex-col gap-6">
@@ -483,7 +483,7 @@ function DrillView({ d, onAnswer, hint }: { d: Drill; onAnswer: (right: boolean)
             value={typed}
             disabled={state !== 'idle'}
             onChange={(e) => setTyped(pack.typing?.preview ? pack.typing.preview(e.target.value) : e.target.value)}
-            className="w-full rounded-2xl border-2 border-line bg-white px-4 py-3 text-2xl font-bold outline-none focus:border-sky-300"
+            className="w-full rounded-2xl border-2 border-line bg-surface px-4 py-3 text-2xl font-bold outline-none focus:border-sky-300"
             placeholder="Type the answer"
             autoComplete="off"
             autoCapitalize="off"
@@ -501,7 +501,7 @@ function DrillView({ d, onAnswer, hint }: { d: Drill; onAnswer: (right: boolean)
             value={typed}
             disabled={state !== 'idle'}
             onChange={(e) => setTyped(pack.typing?.preview ? pack.typing.preview(e.target.value) : e.target.value)}
-            className="w-full rounded-2xl border-2 border-line bg-white px-4 py-3 text-2xl font-bold outline-none focus:border-sky-300"
+            className="w-full rounded-2xl border-2 border-line bg-surface px-4 py-3 text-2xl font-bold outline-none focus:border-sky-300"
             placeholder="Type the whole sentence"
             autoComplete="off"
             autoCapitalize="off"

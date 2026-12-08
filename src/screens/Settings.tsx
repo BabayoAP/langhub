@@ -101,6 +101,9 @@ export function Settings() {
         <p className="text-sm font-semibold text-mute">
           LangHub: script, SRS flashcards (FSRS via ts-fsrs, MIT), grammar and reading in one place. Audio uses your browser's built-in voices.
         </p>
+        <p className="mt-2 text-sm font-semibold text-mute">
+          Works offline after the first visit. To install it as an app, use your browser's "Install" or "Add to Home Screen". Chinese stroke animations need a connection the first time each character is shown.
+        </p>
         <ul className="mt-2 list-disc pl-5 text-sm font-semibold text-mute">
           {PACKS.flatMap((pk) => pk.credits ?? []).map((c) => (
             <li key={c}>{c}</li>

@@ -61,6 +61,9 @@ _Proposed by /away 2026-12-08, needs review. M2 is done and the roadmap was empt
 | F15 | **Progress stats** _(built 2026-12-08 on branch `m3`: forecast, 30-day retention, card maturity, reviews per day; "words known over time" and "time studied" dropped, no history is stored for them)_: review forecast (next 7 days), retention % (last 30 days), words known over time, time studied | Load guard (F10) caps reviews but the learner can't see what's coming; Anki's stats are a frequently used feature. | Given 30 days of reviews, when I open Stats, then the forecast matches the FSRS due dates and retention = correct / total reviews in the window |
 | F16 | **"Report a mistake" on content** _(built 2026-12-08 on `m3`: 🚩 on story lines, grammar examples and word cards)_: flag any sentence, reading or meaning with a note; flags are kept locally and exported as a list | All zh/ja content was written by Claude (D3); a cheap way to collect fixes while studying or from a native-speaker reviewer. | Given a sentence in a lesson, when I flag it with a note, then it appears in Settings → Reported mistakes and in the JSON export |
 
+### Content pass 2026-12-08 (run 2)
+Vocabulary +62 words in zh and +66 in ja (family, colors, numbers 4-9, body, adjectives, common verbs). Claude-written, unchecked by a native speaker (see D3).
+
 ### Nice-to-have
 - Handwriting input check for characters (draw and get graded), beyond the stroke-order quiz
 - Listening-only mode / shadowing with mic recording: listening built as F9; **shadowing built 2026-12-08 by /away** (Practice → Shadowing: hear a line, record yourself, play both back, self-rate; recordings stay in memory, never saved; no automatic scoring)

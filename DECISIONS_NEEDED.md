@@ -3,37 +3,37 @@ _Write your answer under each entry, then run /away again (or ask Claude). Answe
 
 ## Open
 
-### D1 · Merge the MVP into main and deploy? · important
-**Context:** The whole MVP lives on `away/2026-12-07`. `main` has only the scaffold and docs. Nothing is deployed (the away rules forbid deploys).
-**Options:** (a) merge to main and deploy as a static site on Vercel (free; `npm run build` → `dist/`) (b) merge only, keep running it locally (c) review first
-**What I did meanwhile:** nothing. Branch pushed to GitHub. To try it: `npm install && npm run dev`.
-**Your answer:**
-
 ### D3 · Get the content checked by a native speaker? · when you get to it
 **Context:** All Chinese/Japanese content (≈115 words per language, 41 grammar points with example sentences and "common mistakes" since grammar v2, 8 stories, tone pairs, character breakdowns) was written by Claude. Tests check structure (every word resolves, readings present), not accuracy. Mnemonic "parts" are simplified folk breakdowns, not etymology.
 **Options:** (a) ask a teacher/native speaker to skim `src/packs/zh/content.ts`, `src/packs/ja/content.ts` (b) trust it and fix as you spot issues
 **What I did meanwhile:** double-checked readings while writing; avoided ambiguous Simplified→Traditional characters (发, 后, 里).
 **Your answer:**
 
+## Resolved
+
+### D1 · Merge the MVP into main and deploy? · important
+**Context:** The whole MVP lives on `away/2026-12-07`. `main` has only the scaffold and docs. Nothing is deployed (the away rules forbid deploys).
+**Options:** (a) merge to main and deploy as a static site on Vercel (free; `npm run build` → `dist/`) (b) merge only, keep running it locally (c) review first
+**What I did meanwhile:** nothing. Branch pushed to GitHub. To try it: `npm install && npm run dev`.
+**Your answer:** Done by you on main (2026-12-08): everything merged, GitHub Pages deploy workflow, live at https://babayoap.github.io/langhub/.
+
 ### D4 · Audio: stay on browser text-to-speech? · when you get to it
 **Context:** Audio uses the OS voices. Headless testing had no voices, so I couldn't hear it. On Windows, quality depends on installed voices; Edge's "Natural" online voices are much better. The app shows a notice when a language has no voice.
 **Options:** (a) keep TTS, install zh-CN + ja-JP voices (Settings → Time & language → Speech) (b) look into a recorded or licensed audio set (cost/licensing) (c) a cloud TTS API later (paid)
 **What I did meanwhile:** TTS with a "no voice" warning and a speed slider (default 0.85×).
-**Your answer:**
+**Your answer:** Done by you on main (2026-12-08): pre-rendered macOS voice clips in public/audio, TTS fallback.
 
 ### D6 · Approve the proposed M3 (F13–F16)? · important
 **Context:** M2 is finished. `docs/02-prd.md` now has "Next milestone (M3): proposed": Korean pack v1, sentence (cloze) cards from any text, progress stats, and "report a mistake" on content (helps with D3).
 **Options:** (a) approve all (b) approve some (list the IDs) (c) something else first (e.g. merge + deploy, D1)
 **What I did meanwhile:** nothing built; marked "needs review".
-**Your answer:**
+**Your answer:** Inferred (2026-12-08): you merged m3 into main, so M3 is kept.
 
 ### D7 · Keep dark mode and shadowing? · when you get to it
 **Context:** You said "continue building" once the other session finished M2. With no approved milestone left, I took the default: the two buildable items from the PRD's own nice-to-have list. **Dark mode** (Settings → Appearance: Auto/Light/Dark) and **Shadowing** (Practice → Shadowing: hear a line, record yourself, play both, self-rate). Both are on `away/2026-12-08`, built on top of `m2`.
 **Options:** (a) keep both (b) drop one (c) change something (say what)
 **What I did meanwhile:** kept both. The recording uses the microphone only while you press Record and is never saved. Shadowing has no automatic scoring (browser voices can't be captured to compare against; see BACKLOG).
-**Your answer:**
-
-## Resolved
+**Your answer:** Inferred (2026-12-08): you merged both into main, so both are kept.
 
 ### D2 · Approve the proposed M2 (F8–F12)? · important
 **Context:** `docs/02-prd.md` now has "Next milestone (M2): proposed": production drills (typing answers), listening mode, review load guard, bring-your-own-text, offline PWA. Each comes from a learner complaint in the research.

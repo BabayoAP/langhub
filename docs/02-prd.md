@@ -25,6 +25,17 @@ _v1 · 2026-12-07 · Source: 01-brief.md · Status: approved 2026-12-07_
 | F6 | **Graded reader**: short beginner/intermediate passages per language; tap a word for reading + meaning + "add to SRS"; furigana / pinyin toggle; read-aloud | Given a passage, when I tap a word and add it, then it appears as a new card in F4 | stated |
 | F7 | **Language-pack architecture + local persistence**: each language = a pack (scripts, vocab, grammar, readings, locale/TTS config) registered in one place; progress in localStorage behind a storage interface; JSON export/import | Given a stub `ko` pack with 5 items, when I register it, then it appears in the toggle and F4/F6 work for it with no core changes | stated (export inferred) |
 
+### Next milestone (M2): proposed
+_Proposed by /away 2026-12-07, needs review. MVP F1–F7 is built, so these form the next milestone. Each answers a learner complaint from the 03-audit.md research._
+
+| ID | Feature | Problem → value | Acceptance criterion |
+|---|---|---|---|
+| F8 | **Production drills**: reverse cards (English → type the word: romaji→kana via WanaKana, pinyin with tone numbers for zh) | Duolingo-style apps train recognition, not recall; learners plateau. Typing the answer builds active recall. | Given a card in the deck, when I see its English meaning and type `xue2sheng` (or `gakusei`), then it is accepted, marked correct and scheduled by FSRS as a separate "production" card |
+| F9 | **Listening mode**: sentence builder and reader lines played audio-only (no English, text hidden until answered), plus a dictation drill | Common complaint: no listening practice at natural speed. | Given a grammar exercise in listening mode, when I hear the sentence and order the tiles, then the text and translation appear only after I check |
+| F10 | **Review load guard**: daily review cap, "light day" button (reviews only, no new cards), leech flag for cards with ≥ 6 lapses | Anki review burnout is the top SRS complaint; a gentler load keeps the streak alive without punishment. | Given 200 due cards and a cap of 100, when I start reviews, then I see at most 100 (most overdue first) and the dashboard says how many are deferred |
+| F11 | **Bring your own text**: paste any Chinese/Japanese text, auto-segment + readings (pinyin-pro / kuroshiro), tap to look up and save | Learners want to read what they like, in one app (fragmentation complaint; LingQ's core loop). | Given pasted text, when I open it in the reader, then each word is tappable with a reading, and words found in the dictionary can be saved to the deck |
+| F12 | **Installable + offline (PWA)** | Studying on the go without network; the app already keeps everything local. | Given the app installed on a phone, when it is offline, then every module except Chinese stroke animation works |
+
 ### Nice-to-have
 - Handwriting input check for characters (draw and get graded), beyond the stroke-order quiz
 - Listening-only mode / shadowing with mic recording

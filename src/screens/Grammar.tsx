@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { go } from '../app/router'
 import { useSession } from '../app/session'
 import { useApp } from '../app/store'
@@ -7,9 +7,11 @@ import {
   byUnit, checkTyped, dueGrammar, grammarStatus, learnedGrammar, lessonDrills, reviewDrills, scheduleGrammar,
   type Drill, type GrammarStatus,
 } from '../core/grammar'
+import { checkDictation } from '../core/listening'
 import { parseSentence, parseToken, type Token } from '../core/tokens'
+import { speak } from '../core/tts'
 import type { GrammarPoint } from '../core/types'
-import { AudioButton, CheckBar, Empty, PageTitle, ProgressBar, Sentence, Word } from '../ui/kit'
+import { AudioButton, CheckBar, Empty, PageTitle, ProgressBar, Sentence, VoiceNotice, Word } from '../ui/kit'
 import { Focus } from '../ui/Shell'
 
 const plain = (s: string) => parseSentence(s).map((t) => t.text).join('')
@@ -340,7 +342,7 @@ export function GrammarReview({ mixed }: { mixed?: boolean }) {
 
 // ---- drill runner -------------------------------------------------------------
 
-function DrillRun({ drills, onComplete, onClose, review }: {
+export function DrillRun({ drills, onComplete, onClose, review }: {
   drills: Drill[]
   onComplete: (missesByPoint: Record<string, number>) => void
   onClose: () => void
@@ -377,6 +379,7 @@ const KIND_TITLE: Record<Drill['kind'], string> = {
   build: 'Build the sentence',
   type: 'Type the missing word',
   fix: 'Which sentence is correct?',
+  dictate: 'Type what you hear',
 }
 
 function DrillView({ d, onAnswer, hint }: { d: Drill; onAnswer: (right: boolean) => void; hint?: string }) {
@@ -384,8 +387,13 @@ function DrillView({ d, onAnswer, hint }: { d: Drill; onAnswer: (right: boolean)
   const [choice, setChoice] = useState<number | null>(null)
   const [typed, setTyped] = useState('')
   const [picked, setPicked] = useState<string[]>([])
-  const { say, pack } = useApp()
+  const { say, pack, p } = useApp()
   const toks = parseSentence(d.s)
+  const hidden = !!d.listen && state === 'idle'
+  const play = (slow = false) => speak(plain(d.s), pack.locale, p.settings.speechRate * (slow ? 0.7 : 1))
+  useEffect(() => {
+    if (d.listen) play()
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
   const blankTok = d.blank !== undefined ? toks[d.blank] : undefined
 
   const tiles = useMemo(
@@ -401,26 +409,45 @@ function DrillView({ d, onAnswer, hint }: { d: Drill; onAnswer: (right: boolean)
   const byKey = new Map(tiles.map((t) => [t.key, t]))
 
   const canCheck =
-    d.kind === 'choose' || d.kind === 'fix' ? choice !== null : d.kind === 'type' ? typed.trim().length > 0 : picked.length > 0
+    d.kind === 'choose' || d.kind === 'fix' ? choice !== null : d.kind === 'type' || d.kind === 'dictate' ? typed.trim().length > 0 : picked.length > 0
 
   const check = () => {
     let ok = false
     if (d.kind === 'choose' || d.kind === 'fix') ok = choice === d.answer
     else if (d.kind === 'type') ok = !!blankTok && checkTyped(pack, blankTok, typed)
+    else if (d.kind === 'dictate') ok = checkDictation(pack, d.s, typed)
     else {
       const ans = picked.map((k) => byKey.get(k)!.tok.text).join('')
       ok = ans === noPunct(d.s) || (d.ok ?? []).some((o) => o.replace(PUNCT_RE, '') === ans)
     }
     setState(ok ? 'right' : 'wrong')
-    say(plain(d.s))
+    if (!d.listen) say(plain(d.s))
   }
 
   const filled = d.kind === 'choose' && choice !== null ? parseToken(d.options![choice]) : null
 
   return (
     <div className="pop">
-      <h2 className="mb-1 text-2xl font-black">{KIND_TITLE[d.kind]}</h2>
-      {d.en && <p className="mb-6 text-lg font-bold text-mute">“{d.en}”</p>}
+      <h2 className="mb-1 text-2xl font-black">{d.listen && d.kind === 'build' ? 'Arrange what you hear' : KIND_TITLE[d.kind]}</h2>
+      {d.en && !hidden && !d.listen && <p className="mb-6 text-lg font-bold text-mute">“{d.en}”</p>}
+
+      {d.listen && (
+        <div className="mb-6 flex flex-col items-center gap-3">
+          <VoiceNotice />
+          <div className="flex items-center gap-3">
+            <button className="btn btn-sky h-20 w-20 rounded-full p-0 text-3xl" onClick={() => play()} aria-label="Play again">🔊</button>
+            <button className="btn btn-ghost h-14 w-14 rounded-full p-0 text-xl" onClick={() => play(true)} aria-label="Play slowly" title="Slower">🐢</button>
+          </div>
+          {hidden ? (
+            <p className="text-sm font-bold text-mute">No text, no translation: just listen. Replay as often as you like.</p>
+          ) : (
+            <div className="pop text-center">
+              <div className="text-2xl"><Sentence s={d.s} /></div>
+              <div className="font-bold text-mute">“{d.en}”</div>
+            </div>
+          )}
+        </div>
+      )}
 
       {(d.kind === 'choose' || d.kind === 'type') && (
         <div className="mb-6 text-2xl">
@@ -463,6 +490,24 @@ function DrillView({ d, onAnswer, hint }: { d: Drill; onAnswer: (right: boolean)
             spellCheck={false}
           />
           {pack.typing && <p className="mt-2 text-sm font-semibold text-mute">{pack.typing.hint}</p>}
+        </div>
+      )}
+
+      {d.kind === 'dictate' && (
+        <div>
+          <input
+            autoFocus
+            lang={pack.locale}
+            value={typed}
+            disabled={state !== 'idle'}
+            onChange={(e) => setTyped(pack.typing?.preview ? pack.typing.preview(e.target.value) : e.target.value)}
+            className="w-full rounded-2xl border-2 border-line bg-white px-4 py-3 text-2xl font-bold outline-none focus:border-sky-300"
+            placeholder="Type the whole sentence"
+            autoComplete="off"
+            autoCapitalize="off"
+            spellCheck={false}
+          />
+          {pack.typing && <p className="mt-2 text-sm font-semibold text-mute">{pack.typing.hint} Punctuation doesn't matter.</p>}
         </div>
       )}
 

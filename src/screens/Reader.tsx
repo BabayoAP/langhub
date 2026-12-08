@@ -54,6 +54,8 @@ export function ReaderView({ id }: { id: string }) {
   const r = pack.readings.find((x) => x.id === id)
   const [sel, setSel] = useState<{ tok: Token; entry: Entry | null; line: number } | null>(null)
   const [showEn, setShowEn] = useState<Record<number, boolean>>({})
+  const [listen, setListen] = useState(false)
+  const [heard, setHeard] = useState<Record<number, boolean>>({})
   if (!r) return <Empty>Unknown story.</Empty>
   const done = lang.readingsDone.includes(r.id)
   const plain = (s: string) => parseSentence(s).map((t) => t.text).join('')
@@ -84,6 +86,13 @@ export function ReaderView({ id }: { id: string }) {
       <div className="my-4 flex flex-wrap items-center gap-2">
         <AudioButton text={lineText} label="Read the whole story aloud" />
         <span className="font-bold text-mute">Listen to the whole story</span>
+        <button
+          onClick={() => (setListen((x) => !x), setHeard({}))} aria-pressed={listen}
+          className={`choice px-3 py-1.5 text-sm ${listen ? 'sel' : ''}`}
+          title="Hide the text: play each line, try to understand it, then reveal it"
+        >
+          🎧 Listening mode
+        </button>
         <label className="ml-auto flex cursor-pointer items-center gap-2 font-extrabold text-mute">
           <input
             type="checkbox"
@@ -99,10 +108,19 @@ export function ReaderView({ id }: { id: string }) {
           <div key={k} className="group flex items-start gap-3 rounded-2xl p-2 hover:bg-gray-50">
             {l.who && <span className="mt-3 w-6 shrink-0 text-center font-black text-sky-500">{l.who}</span>}
             <div className="flex-1">
-              <div className="text-2xl">
-                <Sentence s={l.s} onTap={tap(k)} active={sel?.line === k ? sel.tok.raw : undefined} />
-              </div>
-              {showEn[k] && <div className="pop font-semibold text-mute">{l.en}</div>}
+              {listen && !heard[k] ? (
+                <button
+                  onClick={() => setHeard((h) => ({ ...h, [k]: true }))}
+                  className="mt-1 w-full rounded-2xl border-2 border-dashed border-line px-4 py-3 text-left font-extrabold text-mute hover:bg-white"
+                >
+                  Line {k + 1}: play it, then tap to reveal
+                </button>
+              ) : (
+                <div className="text-2xl">
+                  <Sentence s={l.s} onTap={tap(k)} active={sel?.line === k ? sel.tok.raw : undefined} />
+                </div>
+              )}
+              {showEn[k] && (!listen || heard[k]) && <div className="pop font-semibold text-mute">{l.en}</div>}
             </div>
             <div className="mt-2 flex shrink-0 gap-1">
               <AudioButton size="sm" text={plain(l.s)} />

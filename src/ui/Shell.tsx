@@ -23,6 +23,7 @@ export function navSections(hasSounds: boolean, hasTones: boolean): NavSection[]
       items: [
         { path: '/review', label: 'Flashcards', icon: '🧠' },
         { path: '/grammar/review/mixed', label: 'Grammar mix', icon: '🔀' },
+        { path: '/listen', label: 'Listening', icon: '🎧' },
         ...(hasTones ? [{ path: '/tones', label: 'Tones', icon: '🎵' }] : []),
         ...(hasSounds ? [{ path: '/sounds', label: 'Sounds', icon: '🔤' }] : []),
       ],

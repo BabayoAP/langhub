@@ -127,6 +127,7 @@ export function Dashboard() {
 
       <section className="grid gap-3 sm:grid-cols-2">
         <Module href="#/read" icon="📖" title="Read" text={`${lang.readingsDone.length}/${pack.readings.length} stories read. Tap any word to look it up and save it.`} />
+        <Module href="#/listen" icon="🎧" title="Listening" text="Hear a sentence, then arrange or type it. Text and translation appear only after you check." />
         {pack.tones && <Module href="#/tones" icon="🎵" title="Tone trainer" text="Hear it, pick the tone. Singles and pairs." />}
         {pack.sounds && <Module href="#/sounds" icon="🔤" title={pack.sounds.title} text={pack.sounds.description} />}
         <Module href="#/method" icon="💡" title="How LangHub teaches" text="The research behind the daily session, and what we left out on purpose." />

@@ -11,7 +11,7 @@ import { isDue, newCard, review } from './srs'
 import { parseSentence, parseToken, type Token } from './tokens'
 import type { GrammarExercise, GrammarPoint, LanguagePack, SentenceStr, TokenStr } from './types'
 
-export type DrillKind = 'choose' | 'build' | 'type' | 'fix'
+export type DrillKind = 'choose' | 'build' | 'type' | 'fix' | 'dictate'
 
 export interface Drill {
   kind: DrillKind
@@ -29,6 +29,8 @@ export interface Drill {
   /** fix: the wrong sentence and the explanation. */
   wrong?: SentenceStr
   why?: string
+  /** Listening mode: the sentence is only heard; text and translation show after checking. */
+  listen?: boolean
 }
 
 type Rng = () => number

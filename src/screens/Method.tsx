@@ -1,0 +1,149 @@
+import { useApp } from '../app/store'
+import { PageTitle } from '../ui/kit'
+import { MOBILE_NAV, navSections } from '../ui/Shell'
+
+/** Phone "More" menu: everything that doesn't fit in the bottom bar. */
+export function More() {
+  const { pack } = useApp()
+  const inBar = new Set(MOBILE_NAV.map((i) => i.path))
+  const sections = navSections(!!pack.sounds, !!pack.tones)
+  return (
+    <div>
+      <PageTitle>More</PageTitle>
+      <div className="flex flex-col gap-5">
+        {sections.map((sec) => {
+          const items = sec.items.filter((i) => !inBar.has(i.path))
+          if (!items.length) return null
+          return (
+            <section key={sec.title}>
+              <div className="mb-2 text-xs font-extrabold uppercase tracking-widest text-gray-400">{sec.title}</div>
+              <div className="grid grid-cols-2 gap-3">
+                {items.map((it) => (
+                  <a key={it.path} href={'#' + it.path} className="card flex items-center gap-3 p-4 font-extrabold">
+                    <span className="text-2xl">{it.icon}</span>
+                    {it.label}
+                  </a>
+                ))}
+              </div>
+            </section>
+          )
+        })}
+        <a href="#/settings" className="card flex items-center gap-3 p-4 font-extrabold">
+          <span className="text-2xl">⚙️</span>Settings
+        </a>
+      </div>
+    </div>
+  )
+}
+
+interface Principle {
+  icon: string
+  title: string
+  why: string
+  how: string
+  source: { label: string; url: string }
+}
+
+const PRINCIPLES: Principle[] = [
+  {
+    icon: '📖',
+    title: 'Lots of input you can understand',
+    why: 'You acquire a language mainly by understanding messages in it. Input that is mostly familiar, with a little new, is where learning happens.',
+    how: 'Stories are graded and show what share of their words you already know. "Today" picks the story you can understand best. Tap any word to look it up.',
+    source: { label: 'Krashen, The Input Hypothesis (1985)', url: 'https://en.wikipedia.org/wiki/Input_hypothesis' },
+  },
+  {
+    icon: '🎯',
+    title: '95–98% known words for comfortable reading',
+    why: 'Below about 95% known words, comprehension drops sharply; about 98% is needed to read without help.',
+    how: 'Each story is tagged Comfortable (95%+), Stretch or Challenging, based on the words in your deck.',
+    source: { label: 'Hu & Nation (2000), Reading in a Foreign Language', url: 'https://nflrc.hawaii.edu/rfl/' },
+  },
+  {
+    icon: '⚖️',
+    title: 'Balance the four strands',
+    why: 'A good course splits time between meaning-focused input, meaning-focused output, deliberate study of the language, and fluency practice with what you know. Deliberate study should be about a quarter, not all of it.',
+    how: 'The daily session mixes review (fluency), a grammar pattern and new words (deliberate study), production drills (output) and a story (input).',
+    source: { label: 'Nation, The Four Strands (2007)', url: 'https://en.wikipedia.org/wiki/Paul_Nation' },
+  },
+  {
+    icon: '🧩',
+    title: 'Explain grammar, then practice it',
+    why: 'Explicit instruction followed by practice beats leaving learners to guess the rules. Meta-analyses find large, lasting effects for explicit grammar teaching.',
+    how: 'Every pattern opens with a short explanation and real examples, plus the typical mistake learners make with it.',
+    source: { label: 'Norris & Ortega (2000), Language Learning', url: 'https://doi.org/10.1111/0023-8333.00136' },
+  },
+  {
+    icon: '✍️',
+    title: 'Produce, don’t just recognize',
+    why: 'Having to say or write something makes you notice gaps that reading alone hides.',
+    how: 'Grammar lessons go from choosing (recognition) to building and typing the answer yourself (production).',
+    source: { label: 'Swain, the Output Hypothesis (1985)', url: 'https://en.wikipedia.org/wiki/Comprehensible_output' },
+  },
+  {
+    icon: '🔁',
+    title: 'Retrieve it, spaced out over time',
+    why: 'Recalling something from memory strengthens it more than re-reading it, and spacing reviews beats cramming. This holds for grammar, not just words.',
+    how: 'Words and grammar patterns are both scheduled with FSRS. A miss brings a pattern back sooner; a clean review spaces it out.',
+    source: { label: 'Karpicke & Roediger (2008), Science', url: 'https://doi.org/10.1126/science.1152408' },
+  },
+  {
+    icon: '🔀',
+    title: 'Mix patterns in review',
+    why: 'Interleaving similar items forces you to work out which one applies, which is the skill you need in real use.',
+    how: 'Grammar reviews mix several patterns and don’t tell you which one each item tests until you answer.',
+    source: { label: 'Rohrer & Taylor (2007), Instructional Science', url: 'https://doi.org/10.1007/s11251-007-9015-8' },
+  },
+]
+
+const KEPT = [
+  'Short sessions with one clear "start" button',
+  'A daily goal and a streak, with freezes so one missed day doesn’t wipe it out',
+  'Instant feedback on every answer; missed items come back at the end',
+  'A visible path through units',
+]
+
+const DROPPED = [
+  'Hearts or lives that stop you practicing after mistakes',
+  'Leagues and pressure mechanics that reward XP over learning',
+  'Grammar left unexplained, to be guessed from examples',
+  'Translation drills on isolated sentences as the main activity, with no real reading',
+]
+
+export function Method() {
+  return (
+    <div>
+      <PageTitle sub="What the research and experienced teachers say works, and where each idea lives in LangHub.">How LangHub teaches</PageTitle>
+      <div className="flex flex-col gap-3">
+        {PRINCIPLES.map((p) => (
+          <section key={p.title} className="card flex gap-4 p-5">
+            <span className="text-3xl">{p.icon}</span>
+            <div>
+              <h2 className="font-black">{p.title}</h2>
+              <p className="mt-1 text-sm font-semibold">{p.why}</p>
+              <p className="mt-2 rounded-xl bg-brand-50 px-3 py-2 text-sm font-bold text-brand-700">In LangHub: {p.how}</p>
+              <a href={p.source.url} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs font-bold text-sky-600 hover:underline">
+                {p.source.label} ↗
+              </a>
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <section className="card p-5">
+          <h2 className="mb-2 font-black">Kept from gamified apps</h2>
+          <ul className="flex flex-col gap-1.5 text-sm font-semibold">
+            {KEPT.map((k) => <li key={k}>✓ {k}</li>)}
+          </ul>
+        </section>
+        <section className="card p-5">
+          <h2 className="mb-2 font-black">Left out on purpose</h2>
+          <ul className="flex flex-col gap-1.5 text-sm font-semibold text-mute">
+            {DROPPED.map((k) => <li key={k}>✗ {k}</li>)}
+          </ul>
+        </section>
+      </div>
+    </div>
+  )
+}

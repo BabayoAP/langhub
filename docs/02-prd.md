@@ -36,6 +36,19 @@ _Proposed by /away 2026-12-07, needs review. MVP F1–F7 is built, so these form
 | F11 | **Bring your own text**: paste any Chinese/Japanese text, auto-segment + readings (pinyin-pro / kuroshiro), tap to look up and save | Learners want to read what they like, in one app (fragmentation complaint; LingQ's core loop). | Given pasted text, when I open it in the reader, then each word is tappable with a reading, and words found in the dictionary can be saved to the deck |
 | F12 | **Installable + offline (PWA)** | Studying on the go without network; the app already keeps everything local. | Given the app installed on a phone, when it is offline, then every module except Chinese stroke animation works |
 
+### Grammar v2: built 2026-12-07 (branch `grammar-v2`)
+_Asked for by the user: better grammar section, more material, cleaner UI keeping only Duolingo's good parts, and methods from trusted sources. Extends F1 and F5. Sources are listed in the app under "How it works" (`src/screens/Method.tsx`)._
+
+| ID | Change | Based on | Acceptance criterion |
+|---|---|---|---|
+| G1 | **Grammar units**: 20 zh + 21 ja patterns (was 7 + 6) in 4 units each, with "can-do" goals, status chips, search | Graded syllabus (HSK 1–2 / JLPT N5 scope) | Grammar page lists units with progress; every point has ≥3 exercises, a unit and a known-good focus word (pack tests) |
+| G2 | **Explain first, plus common mistakes**: each lesson opens with the explanation; points list the typical error and related points | Explicit instruction works (Norris & Ortega 2000); Duolingo's top complaint is unexplained grammar | Starting a lesson shows the pattern card before any question |
+| G3 | **Recognition → production drills**: choose the missing word → build the sentence → type it (romaji→kana / pinyin, tones optional) + "which sentence is correct?" | Output hypothesis (Swain); retrieval practice | A lesson contains choose, build, type and fix drills; a missed drill comes back at the end |
+| G4 | **Spaced, interleaved grammar review**: finished points get an FSRS card; reviews mix 2 drills per due point without naming the pattern; a miss = Again | Spacing + retrieval (Karpicke & Roediger 2008), interleaving (Rohrer & Taylor 2007), grammar flashcards (Serfaty & Serrano) | Finishing a lesson schedules the point; "Review (n)" shows when due; Today puts grammar review before new material |
+| G5 | **Today = four strands**: card review → grammar review → new words → script → new pattern → best-coverage story, max 5 steps | Nation's four strands (2007) | `today.test.ts` |
+| G6 | **Reading coverage**: each story shows % of its words in your deck (Comfortable ≥95% / Stretch / Challenging); Today picks the most comprehensible unread story | Hu & Nation (2000) 95–98% coverage | Story cards show the badge once the deck has words |
+| G7 | **Navigation**: sidebar grouped Learn / Practice / Library; phone bar Today · Grammar · Cards · Read · More; new "How it works" page | Keep: short sessions, goal, streak with freezes, instant feedback, a path. Drop: hearts, leagues, unexplained grammar | All screens reachable on desktop and phone |
+
 ### Nice-to-have
 - Handwriting input check for characters (draw and get graded), beyond the stroke-order quiz
 - Listening-only mode / shadowing with mic recording

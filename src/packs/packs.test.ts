@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import strokes from './ja/strokes.json'
 import { unknownTokens, vocabId } from '../core/lookup'
-import { parseSentence } from '../core/tokens'
+import { lessonDrills } from '../core/grammar'
+import { parseSentence, parseToken } from '../core/tokens'
 import { PACKS, getPack } from '.'
 
 describe.each(PACKS.map((p) => [p.id, p] as const))('pack %s', (_id, pack) => {
@@ -14,8 +15,29 @@ describe.each(PACKS.map((p) => [p.id, p] as const))('pack %s', (_id, pack) => {
     expect(unknownTokens(pack)).toEqual([])
   })
   it('grammar exercises have at least 3 tiles', () => {
-    for (const g of pack.grammar)
-      for (const e of g.exercises) expect(parseSentence(e.s).filter((t) => !t.punct).length).toBeGreaterThanOrEqual(3)
+    const short = pack.grammar.flatMap((g) => g.exercises.filter((e) => parseSentence(e.s).filter((t) => !t.punct).length < 3).map((e) => e.s))
+    expect(short).toEqual([])
+  })
+  it('grammar points are well formed', () => {
+    const ids = new Set(pack.grammar.map((g) => g.id))
+    expect(ids.size).toBe(pack.grammar.length)
+    const units = new Set((pack.grammarUnits ?? []).map((u) => u.n))
+    const problems: string[] = []
+    for (const g of pack.grammar) {
+      if (pack.grammar.length && !units.has(g.unit)) problems.push(`${g.id}: unknown unit ${g.unit}`)
+      if (g.exercises.length < 3) problems.push(`${g.id}: fewer than 3 exercises`)
+      for (const r of g.related ?? []) if (!ids.has(r)) problems.push(`${g.id}: related ${r} missing`)
+      for (const m of g.mistakes ?? []) if (m.wrong === m.right) problems.push(`${g.id}: mistake identical`)
+      // Every point needs at least one choose-able exercise and the lesson must include production.
+      const drills = lessonDrills(g, () => 0.5)
+      if (!drills.some((d) => d.kind === 'choose')) problems.push(`${g.id}: no choose drill`)
+      if (!drills.some((d) => d.kind === 'type')) problems.push(`${g.id}: no type drill`)
+      for (const d of drills.filter((x) => x.kind === 'choose')) {
+        const texts = d.options!.map((o) => parseToken(o).text)
+        if (new Set(texts).size !== texts.length) problems.push(`${g.id}: duplicate options ${texts.join('/')}`)
+      }
+    }
+    expect(problems).toEqual([])
   })
   it('layout only references real items', () => {
     for (const s of pack.scripts) {

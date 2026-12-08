@@ -6,11 +6,19 @@ import { getPack } from '../packs'
 
 describe('today session', () => {
   const settings = initialProgress().settings
-  it('fresh learner: new words, a script lesson, then grammar or reading', () => {
+  it('fresh learner: new words, script, a new pattern, then a story', () => {
     const steps = buildToday(getPack('zh'), emptyLang(), settings).map((s) => s.route)
-    expect(steps[0]).toBe('/learn')
-    expect(steps[1]).toBe('/lesson/hanzi')
-    expect(steps).toHaveLength(3)
+    expect(steps).toEqual(['/learn', '/lesson/hanzi', '/grammar/shi/practice', '/read/yitian'])
+  })
+  it('due grammar is reviewed before new material', () => {
+    const lang = { ...emptyLang(), grammarCards: { shi: newCard(new Date('2026-01-01')) } }
+    const steps = buildToday(getPack('zh'), lang, settings).map((s) => s.route)
+    expect(steps[0]).toBe('/grammar/review')
+    expect(steps).toContain('/grammar/hen/practice')
+  })
+  it('never longer than five steps', () => {
+    const lang = { ...emptyLang(), cards: { 我: newCard(new Date('2026-01-01')) }, grammarCards: { shi: newCard(new Date('2026-01-01')) } }
+    expect(buildToday(getPack('ja'), lang, settings).length).toBeLessThanOrEqual(5)
   })
   it('due cards come first', () => {
     const lang = { ...emptyLang(), cards: { 我: newCard(new Date('2026-01-01')) } }

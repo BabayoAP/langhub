@@ -1,6 +1,6 @@
-import { toRomaji } from 'wanakana'
+import { toHiragana, toRomaji } from 'wanakana'
 import type { LanguagePack } from '../../core/types'
-import { GLOSSARY, GRAMMAR, READINGS, VOCAB } from './content'
+import { GLOSSARY, GRAMMAR, GRAMMAR_UNITS, READINGS, VOCAB } from './content'
 import { kanaGrid, kanaRows } from './kana'
 import { KANJI } from './kanji'
 
@@ -43,6 +43,13 @@ export const ja: LanguagePack = {
   vocab: VOCAB,
   glossary: GLOSSARY,
   grammar: GRAMMAR,
+  grammarUnits: GRAMMAR_UNITS,
+  typing: {
+    hint: 'Type in romaji (it turns into kana) or with a Japanese keyboard. Particles: は = wa, を = o, へ = e.',
+    normalize: (s) => toHiragana(s.trim().toLowerCase().replace(/\s+/g, '')),
+    preview: (s) => toHiragana(s, { IMEMode: true }),
+    alts: { は: ['わ', 'wa'], を: ['お', 'o'], へ: ['え', 'e'] },
+  },
   readings: READINGS,
   credits: [
     'Stroke order: KanjiVG by Ulrich Apel and contributors, CC BY-SA 3.0 (kanjivg.tagaini.net).',

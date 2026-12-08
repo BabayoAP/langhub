@@ -1,5 +1,5 @@
 import type { LanguagePack } from '../../core/types'
-import { GLOSSARY, GRAMMAR, READINGS, SOUNDS, TONES, TRAD, VOCAB } from './content'
+import { GLOSSARY, GRAMMAR, GRAMMAR_UNITS, READINGS, SOUNDS, TONES, TRAD, VOCAB } from './content'
 import { HANZI } from './hanzi'
 
 export const zh: LanguagePack = {
@@ -25,6 +25,13 @@ export const zh: LanguagePack = {
   vocab: VOCAB,
   glossary: GLOSSARY,
   grammar: GRAMMAR,
+  grammarUnits: GRAMMAR_UNITS,
+  typing: {
+    hint: 'Type pinyin (tone marks and numbers are optional) or characters with a Chinese keyboard.',
+    // Strip tone marks and tone numbers; ü can be typed as u or v.
+    normalize: (s) =>
+      s.trim().toLowerCase().replace(/ü/g, 'u').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[0-9\s'’]/g, '').replace(/v/g, 'u'),
+  },
   readings: READINGS,
   credits: [
     'Stroke order: Hanzi Writer (MIT) with data from Make Me a Hanzi (Arphic Public License / LGPL), loaded from jsDelivr.',

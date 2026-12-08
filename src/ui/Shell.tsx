@@ -3,19 +3,48 @@ import { useApp } from '../app/store'
 import { visibleStreak, dayKey } from '../core/progress'
 import { PACKS } from '../packs'
 
-interface NavItem { path: string; label: string; icon: string }
+export interface NavItem { path: string; label: string; icon: string }
+export interface NavSection { title: string; items: NavItem[] }
 
-export function navItems(hasSounds: boolean, hasTones: boolean): NavItem[] {
+/** Sidebar layout: learn new things, practice what you know, look things up. */
+export function navSections(hasSounds: boolean, hasTones: boolean): NavSection[] {
   return [
-    { path: '/', label: 'Home', icon: '🏠' },
-    { path: '/script', label: 'Script', icon: '✍️' },
-    { path: '/review', label: 'Review', icon: '🧠' },
-    { path: '/grammar', label: 'Grammar', icon: '🧩' },
-    { path: '/read', label: 'Read', icon: '📖' },
-    ...(hasTones ? [{ path: '/tones', label: 'Tones', icon: '🎵' }] : []),
-    ...(hasSounds ? [{ path: '/sounds', label: 'Sounds', icon: '🔤' }] : []),
+    {
+      title: 'Learn',
+      items: [
+        { path: '/', label: 'Today', icon: '🏠' },
+        { path: '/grammar', label: 'Grammar', icon: '🧩' },
+        { path: '/read', label: 'Read', icon: '📖' },
+        { path: '/script', label: 'Script', icon: '✍️' },
+      ],
+    },
+    {
+      title: 'Practice',
+      items: [
+        { path: '/review', label: 'Flashcards', icon: '🧠' },
+        { path: '/grammar/review/mixed', label: 'Grammar mix', icon: '🔀' },
+        ...(hasTones ? [{ path: '/tones', label: 'Tones', icon: '🎵' }] : []),
+        ...(hasSounds ? [{ path: '/sounds', label: 'Sounds', icon: '🔤' }] : []),
+      ],
+    },
+    {
+      title: 'Library',
+      items: [
+        { path: '/words', label: 'My words', icon: '🗂️' },
+        { path: '/method', label: 'How it works', icon: '💡' },
+      ],
+    },
   ]
 }
+
+/** Bottom bar on phones: the four daily destinations + More. */
+export const MOBILE_NAV: NavItem[] = [
+  { path: '/', label: 'Today', icon: '🏠' },
+  { path: '/grammar', label: 'Grammar', icon: '🧩' },
+  { path: '/review', label: 'Cards', icon: '🧠' },
+  { path: '/read', label: 'Read', icon: '📖' },
+  { path: '/more', label: 'More', icon: '☰' },
+]
 
 export function LangSwitcher() {
   const { pack, setProgress } = useApp()
@@ -71,27 +100,32 @@ function Stats() {
 
 export function Shell({ route, children }: { route: string[]; children: ReactNode }) {
   const { pack, toast } = useApp()
-  const items = navItems(!!pack.sounds, !!pack.tones)
+  const sections = navSections(!!pack.sounds, !!pack.tones)
   const current = '/' + (route[0] ?? '')
   return (
     <div className="min-h-screen pb-24 md:pb-8 md:pl-60">
       <aside className="fixed inset-y-0 left-0 z-10 hidden w-60 flex-col gap-1 border-r-2 border-line bg-white px-4 py-6 md:flex">
-        <a href="#/" className="mb-6 px-3 text-3xl font-black tracking-tight text-brand-500">langhub</a>
-        {items.map((it) => (
-          <a
-            key={it.path}
-            href={'#' + it.path}
-            className={`flex items-center gap-3 rounded-2xl border-2 px-3 py-2.5 font-extrabold uppercase tracking-wide ${
-              current === it.path ? 'border-sky-300 bg-sky-50 text-sky-600' : 'border-transparent text-mute hover:bg-gray-50'
-            }`}
-          >
-            <span className="text-xl">{it.icon}</span>
-            {it.label}
-          </a>
+        <a href="#/" className="mb-5 px-3 text-3xl font-black tracking-tight text-brand-500">langhub</a>
+        {sections.map((sec) => (
+          <div key={sec.title} className="mb-3">
+            <div className="mb-1 px-3 text-xs font-extrabold uppercase tracking-widest text-gray-400">{sec.title}</div>
+            {sec.items.map((it) => (
+              <a
+                key={it.path}
+                href={'#' + it.path}
+                className={`flex items-center gap-3 rounded-2xl border-2 px-3 py-2 font-extrabold ${
+                  current === it.path ? 'border-sky-300 bg-sky-50 text-sky-600' : 'border-transparent text-mute hover:bg-gray-50'
+                }`}
+              >
+                <span className="text-xl">{it.icon}</span>
+                {it.label}
+              </a>
+            ))}
+          </div>
         ))}
         <a
           href="#/settings"
-          className={`mt-auto flex items-center gap-3 rounded-2xl border-2 px-3 py-2.5 font-extrabold uppercase tracking-wide ${
+          className={`mt-auto flex items-center gap-3 rounded-2xl border-2 px-3 py-2 font-extrabold ${
             current === '/settings' ? 'border-sky-300 bg-sky-50 text-sky-600' : 'border-transparent text-mute hover:bg-gray-50'
           }`}
         >
@@ -112,7 +146,7 @@ export function Shell({ route, children }: { route: string[]; children: ReactNod
       <main className="mx-auto max-w-3xl px-4 py-6">{children}</main>
 
       <nav className="fixed inset-x-0 bottom-0 z-10 flex justify-around border-t-2 border-line bg-white py-1.5 md:hidden">
-        {items.slice(0, 6).map((it) => (
+        {MOBILE_NAV.map((it) => (
           <a
             key={it.path}
             href={'#' + it.path}

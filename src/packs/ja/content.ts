@@ -1,4 +1,4 @@
-import type { GrammarPoint, Reading, VocabItem } from '../../core/types'
+import type { GrammarPoint, GrammarUnit, Reading, VocabItem } from '../../core/types'
 
 export const VOCAB: VocabItem[] = [
   { w: '私[わたし]', m: 'I, me', ex: '私[わたし] は 学生[がくせい] です 。', exEn: 'I am a student.' },
@@ -78,6 +78,31 @@ export const VOCAB: VocabItem[] = [
   { w: 'ちょっと', m: 'a little; a moment' },
   { w: 'とても', m: 'very' },
   { w: '一緒[いっしょ]に', m: 'together' },
+  // Added with grammar v2
+  { w: 'あれ', m: 'that (over there)' },
+  { w: '日本人[にほんじん]', m: 'Japanese person' },
+  { w: '肉[にく]', m: 'meat' },
+  { w: 'テレビ', m: 'TV' },
+  { w: '寝[ね]る', m: 'to sleep, go to bed', pos: 'verb' },
+  { w: '図書館[としょかん]', m: 'library', ex: '図書館[としょかん] で 勉強[べんきょう]します=勉強 。', exEn: 'I study at the library.' },
+  { w: 'バス', m: 'bus' },
+  { w: '箸[はし]', m: 'chopsticks' },
+  { w: '卵[たまご]', m: 'egg' },
+  { w: '母[はは]', m: '(my) mother' },
+  { w: '寒[さむ]い', m: 'cold (weather)', pos: 'adj' },
+  { w: '静[しず]か', m: 'quiet (な-adjective)' },
+  { w: '有名[ゆうめい]', m: 'famous (な-adjective)' },
+  { w: 'きれい', m: 'pretty; clean (な-adjective)' },
+  { w: '花[はな]', m: 'flower' },
+  { w: '名前[なまえ]', m: 'name' },
+  { w: '会[あ]う', m: 'to meet', pos: 'verb' },
+  { w: '今[いま]', m: 'now' },
+  { w: '降[ふ]る', m: 'to fall (rain, snow)', pos: 'verb' },
+  { w: 'すし', m: 'sushi' },
+  { w: 'タクシー', m: 'taxi' },
+  { w: '眠[ねむ]い', m: 'sleepy', pos: 'adj' },
+  { w: 'ある', m: 'to exist, be (things); to have', pos: 'verb' },
+  { w: 'いる', m: 'to exist, be (people, animals)', pos: 'verb' },
 ]
 
 export const GLOSSARY: Record<string, string> = {
@@ -89,11 +114,21 @@ export const GLOSSARY: Record<string, string> = {
   はじめまして: 'nice to meet you', よろしく: 'please treat me well', お願いします: 'please (polite request)',
   ありがとうございます: 'thank you (polite)', どういたしまして: "you're welcome",
   アキ: 'Aki (a name)', 六時: "six o'clock", 二つ目: 'the second (one)', 五分: 'five minutes', ぐらい: 'about, around',
+  その: 'that (before a noun, near you)', あの: 'that (before a noun, over there)', 田中さん: 'Mr./Ms. Tanaka',
+  じゃありません: 'is not (polite)', ません: 'not (verb ending)', な: 'links a な-adjective to a noun', から: 'because, so (after the reason)', 九時: "nine o'clock", 大好き: 'love, really like (な-adjective)',
 }
 
+export const GRAMMAR_UNITS: GrammarUnit[] = [
+  { n: 1, title: 'Saying what things are', goal: 'Say what something is or isn’t, ask simple questions, and point at things.' },
+  { n: 2, title: 'Doing things', goal: 'Talk about what you do, did and don’t do: where, how and with whom.' },
+  { n: 3, title: 'Describing and asking', goal: 'Describe things, say what you like and what exists, make requests and invitations.' },
+  { n: 4, title: 'Connecting ideas', goal: 'Say what is happening now, what you want to do, and why.' },
+]
+
 export const GRAMMAR: GrammarPoint[] = [
+  // ---- Unit 1 ----
   {
-    id: 'wa-desu', title: 'A は B です', pattern: 'A は B です',
+    id: 'wa-desu', unit: 1, title: 'A は B です', pattern: 'A は B です',
     explain: [
       'は marks the topic: what the sentence is about. As a particle it is read "wa", not "ha".',
       'です ends the sentence politely: "A is B". There is no word for "a" or "the".',
@@ -106,10 +141,14 @@ export const GRAMMAR: GrammarPoint[] = [
       { s: '私[わたし] は 先生[せんせい] です 。', en: 'I am a teacher.' },
       { s: '猫[ねこ] は 小[ちい]さい です 。', en: 'The cat is small.', distract: ['を'] },
       { s: '日本語[にほんご] は 楽[たの]しい です 。', en: 'Japanese is fun.', distract: ['の'] },
+      { s: '田中[たなか]さん は 日本人[にほんじん] です 。', en: 'Mr. Tanaka is Japanese.' },
     ],
+    focus: ['は'], confusers: ['を', 'に', 'の'],
+    mistakes: [{ wrong: '私[わたし] を 学生[がくせい] です 。', right: '私[わたし] は 学生[がくせい] です 。', why: 'を marks the object of an action. "I am …" needs the topic marker は.' }],
+    related: ['ja-arimasen', 'mo'],
   },
   {
-    id: 'ka', title: 'Questions with か', pattern: '… です か',
+    id: 'ka', unit: 1, title: 'Questions with か', pattern: '… です か',
     explain: [
       'Add か to the end of a statement to make it a question. Word order does not change.',
       'Question words (何 what, どこ where, 誰 who) sit where the answer would go.',
@@ -122,11 +161,37 @@ export const GRAMMAR: GrammarPoint[] = [
       { s: 'あなた は 先生[せんせい] です か 。', en: 'Are you a teacher?' },
       { s: '駅[えき] は どこ です か 。', en: 'Where is the station?', distract: ['を'] },
       { s: 'それ は 何[なん]=何 です か 。', en: 'What is that?' },
+      { s: 'あの 人[ひと] は 誰[だれ] です か 。', en: 'Who is that person?' },
     ],
+    focus: ['か'], confusers: ['ね', 'よ', 'の'],
+    mistakes: [{ wrong: 'これ は か 何[なん]=何 です 。', right: 'これ は 何[なん]=何 です か 。', why: 'か goes at the very end, after です.' }],
+    related: ['wa-desu'],
   },
   {
-    id: 'no', title: 'Possession with の', pattern: 'A の B',
-    explain: ['の links two nouns: A の B = "A\'s B" or "B of A". The owner comes first.'],
+    id: 'ja-arimasen', unit: 1, title: 'Is not: じゃありません', pattern: 'A は B じゃありません',
+    explain: [
+      'The negative of です is じゃありません: "A is not B".',
+      'In writing and formal speech you will also see ではありません. Casually, friends say じゃない.',
+    ],
+    examples: [
+      { s: '私[わたし] は 先生[せんせい] じゃありません 。', en: 'I am not a teacher.' },
+      { s: 'これ は 水[みず] じゃありません 。 お茶[ちゃ] です 。', en: 'This isn’t water. It’s tea.' },
+    ],
+    exercises: [
+      { s: 'あの 人[ひと] は 学生[がくせい] じゃありません 。', en: 'That person is not a student.', distract: ['です'] },
+      { s: 'それ は 私[わたし] の 本[ほん] じゃありません 。', en: 'That is not my book.' },
+      { s: '田中[たなか]さん は 先生[せんせい] じゃありません 。', en: 'Mr. Tanaka is not a teacher.' },
+    ],
+    focus: ['じゃありません'], confusers: ['です', 'でした', 'ません'],
+    mistakes: [{ wrong: '私[わたし] は 学生[がくせい] ません 。', right: '私[わたし] は 学生[がくせい] じゃありません 。', why: 'ません is for verbs. After a noun, です becomes じゃありません.' }],
+    related: ['wa-desu', 'masen'],
+  },
+  {
+    id: 'no', unit: 1, title: 'Possession with の', pattern: 'A の B',
+    explain: [
+      'の links two nouns: A の B = "A\'s B" or "B of A". The owner comes first.',
+      'It also describes: 日本の車 = "a Japanese car", 日本語の先生 = "a Japanese teacher".',
+    ],
     examples: [
       { s: 'これ は 私[わたし] の 本[ほん] です 。', en: 'This is my book.' },
       { s: '先生[せんせい] の 猫[ねこ] は 大[おお]きい です 。', en: "The teacher's cat is big." },
@@ -135,10 +200,56 @@ export const GRAMMAR: GrammarPoint[] = [
       { s: 'それ は 友達[ともだち] の 家[いえ] です 。', en: "That is my friend's house." },
       { s: 'これ は 先生[せんせい] の 本[ほん] です 。', en: "This is the teacher's book.", distract: ['を'] },
       { s: '私[わたし] の 猫[ねこ] は 小[ちい]さい です 。', en: 'My cat is small.' },
+      { s: '日本語[にほんご] の 先生[せんせい] です 。', en: 'She is a Japanese teacher.' },
     ],
+    focus: ['の'], confusers: ['は', 'を', 'に'],
+    mistakes: [{ wrong: 'これ は 私[わたし] 本[ほん] です 。', right: 'これ は 私[わたし] の 本[ほん] です 。', why: 'Two nouns need の between them: 私の本, not 私本.' }],
+    related: ['kosoado'],
   },
   {
-    id: 'wo-masu', title: 'Objects with を + ます verbs', pattern: 'A は B を Verb-ます',
+    id: 'kosoado', unit: 1, title: 'This and that: これ · この', pattern: 'これ / それ / あれ · この / その / あの + noun',
+    explain: [
+      'こ = near me, そ = near you, あ = over there, away from both of us. ど = which?',
+      'これ / それ / あれ stand alone: "this one". この / その / あの must come before a noun: この本 "this book".',
+    ],
+    examples: [
+      { s: 'あれ は 学校[がっこう] です 。', en: 'That (over there) is a school.' },
+      { s: 'この 本[ほん] は 高[たか]い です 。', en: 'This book is expensive.' },
+    ],
+    exercises: [
+      { s: 'あれ は 駅[えき] です 。', en: 'That over there is the station.', distract: ['この'] },
+      { s: 'この 猫[ねこ] は 小[ちい]さい です 。', en: 'This cat is small.', distract: ['これ'] },
+      { s: 'その 本[ほん] は 私[わたし] の です 。', en: 'That book (near you) is mine.' },
+      { s: 'あの 人[ひと] は 先生[せんせい] です 。', en: 'That person over there is a teacher.', distract: ['あれ'] },
+    ],
+    focus: ['これ', 'それ', 'あれ', 'この', 'その', 'あの'],
+    mistakes: [{ wrong: 'これ 本[ほん] は 高[たか]い です 。', right: 'この 本[ほん] は 高[たか]い です 。', why: 'Before a noun, use この / その / あの. これ stands alone.' }],
+    related: ['no'],
+  },
+  {
+    id: 'mo', unit: 1, title: 'Also: も', pattern: 'A も B です',
+    explain: [
+      'も means "also, too". It replaces は (or が / を): 私も学生です "I am a student too".',
+      'A も B も = "both A and B".',
+    ],
+    examples: [
+      { s: '私[わたし] も 学生[がくせい] です 。', en: 'I am a student too.' },
+      { s: '猫[ねこ] も 犬[いぬ] も 好[す]き です 。', en: 'I like both cats and dogs.' },
+    ],
+    exercises: [
+      { s: '田中[たなか]さん も 先生[せんせい] です 。', en: 'Mr. Tanaka is a teacher too.', distract: ['は'] },
+      { s: 'これ も 私[わたし] の 本[ほん] です 。', en: 'This is also my book.' },
+      { s: 'あれ も 学校[がっこう] です 。', en: 'That is a school too.' },
+      { s: '私[わたし] も 日本人[にほんじん] です 。', en: 'I am Japanese too.' },
+    ],
+    focus: ['も'], confusers: ['は', 'を', 'の'],
+    mistakes: [{ wrong: '私[わたし] は も 学生[がくせい] です 。', right: '私[わたし] も 学生[がくせい] です 。', why: 'も replaces は. Don’t use both.' }],
+    related: ['wa-desu', 'to'],
+  },
+
+  // ---- Unit 2 ----
+  {
+    id: 'wo-masu', unit: 2, title: 'Objects with を + ます verbs', pattern: 'A は B を Verb-ます',
     explain: [
       'を (read "o") marks the object, the thing the action is done to.',
       'The verb always comes last. The ます form is polite present/future: 食べる → 食べます, 飲む → 飲みます.',
@@ -151,13 +262,17 @@ export const GRAMMAR: GrammarPoint[] = [
       { s: '私[わたし] は 本[ほん] を 読[よ]みます=読む 。', en: 'I read a book.', distract: ['は'] },
       { s: '友達[ともだち] は コーヒー を 飲[の]みます=飲む 。', en: 'My friend drinks coffee.' },
       { s: '毎日[まいにち] 日本語[にほんご] を 勉強[べんきょう]します=勉強 。', en: 'I study Japanese every day.', ok: ['日本語を毎日勉強します。'] },
+      { s: 'ご飯[はん] を 食[た]べます=食べる 。', en: 'I eat a meal.' },
     ],
+    focus: ['を'], confusers: ['は', 'に', 'が'],
+    mistakes: [{ wrong: '私[わたし] は 飲[の]みます=飲む 水[みず] を 。', right: '私[わたし] は 水[みず] を 飲[の]みます=飲む 。', why: 'The verb always comes last in Japanese.' }],
+    related: ['masen', 'mashita'],
   },
   {
-    id: 'ni-iku', title: 'Going places: に / へ', pattern: 'Place に 行きます',
+    id: 'ni-iku', unit: 2, title: 'Going places: に / へ', pattern: 'Place に 行きます',
     explain: [
-      'に (or へ) marks the destination of movement verbs like 行く (go) and 来る (come).',
-      'に also marks a point in time: 六時に = at six o\'clock. Days like 明日 (tomorrow) need no particle.',
+      'に (or へ, read "e") marks the destination of movement verbs like 行く (go) and 来る (come).',
+      'に also marks a clock time: 六時に = at six o\'clock. Words like 明日 (tomorrow) and 毎日 take no particle.',
     ],
     examples: [
       { s: '明日[あした] 学校[がっこう] に 行[い]きます=行く 。', en: 'I will go to school tomorrow.' },
@@ -167,10 +282,177 @@ export const GRAMMAR: GrammarPoint[] = [
       { s: '私[わたし] は 駅[えき] に 行[い]きます=行く 。', en: 'I go to the station.', distract: ['を'] },
       { s: '友達[ともだち] が 家[いえ] に 来[き]ます=来る 。', en: 'A friend comes to my house.' },
       { s: '明日[あした] 公園[こうえん] へ 行[い]きます=行く 。', en: 'I will go to the park tomorrow.' },
+      { s: '九時[くじ] に 寝[ね]ます=寝る 。', en: 'I go to bed at nine.' },
     ],
+    focus: ['に', 'へ'], confusers: ['を', 'で', 'は'],
+    mistakes: [{ wrong: '駅[えき] を 行[い]きます=行く 。', right: '駅[えき] に 行[い]きます=行く 。', why: 'The place you go to takes に (or へ), not を.' }],
+    related: ['de'],
   },
   {
-    id: 'te-kudasai', title: 'Requests: て-form + ください', pattern: 'Verb-て ください',
+    id: 'masen', unit: 2, title: 'Not doing: ～ません', pattern: 'Verb-ません',
+    explain: [
+      'Swap ます for ません to make a verb negative: 飲みます → 飲みません "I don\'t drink / won\'t drink".',
+      'Like ます, it covers both the present and the future.',
+    ],
+    examples: [
+      { s: 'コーヒー を 飲[の]みません=飲む 。', en: 'I don’t drink coffee.' },
+      { s: '明日[あした] 学校[がっこう] に 行[い]きません=行く 。', en: 'I won’t go to school tomorrow.' },
+    ],
+    exercises: [
+      { s: '私[わたし] は 肉[にく] を 食[た]べません=食べる 。', en: 'I don’t eat meat.' },
+      { s: '毎日[まいにち] テレビ を 見[み]ません=見る 。', en: 'I don’t watch TV every day.', ok: ['テレビを毎日見ません。'] },
+      { s: '友達[ともだち] は 来[き]ません=来る 。', en: 'My friend isn’t coming.' },
+      { s: '私[わたし] は お茶[ちゃ] を 飲[の]みません=飲む 。', en: 'I don’t drink tea.' },
+    ],
+    focus: ['～ません'], confusers: ['～ます', '～ました'],
+    related: ['wo-masu', 'mashita', 'ja-arimasen'],
+  },
+  {
+    id: 'mashita', unit: 2, title: 'Past: ～ました', pattern: 'Verb-ました · Verb-ませんでした',
+    explain: [
+      'Past tense: ます → ました (did), ません → ませんでした (didn\'t).',
+      'Japanese has only two tenses, past and non-past, so this is all you need for polite verbs.',
+    ],
+    examples: [
+      { s: '昨日[きのう] 映画[えいが] を 見[み]ました=見る 。', en: 'I watched a movie yesterday.' },
+      { s: '朝[あさ]ご飯[はん] を 食[た]べませんでした=食べる 。', en: 'I didn’t eat breakfast.' },
+    ],
+    exercises: [
+      { s: '昨日[きのう] 本[ほん] を 読[よ]みました=読む 。', en: 'I read a book yesterday.', distract: ['読[よ]みます=読む'] },
+      { s: '昨日[きのう] 学校[がっこう] に 行[い]きませんでした=行く 。', en: 'I didn’t go to school yesterday.' },
+      { s: '六時[ろくじ] に 起[お]きました=起きる 。', en: 'I got up at six.' },
+      { s: '友達[ともだち] に 会[あ]いました=会う 。', en: 'I met a friend.' },
+    ],
+    focus: ['～ませんでした', '～ました'], confusers: ['～ます', '～ません'],
+    mistakes: [{ wrong: '昨日[きのう] 映画[えいが] を 見[み]ます=見る 。', right: '昨日[きのう] 映画[えいが] を 見[み]ました=見る 。', why: '昨日 (yesterday) is in the past, so the verb needs ～ました.' }],
+    related: ['masen'],
+  },
+  {
+    id: 'de', unit: 2, title: 'Where and how: で', pattern: 'Place で Verb · Tool で Verb',
+    explain: [
+      'で marks where an action happens: 図書館で勉強します "I study at the library".',
+      'で also marks the means: 電車で "by train", 箸で "with chopsticks", 日本語で "in Japanese".',
+    ],
+    examples: [
+      { s: '図書館[としょかん] で 勉強[べんきょう]します=勉強 。', en: 'I study at the library.' },
+      { s: '電車[でんしゃ] で 学校[がっこう] に 行[い]きます=行く 。', en: 'I go to school by train.' },
+    ],
+    exercises: [
+      { s: '家[いえ] で 映画[えいが] を 見[み]ます=見る 。', en: 'I watch movies at home.', distract: ['に'] },
+      { s: 'バス で 駅[えき] に 行[い]きます=行く 。', en: 'I go to the station by bus.' },
+      { s: '箸[はし] で 食[た]べます=食べる 。', en: 'I eat with chopsticks.' },
+      { s: '公園[こうえん] で 本[ほん] を 読[よ]みます=読む 。', en: 'I read books in the park.' },
+    ],
+    focus: ['で'], confusers: ['に', 'を', 'が'],
+    mistakes: [{ wrong: '図書館[としょかん] に 勉強[べんきょう]します=勉強 。', right: '図書館[としょかん] で 勉強[べんきょう]します=勉強 。', why: 'Where an action happens takes で. に is for where you go or where something is.' }],
+    related: ['ni-iku', 'aru-iru'],
+  },
+  {
+    id: 'to', unit: 2, title: 'And / with: と', pattern: 'A と B · Person と Verb',
+    explain: [
+      'A と B = "A and B", for a complete list of nouns.',
+      'Person と + verb = "with someone": 友達と行きます "I go with a friend".',
+    ],
+    examples: [
+      { s: 'パン と 卵[たまご] を 買[か]いました=買う 。', en: 'I bought bread and eggs.' },
+      { s: '友達[ともだち] と 映画[えいが] を 見[み]ます=見る 。', en: 'I watch a movie with a friend.' },
+    ],
+    exercises: [
+      { s: '水[みず] と お茶[ちゃ] を 買[か]います=買う 。', en: 'I buy water and tea.' },
+      { s: '母[はは] と 話[はな]しました=話す 。', en: 'I talked with my mother.' },
+      { s: '猫[ねこ] と 犬[いぬ] が 好[す]き です 。', en: 'I like cats and dogs.' },
+      { s: '先生[せんせい] と 一緒[いっしょ]に 行[い]きます=行く 。', en: 'I’ll go together with the teacher.' },
+    ],
+    focus: ['と'], confusers: ['も', 'の', 'で'],
+    mistakes: [{ wrong: '映画[えいが] を 見[み]ました=見る と 本[ほん] を 読[よ]みました=読む 。', right: '映画[えいが] を 見[み]ました=見る 。 それから 本[ほん] を 読[よ]みました=読む 。', why: 'と joins nouns only. To link actions, use separate sentences (or the て-form, later).' }],
+    related: ['mo'],
+  },
+
+  // ---- Unit 3 ----
+  {
+    id: 'i-adj', unit: 3, title: 'い-adjectives', pattern: '高い · 高くない · 高かった',
+    explain: [
+      'い-adjectives end in い and go straight before a noun: 高い本 "an expensive book".',
+      'They change their own ending: negative い → くない, past い → かった. Add です to be polite.',
+      'いい (good) is irregular: よくない, よかった.',
+    ],
+    examples: [
+      { s: 'この 本[ほん] は 高[たか]くない=高い です 。', en: 'This book is not expensive.' },
+      { s: '昨日[きのう] は 楽[たの]しかった=楽しい です 。', en: 'Yesterday was fun.' },
+    ],
+    exercises: [
+      { s: '大[おお]きい 犬[いぬ] です 。', en: 'It’s a big dog.' },
+      { s: 'この パン は おいしくない=おいしい です 。', en: 'This bread isn’t tasty.' },
+      { s: '映画[えいが] は 楽[たの]しかった=楽しい です 。', en: 'The movie was fun.', distract: ['楽[たの]しい'] },
+      { s: '今日[きょう] は 寒[さむ]い です 。', en: 'It’s cold today.' },
+    ],
+    focus: ['～くない', '～かった', '～い'], confusers: ['～い', '～くない', '～かった'],
+    mistakes: [{ wrong: 'この 本[ほん] は 高[たか]い じゃありません 。', right: 'この 本[ほん] は 高[たか]くない=高い です 。', why: 'い-adjectives make their own negative: 高い → 高くない. じゃありません is for nouns and な-adjectives.' }],
+    related: ['na-adj'],
+  },
+  {
+    id: 'na-adj', unit: 3, title: 'な-adjectives', pattern: '静かな公園 · 静かです',
+    explain: [
+      'な-adjectives (静か quiet, 有名 famous, 元気 well, 好き liked) add な before a noun: 静かな公園.',
+      'Otherwise they act like nouns: 静かです, 静かじゃありません.',
+      'Watch out: きれい (pretty, clean) ends in い but is a な-adjective: きれいな花.',
+    ],
+    examples: [
+      { s: 'ここ は 静[しず]か な 公園[こうえん] です 。', en: 'This is a quiet park.' },
+      { s: '私[わたし] は 元気[げんき] です 。', en: 'I’m well.' },
+    ],
+    exercises: [
+      { s: '有名[ゆうめい] な 先生[せんせい] です 。', en: 'He is a famous teacher.' },
+      { s: '駅[えき] は 静[しず]か じゃありません 。', en: 'The station is not quiet.' },
+      { s: 'きれい な 花[はな] です 。', en: 'It’s a pretty flower.', distract: ['の'] },
+      { s: '田中[たなか]さん は 元気[げんき] です 。', en: 'Mr. Tanaka is well.' },
+    ],
+    focus: ['な'], confusers: ['の', 'は', 'を'],
+    mistakes: [{ wrong: '静[しず]か 公園[こうえん] です 。', right: '静[しず]か な 公園[こうえん] です 。', why: 'A な-adjective needs な before a noun.' }],
+    related: ['i-adj', 'ga-suki'],
+  },
+  {
+    id: 'ga-suki', unit: 3, title: 'Likes: が 好きです', pattern: 'Thing が 好きです',
+    explain: [
+      '好き is a な-adjective ("liked"), not a verb, so the thing you like takes が: 猫が好きです "I like cats".',
+      '大好き = "love". Not liking: 好きじゃありません.',
+    ],
+    examples: [
+      { s: '猫[ねこ] が 好[す]き です 。', en: 'I like cats.' },
+      { s: '音楽[おんがく] が 大好[だいす]き です 。', en: 'I love music.' },
+    ],
+    exercises: [
+      { s: '私[わたし] は 犬[いぬ] が 好[す]き です 。', en: 'I like dogs.', distract: ['を'] },
+      { s: '肉[にく] が 好[す]き じゃありません 。', en: 'I don’t like meat.' },
+      { s: 'コーヒー が 大好[だいす]き です 。', en: 'I love coffee.' },
+      { s: '何[なに] が 好[す]き です か 。', en: 'What do you like?' },
+    ],
+    focus: ['が'], confusers: ['を', 'に', 'で'],
+    mistakes: [{ wrong: '私[わたし] は 猫[ねこ] を 好[す]き です 。', right: '私[わたし] は 猫[ねこ] が 好[す]き です 。', why: '好き is not a verb, so the liked thing takes が, not を.' }],
+    related: ['na-adj'],
+  },
+  {
+    id: 'aru-iru', unit: 3, title: 'There is: あります / います', pattern: 'Place に Thing が あります / います',
+    explain: [
+      'あります is for things and plants; います is for people and animals.',
+      'Place に + thing が + あります/います = "there is … in/at place". 時間があります also means "I have time".',
+    ],
+    examples: [
+      { s: '公園[こうえん] に 猫[ねこ] が います=いる 。', en: 'There is a cat in the park.' },
+      { s: 'ここ に 本[ほん] が あります=ある 。', en: 'There is a book here.' },
+    ],
+    exercises: [
+      { s: '駅[えき] に 電車[でんしゃ] が あります=ある 。', en: 'There is a train at the station.' },
+      { s: '家[いえ] に 犬[いぬ] が います=いる 。', en: 'There is a dog at home.', distract: ['あります=ある'] },
+      { s: '学校[がっこう] に 先生[せんせい] が います=いる 。', en: 'There are teachers at the school.' },
+      { s: '時間[じかん] が ありません=ある 。', en: 'I don’t have time.' },
+    ],
+    focus: ['あります', 'います', 'ありません'], confusers: ['あります=ある', 'います=いる', 'です'],
+    mistakes: [{ wrong: '公園[こうえん] に 犬[いぬ] が あります=ある 。', right: '公園[こうえん] に 犬[いぬ] が います=いる 。', why: 'Animals and people take います. あります is for objects.' }],
+    related: ['de', 'te-imasu'],
+  },
+  {
+    id: 'te-kudasai', unit: 3, title: 'Requests: て-form + ください', pattern: 'Verb-て ください',
     explain: [
       'て-form + ください = "please do …".',
       'Making the て-form: う/つ/る → って, む/ぶ/ぬ → んで, く → いて, ぐ → いで, す → して. Irregular: する → して, 来る → きて, 行く → いって.',
@@ -181,10 +463,96 @@ export const GRAMMAR: GrammarPoint[] = [
       { s: 'ゆっくり 話[はな]して=話す ください 。', en: 'Please speak slowly.' },
     ],
     exercises: [
-      { s: 'ここ で 待[ま]って=待つ ください 。', en: 'Please wait here.', distract: ['を'] },
-      { s: 'これ を 読[よ]んで=読む ください 。', en: 'Please read this.' },
+      { s: 'ここ で 待[ま]って=待つ ください 。', en: 'Please wait here.', pick: { at: 2, wrong: ['待[ま]ちて=待つ', '待[ま]んで=待つ'] } },
+      { s: 'これ を 読[よ]んで=読む ください 。', en: 'Please read this.', pick: { at: 2, wrong: ['読[よ]みて=読む', '読[よ]って=読む'] } },
       { s: '水[みず] を 飲[の]んで=飲む ください 。', en: 'Please drink water.', distract: ['に'] },
+      { s: '名前[なまえ] を 書[か]いて=書く ください 。', en: 'Please write your name.' },
     ],
+    focus: ['～って', '～んで', '～いて', '～して'],
+    mistakes: [{ wrong: 'ゆっくり 話[はな]します=話す ください 。', right: 'ゆっくり 話[はな]して=話す ください 。', why: 'ください needs the て-form before it: 話す → 話して.' }],
+    related: ['te-imasu'],
+  },
+  {
+    id: 'mashou', unit: 3, title: 'Invitations: ～ませんか / ～ましょう', pattern: 'Verb-ませんか · Verb-ましょう',
+    explain: [
+      '～ませんか ("won\'t you …?") is the polite way to invite someone: 映画を見ませんか "Would you like to see a movie?"',
+      '～ましょう = "let\'s …". It is also the natural way to say yes to an invitation: ええ、見ましょう.',
+    ],
+    examples: [
+      { s: '一緒[いっしょ]に 映画[えいが] を 見[み]ません=見る か 。', en: 'Would you like to watch a movie together?' },
+      { s: '駅[えき] で 会[あ]いましょう=会う 。', en: 'Let’s meet at the station.' },
+    ],
+    exercises: [
+      { s: 'コーヒー を 飲[の]みません=飲む か 。', en: 'Would you like to drink some coffee?' },
+      { s: '友達[ともだち] と 一緒[いっしょ]に 行[い]きましょう=行く 。', en: 'Let’s go together with our friends.' },
+      { s: '公園[こうえん] で 歩[ある]きましょう=歩く 。', en: 'Let’s walk in the park.' },
+      { s: '土曜日[どようび] に 会[あ]いません=会う か 。', en: 'Shall we meet on Saturday?' },
+    ],
+    focus: ['～ましょう', '～ません'], confusers: ['～ます', '～ました'],
+    related: ['masen'],
+  },
+
+  // ---- Unit 4 ----
+  {
+    id: 'te-imasu', unit: 4, title: 'Ongoing: ～ています', pattern: 'Verb-て います',
+    explain: [
+      'て-form + います = doing it right now: 読んでいます "I am reading".',
+      'It also describes a lasting state, like where you live or work.',
+    ],
+    examples: [
+      { s: '今[いま] 本[ほん] を 読[よ]んで=読む います=いる 。', en: 'I’m reading a book now.' },
+      { s: '猫[ねこ] が 寝[ね]て=寝る います=いる 。', en: 'The cat is sleeping.' },
+    ],
+    exercises: [
+      { s: '友達[ともだち] を 待[ま]って=待つ います=いる 。', en: 'I’m waiting for a friend.' },
+      { s: '雨[あめ] が 降[ふ]って=降る います=いる 。', en: 'It’s raining.' },
+      { s: '母[はは] は 音楽[おんがく] を 聞[き]いて=聞く います=いる 。', en: 'My mother is listening to music.' },
+      { s: '先生[せんせい] は 話[はな]して=話す います=いる 。', en: 'The teacher is talking.' },
+    ],
+    focus: ['います'], confusers: ['あります=ある', 'です', 'ください'],
+    mistakes: [{ wrong: '今[いま] 本[ほん] を 読[よ]みます=読む います=いる 。', right: '今[いま] 本[ほん] を 読[よ]んで=読む います=いる 。', why: 'います attaches to the て-form: 読む → 読んで → 読んでいます.' }],
+    related: ['te-kudasai', 'aru-iru'],
+  },
+  {
+    id: 'tai', unit: 4, title: 'Wanting to: ～たいです', pattern: 'Verb-stem たい です',
+    explain: [
+      'Take the ます form, drop ます, add たい: 食べます → 食べたい "want to eat".',
+      'たい acts like an い-adjective: 食べたくない "don\'t want to eat". Add です to be polite.',
+      'Use it for yourself, or to ask "you". For other people it sounds presumptuous.',
+    ],
+    examples: [
+      { s: '日本[にほん] に 行[い]きたい=行く です 。', en: 'I want to go to Japan.' },
+      { s: 'お茶[ちゃ] が 飲[の]みたい=飲む です 。', en: 'I want to drink tea.' },
+    ],
+    exercises: [
+      { s: 'すし を 食[た]べたい=食べる です 。', en: 'I want to eat sushi.' },
+      { s: '映画[えいが] を 見[み]たい=見る です 。', en: 'I want to watch a movie.' },
+      { s: '今日[きょう] は 勉強[べんきょう]したくない=勉強 です 。', en: 'I don’t want to study today.' },
+      { s: '何[なに] を 食[た]べたい=食べる です か 。', en: 'What do you want to eat?' },
+    ],
+    focus: ['～たくない', '～たい'], confusers: ['～ます', '～ました'],
+    mistakes: [{ wrong: 'すし を 食[た]べますたい=食べる です 。', right: 'すし を 食[た]べたい=食べる です 。', why: 'たい attaches to the stem: 食べます → 食べ → 食べたい.' }],
+    related: ['i-adj', 'mashou'],
+  },
+  {
+    id: 'kara', unit: 4, title: 'Because: から', pattern: 'Reason から Result',
+    explain: [
+      'Reason + から + result: 雨ですから、行きません "It\'s raining, so I won\'t go".',
+      'The reason comes first, the opposite of English "I won\'t go because it\'s raining".',
+    ],
+    examples: [
+      { s: '雨[あめ] です から 、 家[いえ] に います=いる 。', en: 'It’s raining, so I’ll stay home.' },
+      { s: '時間[じかん] が ありません=ある から 、 タクシー で 行[い]きます=行く 。', en: 'I don’t have time, so I’ll go by taxi.' },
+    ],
+    exercises: [
+      { s: '高[たか]い です から 買[か]いません=買う 。', en: 'It’s expensive, so I won’t buy it.' },
+      { s: '眠[ねむ]い です から 寝[ね]ます=寝る 。', en: 'I’m sleepy, so I’ll go to bed.' },
+      { s: '雨[あめ] です から 行[い]きません=行く 。', en: 'It’s raining, so I won’t go.' },
+      { s: '好[す]き です から 毎日[まいにち] 聞[き]きます=聞く 。', en: 'I like it, so I listen every day.' },
+    ],
+    focus: ['から'], confusers: ['と', 'も', 'で'],
+    mistakes: [{ wrong: 'から 雨[あめ] です 行[い]きません=行く 。', right: '雨[あめ] です から 行[い]きません=行く 。', why: 'から comes right after the reason, not before it.' }],
+    related: ['to'],
   },
 ]
 

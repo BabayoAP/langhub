@@ -1,4 +1,4 @@
-import type { GrammarPoint, Reading, SoundChart, ToneSystem, VocabItem } from '../../core/types'
+import type { GrammarPoint, GrammarUnit, Reading, SoundChart, ToneSystem, VocabItem } from '../../core/types'
 
 export const VOCAB: VocabItem[] = [
   { w: '我[wǒ]', m: 'I, me' },
@@ -88,6 +88,32 @@ export const VOCAB: VocabItem[] = [
   { w: '谢谢[xièxie]', m: 'thank you' },
   { w: '再见[zàijiàn]', m: 'goodbye' },
   { w: '对不起[duìbuqǐ]', m: 'sorry' },
+  // Added with grammar v2
+  { w: '也[yě]', m: 'also, too' },
+  { w: '都[dōu]', m: 'all, both' },
+  { w: '他们[tāmen]', m: 'they, them' },
+  { w: '时间[shíjiān]', m: 'time' },
+  { w: '名字[míngzi]', m: 'name' },
+  { w: '二[èr]', m: 'two (counting)' },
+  { w: '两[liǎng]', m: 'two (before a measure word)' },
+  { w: '请[qǐng]', m: 'please; to invite' },
+  { w: '给[gěi]', m: 'to give; for' },
+  { w: '会[huì]', m: 'can (learned skill); will' },
+  { w: '能[néng]', m: 'can, be able to' },
+  { w: '做饭[zuòfàn]', m: 'to cook' },
+  { w: '过[guo]', m: 'experienced (after a verb)' },
+  { w: '学[xué]', m: 'to learn' },
+  { w: '饭[fàn]', m: 'meal; cooked rice' },
+  { w: '正在[zhèngzài]', m: 'in the middle of (doing)' },
+  { w: '做[zuò]', m: 'to do, make' },
+  { w: '冷[lěng]', m: 'cold' },
+  { w: '更[gèng]', m: 'even more' },
+  { w: '下雨[xiàyǔ]', m: 'to rain' },
+  { w: '忙[máng]', m: 'busy' },
+  { w: '因为[yīnwèi]', m: 'because' },
+  { w: '所以[suǒyǐ]', m: 'so, therefore' },
+  { w: '但是[dànshì]', m: 'but' },
+  { w: '走[zǒu]', m: 'to walk; to leave' },
 ]
 
 export const GLOSSARY: Record<string, string> = {
@@ -95,6 +121,7 @@ export const GLOSSARY: Record<string, string> = {
   呢: 'and you? / softening particle', 和: 'and (between nouns)', 没: "didn't (short for 没有)",
   上: 'on, above', 就: 'then, just', 比: 'compared with (A 比 B …)', 几: 'how many (small numbers)',
   块: 'kuài, unit of money (yuan)', 好的: 'OK, sure', 小明: 'Xiao Ming (a name)',
+  吧: 'suggestion particle (let’s …; … right?)',
 }
 
 /** Simplified → Traditional for characters used in this pack's content. */
@@ -104,7 +131,7 @@ export const TRAD: Record<string, string> = Object.fromEntries(
     '电電 妈媽 谢謝 见見 对對 个個 两兩 苹蘋 园園 铁鐵 车車 马馬 吗嗎 爱愛 没沒 来來 时時 间間 乐樂',
     '听聽 开開 门門 东東 边邊 认認 识識 汉漢 语語 视視 会會 样樣 长長 点點 动動 给給 让讓 从從',
     '远遠 进進 过過 还還 热熱 岁歲 鱼魚 鸡雞 读讀 写寫 问問 网網 卖賣 帮幫 准準 备備 节節 华華',
-    '饿餓 飞飛 菜菜 谢謝 对對 晚晚 黄黃 脑腦 机機 猫貓 啡啡 闹鬧 骂罵 汤湯 诗詩 亿億 无無 雾霧 烫燙 熊熊',
+    '为為 请請 几幾 饿餓 飞飛 菜菜 谢謝 对對 晚晚 黄黃 脑腦 机機 猫貓 啡啡 闹鬧 骂罵 汤湯 诗詩 亿億 无無 雾霧 烫燙 熊熊',
   ]
     .join(' ')
     .split(' ')
@@ -229,9 +256,17 @@ export const TONES: ToneSystem = {
   tip: 'Third-tone sandhi: two 3rd tones in a row → the first becomes 2nd tone. 你好 is written nǐ hǎo but said ní hǎo.',
 }
 
+export const GRAMMAR_UNITS: GrammarUnit[] = [
+  { n: 1, title: 'The basics', goal: 'Say who and what things are, describe them, and ask yes/no questions.' },
+  { n: 2, title: 'Daily life', goal: 'Talk about what you have, where things are, how many, and what did or didn’t happen.' },
+  { n: 3, title: 'Wants and abilities', goal: 'Say what you want, can and have done, what is happening now, and compare things.' },
+  { n: 4, title: 'Connecting ideas', goal: 'Put time and place in the right order, give reasons, and make suggestions.' },
+]
+
 export const GRAMMAR: GrammarPoint[] = [
+  // ---- Unit 1 ----
   {
-    id: 'shi', title: 'A 是 B', pattern: 'A 是 B',
+    id: 'shi', unit: 1, title: 'A 是 B', pattern: 'A 是 B',
     explain: [
       '是 (shì) links two nouns: "A is B".',
       'Negate with 不: A 不是 B. Do not use 是 before adjectives. Use 很 instead (next lesson).',
@@ -244,10 +279,14 @@ export const GRAMMAR: GrammarPoint[] = [
       { s: '我们[wǒmen] 是[shì] 学生[xuésheng] 。', en: 'We are students.' },
       { s: '我[wǒ] 不[bù] 是[shì] 老师[lǎoshī] 。', en: 'I am not a teacher.', distract: ['没'] },
       { s: '他[tā] 是[shì] 我[wǒ] 的[de] 朋友[péngyou] 。', en: 'He is my friend.' },
+      { s: '她[tā] 是[shì] 中国[Zhōngguó] 人[rén] 。', en: 'She is Chinese.' },
     ],
+    focus: ['是'], confusers: ['很', '在', '有'],
+    mistakes: [{ wrong: '我[wǒ] 是[shì] 不[bù] 老师[lǎoshī] 。', right: '我[wǒ] 不[bù] 是[shì] 老师[lǎoshī] 。', why: '不 goes before 是: 不是 = "is not".' }],
+    related: ['hen', 'you'],
   },
   {
-    id: 'hen', title: 'Adjectives with 很', pattern: 'Subject 很 Adjective',
+    id: 'hen', unit: 1, title: 'Adjectives with 很', pattern: 'Subject 很 Adjective',
     explain: [
       'Adjectives act like verbs in Chinese, so they need no 是.',
       '很 (hěn, "very") is usually added even when you don\'t mean "very". It makes a plain statement sound natural.',
@@ -260,11 +299,18 @@ export const GRAMMAR: GrammarPoint[] = [
       { s: '苹果[píngguǒ] 很[hěn] 贵[guì] 。', en: 'Apples are expensive.', distract: ['是'] },
       { s: '咖啡[kāfēi] 很[hěn] 好喝[hǎohē] 。', en: 'The coffee is tasty.' },
       { s: '电影[diànyǐng] 很[hěn] 有意思[yǒuyìsi] 。', en: 'The movie is interesting.', distract: ['是'] },
+      { s: '这[zhè] 本[běn] 书[shū] 很[hěn] 贵[guì] 。', en: 'This book is expensive.' },
     ],
+    focus: ['很'], confusers: ['是', '在', '也'],
+    mistakes: [{ wrong: '天气[tiānqì] 是[shì] 好[hǎo] 。', right: '天气[tiānqì] 很[hěn] 好[hǎo] 。', why: 'Don’t put 是 before an adjective. Adjectives work on their own, usually with 很.' }],
+    related: ['shi', 'bi'],
   },
   {
-    id: 'ma', title: 'Yes/no questions with 吗', pattern: 'Statement + 吗？',
-    explain: ['Put 吗 (ma) at the end of a statement to ask a yes/no question. Word order stays the same.'],
+    id: 'ma', unit: 1, title: 'Yes/no questions with 吗', pattern: 'Statement + 吗？',
+    explain: [
+      'Put 吗 (ma) at the end of a statement to ask a yes/no question. Word order stays the same.',
+      'To answer, repeat the verb: 是 / 不是, 喝 / 不喝. There is no single word for "yes".',
+    ],
     examples: [
       { s: '你[nǐ] 是[shì] 学生[xuésheng] 吗[ma] ？', en: 'Are you a student?' },
       { s: '你[nǐ] 喝[hē] 茶[chá] 吗[ma] ？', en: 'Do you drink tea?' },
@@ -273,26 +319,14 @@ export const GRAMMAR: GrammarPoint[] = [
       { s: '你[nǐ] 喜欢[xǐhuan] 猫[māo] 吗[ma] ？', en: 'Do you like cats?' },
       { s: '他[tā] 是[shì] 老师[lǎoshī] 吗[ma] ？', en: 'Is he a teacher?' },
       { s: '你[nǐ] 有[yǒu] 钱[qián] 吗[ma] ？', en: 'Do you have money?', distract: ['的'] },
+      { s: '你[nǐ] 喝[hē] 咖啡[kāfēi] 吗[ma] ？', en: 'Do you drink coffee?' },
     ],
+    focus: ['吗'], confusers: ['呢', '的', '了'],
+    mistakes: [{ wrong: '你[nǐ] 是[shì] 吗[ma] 学生[xuésheng] ？', right: '你[nǐ] 是[shì] 学生[xuésheng] 吗[ma] ？', why: '吗 always goes at the very end.' }],
+    related: ['ne', 'qwords', 'ba'],
   },
   {
-    id: 'bu-mei', title: '不 vs 没', pattern: '不 + verb · 没(有) + verb',
-    explain: [
-      '不 (bù) negates habits, the present and the future: 我不喝咖啡 "I don\'t drink coffee".',
-      '没 / 没有 (méi / méiyǒu) negates 有 "have" and past actions: 我没去 "I didn\'t go".',
-    ],
-    examples: [
-      { s: '我[wǒ] 不[bù] 喝[hē] 咖啡[kāfēi] 。', en: "I don't drink coffee." },
-      { s: '我[wǒ] 没有[méiyǒu] 钱[qián] 。', en: "I don't have money." },
-    ],
-    exercises: [
-      { s: '我[wǒ] 不[bù] 喜欢[xǐhuan] 狗[gǒu] 。', en: "I don't like dogs.", distract: ['没'] },
-      { s: '她[tā] 没有[méiyǒu] 猫[māo] 。', en: "She doesn't have a cat.", distract: ['不'] },
-      { s: '我[wǒ] 昨天[zuótiān] 没[méi] 去[qù] 。', en: "I didn't go yesterday.", distract: ['不'], ok: ['昨天我没去。'] },
-    ],
-  },
-  {
-    id: 'de', title: 'Possession with 的', pattern: 'A 的 B',
+    id: 'de', unit: 1, title: 'Possession with 的', pattern: 'A 的 B',
     explain: [
       '的 (de) works like "\'s": 我的书 "my book", 老师的猫 "the teacher\'s cat".',
       'With close family it is often dropped: 我妈妈 "my mom".',
@@ -305,26 +339,74 @@ export const GRAMMAR: GrammarPoint[] = [
       { s: '这[zhè] 是[shì] 我[wǒ] 的[de] 咖啡[kāfēi] 。', en: 'This is my coffee.' },
       { s: '那[nà] 是[shì] 老师[lǎoshī] 的[de] 书[shū] 。', en: "That is the teacher's book.", distract: ['了'] },
       { s: '他[tā] 是[shì] 我[wǒ] 妈妈[māma] 的[de] 朋友[péngyou] 。', en: "He is my mom's friend." },
+      { s: '我[wǒ] 的[de] 猫[māo] 很[hěn] 小[xiǎo] 。', en: 'My cat is small.' },
     ],
+    focus: ['的'], confusers: ['了', '是', '吗'],
+    mistakes: [{ wrong: '这[zhè] 是[shì] 书[shū] 的[de] 我[wǒ] 。', right: '这[zhè] 是[shì] 我[wǒ] 的[de] 书[shū] 。', why: 'The owner comes first: 我的书 = "my book".' }],
   },
   {
-    id: 'le', title: 'Completed actions with 了', pattern: 'Verb + 了 + (number) object',
+    id: 'ye-dou', unit: 1, title: 'Also and all: 也 / 都', pattern: 'Subject 也 / 都 + Verb',
     explain: [
-      '了 (le) right after a verb shows the action is complete: 我买了三本书 "I bought three books".',
-      'Chinese has no tense. Time words (昨天 "yesterday") and 了 do that job.',
+      '也 (yě) = "also, too"; 都 (dōu) = "all, both".',
+      'Both go after the subject and before the verb, never at the start or end of the sentence like English "too".',
     ],
     examples: [
-      { s: '我[wǒ] 买[mǎi] 了[le] 三[sān] 本[běn] 书[shū] 。', en: 'I bought three books.' },
-      { s: '他[tā] 去[qù] 了[le] 商店[shāngdiàn] 。', en: 'He went to the shop.' },
+      { s: '我[wǒ] 也[yě] 是[shì] 学生[xuésheng] 。', en: 'I am a student too.' },
+      { s: '我们[wǒmen] 都[dōu] 喜欢[xǐhuan] 猫[māo] 。', en: 'We all like cats.' },
     ],
     exercises: [
-      { s: '我[wǒ] 喝[hē] 了[le] 一[yì]=一 杯[bēi] 茶[chá] 。', en: 'I drank a cup of tea.' },
-      { s: '我们[wǒmen] 看[kàn] 了[le] 电影[diànyǐng] 。', en: 'We watched a movie.', distract: ['的'] },
-      { s: '她[tā] 买[mǎi] 了[le] 苹果[píngguǒ] 。', en: 'She bought apples.' },
+      { s: '她[tā] 也[yě] 喝[hē] 茶[chá] 。', en: 'She drinks tea too.' },
+      { s: '他们[tāmen] 都[dōu] 是[shì] 老师[lǎoshī] 。', en: 'They are all teachers.' },
+      { s: '我[wǒ] 爸爸[bàba] 妈妈[māma] 都[dōu] 很[hěn] 好[hǎo] 。', en: 'My dad and mom are both well.' },
+      { s: '我[wǒ] 也[yě] 喜欢[xǐhuan] 音乐[yīnyuè] 。', en: 'I like music too.' },
     ],
+    focus: ['也', '都'], confusers: ['很', '是', '不'],
+    mistakes: [{ wrong: '也[yě] 我[wǒ] 是[shì] 学生[xuésheng] 。', right: '我[wǒ] 也[yě] 是[shì] 学生[xuésheng] 。', why: '也 goes after the subject, never at the start (unlike English "also").' }],
   },
   {
-    id: 'zai', title: 'Where things happen: 在', pattern: 'Subject 在 Place (Verb)',
+    id: 'ne', unit: 1, title: 'And you? 呢', pattern: 'Noun + 呢？',
+    explain: [
+      'After saying something about yourself, "X 呢？" asks "and X? / what about X?": 我很好，你呢？',
+      'With no context, "X 呢？" asks where something is: 我的书呢？ "Where’s my book?"',
+    ],
+    examples: [
+      { s: '我[wǒ] 很[hěn] 好[hǎo] ， 你[nǐ] 呢[ne] ？', en: 'I’m fine, and you?' },
+      { s: '我[wǒ] 的[de] 猫[māo] 呢[ne] ？', en: 'Where is my cat?' },
+    ],
+    exercises: [
+      { s: '你[nǐ] 爸爸[bàba] 呢[ne] ？', en: 'And your dad?' },
+      { s: '我[wǒ] 的[de] 书[shū] 呢[ne] ？', en: 'Where is my book?' },
+      { s: '我[wǒ] 是[shì] 学生[xuésheng] ， 你[nǐ] 呢[ne] ？', en: 'I’m a student. What about you?', distract: ['吗'] },
+      { s: '我[wǒ] 的[de] 钱[qián] 呢[ne] ？', en: 'Where is my money?' },
+    ],
+    focus: ['呢'], confusers: ['吗', '的', '了'],
+    mistakes: [{ wrong: '我[wǒ] 是[shì] 学生[xuésheng] ， 你[nǐ] 吗[ma] ？', right: '我[wǒ] 是[shì] 学生[xuésheng] ， 你[nǐ] 呢[ne] ？', why: 'To bounce a question back ("and you?"), use 呢. 吗 needs a full statement before it.' }],
+    related: ['ma'],
+  },
+
+  // ---- Unit 2 ----
+  {
+    id: 'you', unit: 2, title: 'Have / there is: 有', pattern: 'A 有 B · Place 有 B',
+    explain: [
+      '有 (yǒu) = "to have". With a place first, it means "there is": 学校有很多学生.',
+      'The negative is always 没有, never 不有.',
+    ],
+    examples: [
+      { s: '我[wǒ] 有[yǒu] 一[yí]=一 个[ge]=个 中国[Zhōngguó] 朋友[péngyou] 。', en: 'I have a Chinese friend.' },
+      { s: '学校[xuéxiào] 有[yǒu] 很[hěn] 多[duō] 学生[xuésheng] 。', en: 'The school has a lot of students.' },
+    ],
+    exercises: [
+      { s: '他[tā] 有[yǒu] 一[yì]=一 本[běn] 书[shū] 。', en: 'He has a book.' },
+      { s: '你[nǐ] 有[yǒu] 时间[shíjiān] 吗[ma] ？', en: 'Do you have time?' },
+      { s: '商店[shāngdiàn] 有[yǒu] 苹果[píngguǒ] 。', en: 'The shop has apples.', distract: ['是'] },
+      { s: '我[wǒ] 家[jiā] 有[yǒu] 三[sān] 个[ge]=个 人[rén] 。', en: 'There are three people in my family.' },
+    ],
+    focus: ['有', '没有'], confusers: ['是', '在', '很'],
+    mistakes: [{ wrong: '我[wǒ] 不[bù] 有[yǒu] 钱[qián] 。', right: '我[wǒ] 没有[méiyǒu] 钱[qián] 。', why: '有 is never negated with 不. "Don’t have" is always 没有.' }],
+    related: ['bu-mei', 'zai'],
+  },
+  {
+    id: 'zai', unit: 2, title: 'Where things happen: 在', pattern: 'Subject 在 Place (Verb)',
     explain: [
       '在 (zài) + place = "at / in a place". Alone, it means "is at": 我在家 "I\'m at home".',
       'The place comes before the action, not after as in English: 我在公园喝咖啡 = "I drink coffee in the park".',
@@ -337,7 +419,260 @@ export const GRAMMAR: GrammarPoint[] = [
       { s: '我[wǒ] 在[zài] 公园[gōngyuán] 喝[hē] 咖啡[kāfēi] 。', en: 'I drink coffee in the park.' },
       { s: '我们[wǒmen] 在[zài] 学校[xuéxiào] 学习[xuéxí] 中文[Zhōngwén] 。', en: 'We study Chinese at school.' },
       { s: '爸爸[bàba] 在[zài] 商店[shāngdiàn] 。', en: 'Dad is at the shop.', distract: ['是'] },
+      { s: '他[tā] 在[zài] 哪儿[nǎr] ？', en: 'Where is he?' },
     ],
+    focus: ['在'], confusers: ['是', '有', '去'],
+    mistakes: [{ wrong: '我[wǒ] 喝[hē] 咖啡[kāfēi] 在[zài] 公园[gōngyuán] 。', right: '我[wǒ] 在[zài] 公园[gōngyuán] 喝[hē] 咖啡[kāfēi] 。', why: 'The place (在 + place) comes before the verb, not at the end like English.' }],
+    related: ['time-order', 'zhengzai'],
+  },
+  {
+    id: 'qwords', unit: 2, title: 'Question words stay in place', pattern: '什么 · 谁 · 哪儿 · 几',
+    explain: [
+      'Put the question word exactly where the answer would go: 你喝什么？ "What do you drink?" → 我喝茶.',
+      'A question word already makes a question, so don’t add 吗.',
+      '几 (jǐ) asks "how many" for small numbers and needs a measure word: 几本书？',
+    ],
+    examples: [
+      { s: '你[nǐ] 叫[jiào] 什么[shénme] 名字[míngzi] ？', en: 'What is your name?' },
+      { s: '他[tā] 是[shì] 谁[shéi] ？', en: 'Who is he?' },
+    ],
+    exercises: [
+      { s: '你[nǐ] 去[qù] 哪儿[nǎr] ？', en: 'Where are you going?' },
+      { s: '你[nǐ] 喝[hē] 什么[shénme] ？', en: 'What will you drink?', distract: ['吗'] },
+      { s: '谁[shéi] 是[shì] 你[nǐ] 的[de] 老师[lǎoshī] ？', en: 'Who is your teacher?', ok: ['你的老师是谁？'] },
+      { s: '你[nǐ] 有[yǒu] 几[jǐ] 本[běn] 书[shū] ？', en: 'How many books do you have?' },
+    ],
+    focus: ['什么', '谁', '哪儿', '几'],
+    mistakes: [{ wrong: '你[nǐ] 喝[hē] 什么[shénme] 吗[ma] ？', right: '你[nǐ] 喝[hē] 什么[shénme] ？', why: 'A question word (什么, 谁, 哪儿) already makes a question, so no 吗.' }],
+    related: ['ma'],
+  },
+  {
+    id: 'measure', unit: 2, title: 'Measure words: 个 · 本 · 杯', pattern: 'Number / 这 / 那 + Measure + Noun',
+    explain: [
+      'Between a number (or 这, 那, 几) and a noun you need a measure word. 个 (ge) is the general one; 本 is for books; 杯 means "a cup / glass of".',
+      'Before a measure word, "two" is 两 (liǎng), not 二: 两个人.',
+    ],
+    examples: [
+      { s: '我[wǒ] 要[yào] 两[liǎng] 杯[bēi] 咖啡[kāfēi] 。', en: 'I’d like two cups of coffee.' },
+      { s: '这[zhè] 本[běn] 书[shū] 很[hěn] 有意思[yǒuyìsi] 。', en: 'This book is interesting.' },
+    ],
+    exercises: [
+      { s: '我[wǒ] 有[yǒu] 三[sān] 个[ge]=个 朋友[péngyou] 。', en: 'I have three friends.', distract: ['本'] },
+      { s: '那[nà] 个[ge]=个 人[rén] 是[shì] 老师[lǎoshī] 。', en: 'That person is a teacher.' },
+      { s: '我[wǒ] 买[mǎi] 了[le] 两[liǎng] 本[běn] 书[shū] 。', en: 'I bought two books.', distract: ['个'] },
+      { s: '请[qǐng] 给[gěi] 我[wǒ] 一[yì]=一 杯[bēi] 水[shuǐ] 。', en: 'Please give me a glass of water.' },
+    ],
+    focus: ['个', '本', '杯'],
+    mistakes: [
+      { wrong: '我[wǒ] 有[yǒu] 三[sān] 朋友[péngyou] 。', right: '我[wǒ] 有[yǒu] 三[sān] 个[ge]=个 朋友[péngyou] 。', why: 'A number can’t go straight before a noun. Add a measure word (个 by default).' },
+      { wrong: '我[wǒ] 要[yào] 二[èr] 杯[bēi] 咖啡[kāfēi] 。', right: '我[wǒ] 要[yào] 两[liǎng] 杯[bēi] 咖啡[kāfēi] 。', why: 'Before a measure word, "two" is 两, not 二.' },
+    ],
+    related: ['you', 'qwords'],
+  },
+  {
+    id: 'bu-mei', unit: 2, title: '不 vs 没', pattern: '不 + Verb · 没(有) + Verb',
+    explain: [
+      '不 (bù) negates habits, the present and the future: 我不喝咖啡 "I don\'t drink coffee".',
+      '没 / 没有 (méi / méiyǒu) negates 有 "have" and past actions: 我没去 "I didn\'t go".',
+    ],
+    examples: [
+      { s: '我[wǒ] 不[bù] 喝[hē] 咖啡[kāfēi] 。', en: "I don't drink coffee." },
+      { s: '我[wǒ] 没有[méiyǒu] 钱[qián] 。', en: "I don't have money." },
+    ],
+    exercises: [
+      { s: '我[wǒ] 不[bù] 喜欢[xǐhuan] 狗[gǒu] 。', en: "I don't like dogs.", distract: ['没'] },
+      { s: '她[tā] 没有[méiyǒu] 猫[māo] 。', en: "She doesn't have a cat.", distract: ['不'] },
+      { s: '我[wǒ] 昨天[zuótiān] 没[méi] 去[qù] 。', en: "I didn't go yesterday.", distract: ['不'], ok: ['昨天我没去。'] },
+      { s: '明天[míngtiān] 我[wǒ] 不[bù] 去[qù] 学校[xuéxiào] 。', en: 'I’m not going to school tomorrow.', ok: ['我明天不去学校。'] },
+    ],
+    focus: ['不', '没', '没有'],
+    mistakes: [{ wrong: '我[wǒ] 昨天[zuótiān] 不[bù] 去[qù] 。', right: '我[wǒ] 昨天[zuótiān] 没[méi] 去[qù] 。', why: 'For something that didn’t happen in the past, use 没, not 不.' }],
+    related: ['you', 'le', 'guo'],
+  },
+  {
+    id: 'le', unit: 2, title: 'Completed actions with 了', pattern: 'Verb + 了 + (number) Object',
+    explain: [
+      '了 (le) right after a verb shows the action is complete: 我买了三本书 "I bought three books".',
+      'Chinese has no tense. Time words (昨天 "yesterday") and 了 do that job.',
+      'Don’t use 了 with 没: 没 already says it didn’t happen.',
+    ],
+    examples: [
+      { s: '我[wǒ] 买[mǎi] 了[le] 三[sān] 本[běn] 书[shū] 。', en: 'I bought three books.' },
+      { s: '他[tā] 去[qù] 了[le] 商店[shāngdiàn] 。', en: 'He went to the shop.' },
+    ],
+    exercises: [
+      { s: '我[wǒ] 喝[hē] 了[le] 一[yì]=一 杯[bēi] 茶[chá] 。', en: 'I drank a cup of tea.' },
+      { s: '我们[wǒmen] 看[kàn] 了[le] 电影[diànyǐng] 。', en: 'We watched a movie.', distract: ['的'] },
+      { s: '她[tā] 买[mǎi] 了[le] 苹果[píngguǒ] 。', en: 'She bought apples.' },
+      { s: '昨天[zuótiān] 我[wǒ] 买[mǎi] 了[le] 三[sān] 个[ge]=个 苹果[píngguǒ] 。', en: 'Yesterday I bought three apples.', ok: ['我昨天买了三个苹果。'] },
+    ],
+    focus: ['了'], confusers: ['的', '吗', '过'],
+    mistakes: [{ wrong: '我[wǒ] 没[méi] 去[qù] 了[le] 。', right: '我[wǒ] 没[méi] 去[qù] 。', why: 'Don’t use 了 with 没: 没 already says it didn’t happen.' }],
+    related: ['guo', 'bu-mei'],
+  },
+
+  // ---- Unit 3 ----
+  {
+    id: 'xiang-yao', unit: 3, title: 'Wanting: 想 / 要', pattern: '想 / 要 + Verb · 要 + Noun',
+    explain: [
+      '想 (xiǎng) + verb = "would like to", soft and polite.',
+      '要 (yào) + verb = "want to / going to", firmer. 要 + noun = "want (something)", handy for ordering: 我要一杯茶.',
+      '"Don’t want to" is 不想. 不要 means "don’t!"',
+    ],
+    examples: [
+      { s: '我[wǒ] 想[xiǎng] 去[qù] 中国[Zhōngguó] 。', en: 'I would like to go to China.' },
+      { s: '我[wǒ] 要[yào] 一[yì]=一 杯[bēi] 茶[chá] 。', en: 'I’d like a cup of tea.' },
+    ],
+    exercises: [
+      { s: '我[wǒ] 想[xiǎng] 学习[xuéxí] 中文[Zhōngwén] 。', en: 'I want to study Chinese.' },
+      { s: '你[nǐ] 想[xiǎng] 吃[chī] 什么[shénme] ？', en: 'What would you like to eat?' },
+      { s: '我[wǒ] 不[bù] 想[xiǎng] 看[kàn] 电影[diànyǐng] 。', en: 'I don’t feel like watching a movie.', distract: ['没'] },
+      { s: '明天[míngtiān] 我[wǒ] 要[yào] 去[qù] 商店[shāngdiàn] 。', en: 'Tomorrow I’m going to the shop.', ok: ['我明天要去商店。'] },
+    ],
+    focus: ['想', '要'], confusers: ['会', '是', '在'],
+    mistakes: [{ wrong: '我[wǒ] 去[qù] 想[xiǎng] 中国[Zhōngguó] 。', right: '我[wǒ] 想[xiǎng] 去[qù] 中国[Zhōngguó] 。', why: '想 goes before the verb it describes: 想去 = "want to go".' }],
+    related: ['hui-neng'],
+  },
+  {
+    id: 'hui-neng', unit: 3, title: 'Can: 会 / 能', pattern: '会 / 能 + Verb',
+    explain: [
+      '会 (huì) = can because you learned how: 会说中文, 会开车.',
+      '能 (néng) = able to, or allowed to, in this situation: 今天我不能去 "I can’t go today".',
+    ],
+    examples: [
+      { s: '我[wǒ] 会[huì] 说[shuō] 中文[Zhōngwén] 。', en: 'I can speak Chinese.' },
+      { s: '明天[míngtiān] 我[wǒ] 不[bù] 能[néng] 来[lái] 。', en: 'I can’t come tomorrow.' },
+    ],
+    exercises: [
+      { s: '你[nǐ] 会[huì] 开车[kāichē] 吗[ma] ？', en: 'Can you drive?' },
+      { s: '他[tā] 不[bù] 会[huì] 说[shuō] 中文[Zhōngwén] 。', en: 'He can’t speak Chinese.', distract: ['没'] },
+      { s: '我[wǒ] 今天[jīntiān] 不[bù] 能[néng] 喝[hē] 咖啡[kāfēi] 。', en: 'I can’t drink coffee today.', ok: ['今天我不能喝咖啡。'] },
+      { s: '我[wǒ] 妈妈[māma] 会[huì] 做饭[zuòfàn] 。', en: 'My mom can cook.' },
+    ],
+    focus: ['会', '能'], confusers: ['想', '是', '在'],
+    mistakes: [{ wrong: '我[wǒ] 会[huì] 中文[Zhōngwén] 说[shuō] 。', right: '我[wǒ] 会[huì] 说[shuō] 中文[Zhōngwén] 。', why: 'The order is 会 + verb + object, like English "can speak Chinese".' }],
+    related: ['xiang-yao'],
+  },
+  {
+    id: 'guo', unit: 3, title: 'Experiences with 过', pattern: 'Verb + 过',
+    explain: [
+      'Verb + 过 (guo) = "have (ever) done": 我去过中国 "I’ve been to China".',
+      'Negative: 没 + verb + 过: 我没去过 "I’ve never been". Question: …过…吗？',
+    ],
+    examples: [
+      { s: '我[wǒ] 去[qù] 过[guo] 中国[Zhōngguó] 。', en: 'I’ve been to China.' },
+      { s: '我[wǒ] 没[méi] 看[kàn] 过[guo] 这[zhè] 个[ge]=个 电影[diànyǐng] 。', en: 'I haven’t seen this movie.' },
+    ],
+    exercises: [
+      { s: '你[nǐ] 去[qù] 过[guo] 中国[Zhōngguó] 吗[ma] ？', en: 'Have you ever been to China?' },
+      { s: '我[wǒ] 喝[hē] 过[guo] 中国[Zhōngguó] 茶[chá] 。', en: 'I’ve had Chinese tea before.' },
+      { s: '他[tā] 没[méi] 学[xué] 过[guo] 中文[Zhōngwén] 。', en: 'He has never studied Chinese.' },
+      { s: '我[wǒ] 看[kàn] 过[guo] 这[zhè] 本[běn] 书[shū] 。', en: 'I’ve read this book.' },
+    ],
+    focus: ['过'], confusers: ['了', '的', '在'],
+    mistakes: [{ wrong: '我[wǒ] 不[bù] 去[qù] 过[guo] 中国[Zhōngguó] 。', right: '我[wǒ] 没[méi] 去[qù] 过[guo] 中国[Zhōngguó] 。', why: '"Have never done" is 没 + verb + 过, never 不.' }],
+    related: ['le', 'bu-mei'],
+  },
+  {
+    id: 'zhengzai', unit: 3, title: 'Doing right now: 在 + verb', pattern: '(正)在 + Verb (呢)',
+    explain: [
+      '在 or 正在 (zhèngzài) right before a verb = in the middle of doing it: 我在吃饭 "I’m eating".',
+      '呢 is often added at the end: 妈妈正在看书呢.',
+    ],
+    examples: [
+      { s: '我[wǒ] 在[zài] 吃[chī] 饭[fàn] 。', en: 'I’m eating.' },
+      { s: '妈妈[māma] 正在[zhèngzài] 看[kàn] 书[shū] 呢[ne] 。', en: 'Mom is reading right now.' },
+    ],
+    exercises: [
+      { s: '我们[wǒmen] 在[zài] 看[kàn] 电影[diànyǐng] 。', en: 'We’re watching a movie.' },
+      { s: '爸爸[bàba] 正在[zhèngzài] 工作[gōngzuò] 。', en: 'Dad is working right now.' },
+      { s: '你[nǐ] 在[zài] 做[zuò] 什么[shénme] ？', en: 'What are you doing?' },
+      { s: '他[tā] 正在[zhèngzài] 学习[xuéxí] 中文[Zhōngwén] 呢[ne] 。', en: 'He is studying Chinese right now.' },
+    ],
+    focus: ['在', '正在'], confusers: ['是', '了', '有'],
+    mistakes: [{ wrong: '我[wǒ] 吃[chī] 在[zài] 饭[fàn] 。', right: '我[wǒ] 在[zài] 吃[chī] 饭[fàn] 。', why: '在 goes before the verb.' }],
+    related: ['zai'],
+  },
+  {
+    id: 'bi', unit: 3, title: 'Comparing with 比', pattern: 'A 比 B + Adjective',
+    explain: [
+      'A 比 (bǐ) B 贵 = "A is more expensive than B".',
+      'Don’t add 很. For "even more", use 更 (gèng): A 比 B 更贵.',
+    ],
+    examples: [
+      { s: '咖啡[kāfēi] 比[bǐ] 茶[chá] 贵[guì] 。', en: 'Coffee is more expensive than tea.' },
+      { s: '我[wǒ] 比[bǐ] 他[tā] 大[dà] 。', en: 'I’m older than him. (大 = older, for age)' },
+    ],
+    exercises: [
+      { s: '今天[jīntiān] 比[bǐ] 昨天[zuótiān] 冷[lěng] 。', en: 'Today is colder than yesterday.' },
+      { s: '猫[māo] 比[bǐ] 狗[gǒu] 小[xiǎo] 。', en: 'Cats are smaller than dogs.' },
+      { s: '坐[zuò] 地铁[dìtiě] 比[bǐ] 开车[kāichē] 快[kuài] 。', en: 'Taking the subway is faster than driving.', distract: ['很'] },
+      { s: '这[zhè] 本[běn] 书[shū] 比[bǐ] 那[nà] 本[běn] 更[gèng] 有意思[yǒuyìsi] 。', en: 'This book is even more interesting than that one.' },
+    ],
+    focus: ['比'], confusers: ['和', '很', '是'],
+    mistakes: [{ wrong: '咖啡[kāfēi] 比[bǐ] 茶[chá] 很[hěn] 贵[guì] 。', right: '咖啡[kāfēi] 比[bǐ] 茶[chá] 贵[guì] 。', why: 'No 很 in a 比 sentence. For "even more", use 更.' }],
+    related: ['hen'],
+  },
+
+  // ---- Unit 4 ----
+  {
+    id: 'time-order', unit: 4, title: 'Time comes early', pattern: 'Subject + Time + Place + Verb',
+    explain: [
+      'Time words (今天, 明天, 每天, 早上) go before the verb, right before or after the subject, never at the end.',
+      'The full order is: who → when → where → what. 我每天早上在公园喝咖啡.',
+    ],
+    examples: [
+      { s: '我[wǒ] 明天[míngtiān] 去[qù] 学校[xuéxiào] 。', en: 'I’ll go to school tomorrow.' },
+      { s: '我[wǒ] 每天[měitiān] 早上[zǎoshang] 在[zài] 公园[gōngyuán] 喝[hē] 咖啡[kāfēi] 。', en: 'Every morning I drink coffee in the park.' },
+    ],
+    exercises: [
+      { s: '他[tā] 今天[jīntiān] 在[zài] 家[jiā] 工作[gōngzuò] 。', en: 'He is working from home today.', ok: ['今天他在家工作。'] },
+      { s: '我们[wǒmen] 晚上[wǎnshang] 看[kàn] 电影[diànyǐng] 。', en: 'We watch a movie in the evening.', ok: ['晚上我们看电影。'] },
+      { s: '我[wǒ] 每天[měitiān] 学习[xuéxí] 中文[Zhōngwén] 。', en: 'I study Chinese every day.', ok: ['每天我学习中文。'] },
+      { s: '妈妈[māma] 明天[míngtiān] 在[zài] 商店[shāngdiàn] 买[mǎi] 苹果[píngguǒ] 。', en: 'Mom will buy apples at the shop tomorrow.', ok: ['明天妈妈在商店买苹果。'] },
+    ],
+    focus: ['今天', '明天', '昨天', '每天', '早上', '晚上'],
+    mistakes: [{ wrong: '我[wǒ] 去[qù] 学校[xuéxiào] 明天[míngtiān] 。', right: '我[wǒ] 明天[míngtiān] 去[qù] 学校[xuéxiào] 。', why: 'Time goes before the verb, not at the end.' }],
+    related: ['zai'],
+  },
+  {
+    id: 'yinwei', unit: 4, title: 'Because … so …: 因为 … 所以', pattern: '因为 Reason，所以 Result',
+    explain: [
+      '因为 (yīnwèi) introduces the reason, 所以 (suǒyǐ) the result.',
+      'Chinese often uses both in one sentence, which English never does. Either one can also stand alone.',
+    ],
+    examples: [
+      { s: '因为[yīnwèi] 下雨[xiàyǔ] ， 所以[suǒyǐ] 我[wǒ] 不[bù] 去[qù] 。', en: 'Because it’s raining, I’m not going.' },
+      { s: '因为[yīnwèi] 很[hěn] 贵[guì] ， 所以[suǒyǐ] 我[wǒ] 没[méi] 买[mǎi] 。', en: 'It was expensive, so I didn’t buy it.' },
+    ],
+    exercises: [
+      { s: '因为[yīnwèi] 我[wǒ] 很[hěn] 忙[máng] ， 所以[suǒyǐ] 没[méi] 去[qù] 。', en: 'Because I was busy, I didn’t go.' },
+      { s: '因为[yīnwèi] 今天[jīntiān] 很[hěn] 冷[lěng] ， 所以[suǒyǐ] 我[wǒ] 不[bù] 想[xiǎng] 去[qù] 公园[gōngyuán] 。', en: 'It’s cold today, so I don’t want to go to the park.' },
+      { s: '我[wǒ] 不[bù] 喝[hē] 咖啡[kāfēi] ， 因为[yīnwèi] 很[hěn] 贵[guì] 。', en: 'I don’t drink coffee because it’s expensive.' },
+      { s: '因为[yīnwèi] 下雨[xiàyǔ] ， 所以[suǒyǐ] 我[wǒ] 在[zài] 家[jiā] 。', en: 'Because it’s raining, I’m at home.' },
+    ],
+    focus: ['因为', '所以'], confusers: ['但是', '如果'],
+    mistakes: [{ wrong: '所以[suǒyǐ] 下雨[xiàyǔ] ， 因为[yīnwèi] 我[wǒ] 不[bù] 去[qù] 。', right: '因为[yīnwèi] 下雨[xiàyǔ] ， 所以[suǒyǐ] 我[wǒ] 不[bù] 去[qù] 。', why: '因为 introduces the reason, 所以 the result.' }],
+  },
+  {
+    id: 'ba', unit: 4, title: 'Suggestions with 吧', pattern: '… 吧',
+    explain: [
+      '吧 (ba) at the end makes a suggestion: 我们走吧 "Let’s go".',
+      'It also asks for agreement: 你是老师吧？ "You’re a teacher, right?"',
+    ],
+    examples: [
+      { s: '我们[wǒmen] 走[zǒu] 吧[ba] 。', en: 'Let’s go.' },
+      { s: '你[nǐ] 是[shì] 学生[xuésheng] 吧[ba] ？', en: 'You’re a student, right?' },
+    ],
+    exercises: [
+      { s: '我们[wǒmen] 一起[yìqǐ] 吃[chī] 饭[fàn] 吧[ba] 。', en: 'Let’s eat together.' },
+      { s: '我们[wǒmen] 去[qù] 公园[gōngyuán] 吧[ba] 。', en: 'Let’s go to the park.' },
+      { s: '你[nǐ] 是[shì] 中国[Zhōngguó] 人[rén] 吧[ba] ？', en: 'You’re Chinese, right?', distract: ['吗'] },
+      { s: '我们[wǒmen] 坐[zuò] 地铁[dìtiě] 吧[ba] 。', en: 'Let’s take the subway.' },
+    ],
+    focus: ['吧'], confusers: ['吗', '呢', '了'],
+    mistakes: [{ wrong: '我们[wǒmen] 吧[ba] 走[zǒu] 。', right: '我们[wǒmen] 走[zǒu] 吧[ba] 。', why: '吧 goes at the very end of the sentence.' }],
+    related: ['ma', 'ne'],
   },
 ]
 

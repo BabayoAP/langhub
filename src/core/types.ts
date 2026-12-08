@@ -59,16 +59,43 @@ export interface GrammarExercise {
   distract?: TokenStr[]
   /** Other accepted orders, as plain text (no spaces or readings). */
   ok?: string[]
+  /** Explicit choose-the-word item: token index to blank and the wrong options.
+   *  Use when the right option can't be derived from the point's focus words (e.g. て-forms). */
+  pick?: { at: number; wrong: TokenStr[] }
+}
+
+/** A typical learner error, shown as "spot the mistake". */
+export interface GrammarMistake {
+  wrong: SentenceStr
+  right: SentenceStr
+  why: string
+}
+
+export interface GrammarUnit {
+  n: number
+  title: string
+  /** What the learner can do after the unit ("can-do" statement). */
+  goal: string
 }
 
 export interface GrammarPoint {
   id: string
+  /** Unit number (see LanguagePack.grammarUnits). */
+  unit: number
   title: string
   /** Pattern, e.g. "A 是 B". */
   pattern: string
   explain: string[]
   examples: { s: SentenceStr; en: string }[]
   exercises: GrammarExercise[]
+  /** The pattern's key words. Choose/type drills blank the first token that matches.
+   *  "～ます" matches a token ending in ます (verb endings); other entries match whole tokens. */
+  focus?: string[]
+  /** Wrong options for choose drills (same "～" convention). Default: the other focus words. */
+  confusers?: TokenStr[]
+  mistakes?: GrammarMistake[]
+  /** Ids of points worth comparing. */
+  related?: string[]
 }
 
 export interface Reading {
@@ -129,6 +156,17 @@ export interface LanguagePack {
   /** Words that appear in readings but aren't study cards (particles etc.). */
   glossary?: Record<string, string>
   grammar: GrammarPoint[]
+  grammarUnits?: GrammarUnit[]
+  /** Typed answers: how to normalize what the learner typed and the expected reading. */
+  typing?: {
+    /** Shown under the input, e.g. "Type in romaji; it turns into kana." */
+    hint: string
+    normalize: (s: string) => string
+    /** Live preview of the input (e.g. romaji → kana). */
+    preview?: (s: string) => string
+    /** Extra accepted answers for a whole token, e.g. は → わ. */
+    alts?: Record<string, string[]>
+  }
   readings: Reading[]
   credits?: string[]
 }

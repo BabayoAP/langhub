@@ -1,21 +1,25 @@
 import { useState } from 'react'
 import { useSession } from '../app/session'
 import { useApp } from '../app/store'
-import { lookup, type Entry } from '../core/lookup'
+import { coverage, coverageLabel, lookup, type Entry } from '../core/lookup'
 import { newCard } from '../core/srs'
 import { parseSentence, type Token } from '../core/tokens'
 import { AudioButton, Empty, PageTitle, Sentence, VoiceNotice } from '../ui/kit'
 
+const COVER_COLOR = { good: 'bg-brand-100 text-brand-700', ok: 'bg-amber-100 text-amber-700', hard: 'bg-rose-100 text-rose-600' }
 const LEVEL_COLOR = { beginner: 'bg-brand-100 text-brand-700', elementary: 'bg-sky-100 text-sky-700', intermediate: 'bg-violet-100 text-violet-700' }
 
 export function ReaderList() {
   const { pack, lang } = useApp()
   return (
     <div>
-      <PageTitle sub="Short stories at your level. Tap any word for its reading and meaning, then save it to your deck.">Read</PageTitle>
+      <PageTitle sub="Short stories at your level. Tap any word for its reading and meaning, then save it to your deck. The % shows how many of a story's words are already in your deck: 95%+ reads comfortably.">Read</PageTitle>
       <div className="grid gap-3 sm:grid-cols-2">
         {pack.readings.map((r) => {
           const done = lang.readingsDone.includes(r.id)
+          const deckEmpty = !Object.keys(lang.cards).length
+          const cov = coverage(pack, r.lines.map((l) => l.s), (id) => !!lang.cards[id])
+          const lbl = coverageLabel(cov.ratio)
           return (
             <a key={r.id} href={`#/read/${r.id}`} className="card flex flex-col gap-2 p-5 transition-transform hover:-translate-y-0.5">
               <div className="flex items-center justify-between">
@@ -23,7 +27,19 @@ export function ReaderList() {
                 {done && <span className="text-sm font-extrabold text-brand-600">✓ read</span>}
               </div>
               <div lang={pack.locale} className="text-lg font-black">{r.title}</div>
-              <div className="text-sm font-bold text-mute">{r.lines.length} lines</div>
+              <div className="flex items-center justify-between text-sm font-bold text-mute">
+                <span>{r.lines.length} lines</span>
+                {deckEmpty ? (
+                  <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-extrabold">{cov.total} words</span>
+                ) : (
+                  <span
+                    title={`${cov.known} of ${cov.total} words are in your deck`}
+                    className={`rounded-full px-2.5 py-0.5 text-xs font-extrabold ${COVER_COLOR[lbl.tone]}`}
+                  >
+                    {Math.round(cov.ratio * 100)}% known · {lbl.label}
+                  </span>
+                )}
+              </div>
             </a>
           )
         })}

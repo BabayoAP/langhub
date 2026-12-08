@@ -20,6 +20,8 @@ export interface LangProgress {
   chars: Record<string, number>
   /** Exercises completed per grammar point. */
   grammar: Record<string, number>
+  /** Spaced-review schedule per grammar point (added once its lesson is done). */
+  grammarCards: Record<string, StoredCard>
   readingsDone: string[]
   /** Day (YYYY-MM-DD) → new cards added, for the daily new-card cap. */
   newByDay: Record<string, number>
@@ -53,7 +55,7 @@ export interface Progress {
 export const MAX_FREEZES = 2
 
 export function emptyLang(): LangProgress {
-  return { cards: {}, chars: {}, grammar: {}, readingsDone: [], newByDay: {} }
+  return { cards: {}, chars: {}, grammar: {}, grammarCards: {}, readingsDone: [], newByDay: {} }
 }
 
 export function initialProgress(activeLang = 'zh'): Progress {
@@ -116,7 +118,8 @@ export function addXp(p: Progress, amount: number, now = new Date()): Progress {
 }
 
 export function langOf(p: Progress, lang: string): LangProgress {
-  return p.langs[lang] ?? emptyLang()
+  // Merge with defaults so saves from older versions gain new fields.
+  return { ...emptyLang(), ...p.langs[lang] }
 }
 
 export function withLang(p: Progress, lang: string, fn: (l: LangProgress) => LangProgress): Progress {

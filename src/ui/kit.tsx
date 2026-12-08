@@ -113,7 +113,7 @@ export function Ring({ value, size = 120, stroke = 12, children, color = '#10b98
 
 /** Bottom feedback bar used by every exercise. */
 export function CheckBar({
-  state, onCheck, onNext, canCheck, correctText, hint,
+  state, onCheck, onNext, canCheck, correctText, hint, wrongNote,
 }: {
   state: 'idle' | 'right' | 'wrong'
   onCheck: () => void
@@ -121,6 +121,8 @@ export function CheckBar({
   canCheck: boolean
   correctText?: ReactNode
   hint?: ReactNode
+  /** Extra explanation shown with a wrong answer. */
+  wrongNote?: ReactNode
 }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -141,6 +143,7 @@ export function CheckBar({
             <div className="pop text-rose-600">
               <div className="text-xl font-black">Not quite</div>
               {correctText && <div className="font-bold">Answer: {correctText}</div>}
+              {wrongNote && <div className="text-sm font-bold text-rose-500">{wrongNote}</div>}
             </div>
           )}
         </div>

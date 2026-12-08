@@ -2,7 +2,8 @@ import { useRoute } from './app/router'
 import { SessionProvider } from './app/session'
 import { AppProvider, useApp } from './app/store'
 import { Dashboard } from './screens/Dashboard'
-import { GrammarList, GrammarPractice, GrammarView } from './screens/Grammar'
+import { GrammarList, GrammarPractice, GrammarReview, GrammarView } from './screens/Grammar'
+import { Method, More } from './screens/Method'
 import { Lesson } from './screens/Lesson'
 import { ReaderList, ReaderView } from './screens/Reader'
 import { ScriptHub } from './screens/Script'
@@ -33,6 +34,7 @@ function Routes() {
   if (a === 'lesson' && b) return <Lesson key={pack.id + b} setId={b} />
   if (a === 'review') return <Review key={pack.id} />
   if (a === 'learn') return <Learn key={pack.id} />
+  if (a === 'grammar' && b === 'review') return <GrammarReview key={pack.id + (c ?? '')} mixed={c === 'mixed'} />
   if (a === 'grammar' && b && c === 'practice') return <GrammarPractice key={pack.id + b} id={b} />
   if (a === 'tones' && (b === 'single' || b === 'pairs')) return <ToneDrill key={b} mode={b} />
 
@@ -46,6 +48,8 @@ function Routes() {
     case 'sounds': page = <Sounds />; break
     case 'words': page = <Words />; break
     case 'settings': page = <Settings />; break
+    case 'method': page = <Method />; break
+    case 'more': page = <More />; break
     case 'done': page = <Done />; break
     default: page = <Dashboard />
   }

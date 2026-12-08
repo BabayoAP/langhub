@@ -2,6 +2,7 @@ import { useApp } from '../app/store'
 import { useSession } from '../app/session'
 import { buildToday, newWordsLeft } from '../app/today'
 import { setMastery } from '../core/exercises'
+import { byUnit, dueGrammar, learnedGrammar } from '../core/grammar'
 import { dayKey, visibleStreak } from '../core/progress'
 import { dueIds } from '../core/srs'
 import { ProgressBar, Ring, VoiceNotice } from '../ui/kit'
@@ -29,7 +30,10 @@ export function Dashboard() {
   const week = lastDays(7)
   const maxXp = Math.max(goal, ...week.map((d) => p.xpByDay[d] ?? 0))
   const cards = Object.keys(lang.cards).length
-  const grammarDone = pack.grammar.filter((g) => (lang.grammar[g.id] ?? 0) >= g.exercises.length).length
+  const grammarDone = learnedGrammar(pack, lang).length
+  const grammarDue = dueGrammar(pack, lang).length
+  const units = byUnit(pack)
+  const unit = units.find((u) => u.points.some((g) => !lang.grammarCards[g.id])) ?? units[units.length - 1]
   const cheer = CHEERS[new Date().getDate() % CHEERS.length]
 
   return (
@@ -65,7 +69,7 @@ export function Dashboard() {
         <Tile href="#/review" icon="🧠" value={due} label="due now" accent={due ? 'text-rose-500' : ''} />
         <Tile href="#/learn" icon="🌱" value={newLeft} label="new today" />
         <Tile href="#/words" icon="🗂️" value={cards} label="words in deck" />
-        <Tile href="#/grammar" icon="🧩" value={`${grammarDone}/${pack.grammar.length}`} label="grammar" />
+        <Tile href="#/grammar" icon="🧩" value={grammarDue ? grammarDue : `${grammarDone}/${pack.grammar.length}`} label={grammarDue ? 'patterns due' : 'patterns'} accent={grammarDue ? 'text-rose-500' : ''} />
       </section>
 
       <section className="card p-5">
@@ -92,11 +96,24 @@ export function Dashboard() {
         </div>
       </section>
 
+      {unit && (
+        <a href="#/grammar" className="card block p-5 transition-transform hover:-translate-y-0.5">
+          <div className="text-xs font-extrabold uppercase tracking-wide text-brand-600">Grammar · Unit {unit.n}</div>
+          <div className="text-lg font-black">{unit.title}</div>
+          <p className="text-sm font-semibold text-mute">{unit.goal}</p>
+          <div className="mt-3 flex gap-1.5">
+            {unit.points.map((g) => (
+              <span key={g.id} title={g.title} className={`h-3 flex-1 rounded-full ${lang.grammarCards[g.id] ? 'bg-brand-500' : 'bg-gray-200'}`} />
+            ))}
+          </div>
+        </a>
+      )}
+
       <section className="grid gap-3 sm:grid-cols-2">
         <Module href="#/read" icon="📖" title="Read" text={`${lang.readingsDone.length}/${pack.readings.length} stories read. Tap any word to look it up and save it.`} />
-        <Module href="#/grammar" icon="🧩" title="Build sentences" text="Short grammar points, then tap tiles into the right order." />
         {pack.tones && <Module href="#/tones" icon="🎵" title="Tone trainer" text="Hear it, pick the tone. Singles and pairs." />}
         {pack.sounds && <Module href="#/sounds" icon="🔤" title={pack.sounds.title} text={pack.sounds.description} />}
+        <Module href="#/method" icon="💡" title="How LangHub teaches" text="The research behind the daily session, and what we left out on purpose." />
       </section>
 
       <section className="card p-5">

@@ -11,6 +11,7 @@ import { ScriptHub } from './screens/Script'
 import { Settings } from './screens/Settings'
 import { Shadow } from './screens/Shadow'
 import { Learn, Review, Words } from './screens/Srs'
+import { Stats } from './screens/Stats'
 import { Sounds, ToneDrill, Tones } from './screens/Tones'
 import { Shell } from './ui/Shell'
 
@@ -52,6 +53,7 @@ function Routes() {
       break
     case 'tones': page = <Tones />; break
     case 'sounds': page = <Sounds />; break
+    case 'stats': page = <Stats />; break
     case 'words': page = <Words />; break
     case 'settings': page = <Settings />; break
     case 'method': page = <Method />; break

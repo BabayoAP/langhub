@@ -33,6 +33,7 @@ export function navSections(hasSounds: boolean, hasTones: boolean): NavSection[]
       title: 'Library',
       items: [
         { path: '/words', label: 'My words', icon: '🗂️' },
+        { path: '/stats', label: 'Stats', icon: '📊' },
         { path: '/method', label: 'How it works', icon: '💡' },
       ],
     },

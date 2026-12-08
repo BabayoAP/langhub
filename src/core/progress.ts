@@ -28,6 +28,8 @@ export interface LangProgress {
   newByDay: Record<string, number>
   /** Day → word reviews graded, for the daily review cap. */
   reviewsByDay: Record<string, number>
+  /** Day → word reviews graded and how many were remembered (not "Again"), for retention stats. */
+  reviewLog: Record<string, { n: number; ok: number }>
   /** Texts the learner pasted in (F11), already split into words. */
   texts: MyText[]
   /** Words saved from the dictionary that aren't in the pack's word list. */
@@ -77,7 +79,7 @@ export interface Progress {
 export const MAX_FREEZES = 2
 
 export function emptyLang(): LangProgress {
-  return { cards: {}, chars: {}, grammar: {}, grammarCards: {}, readingsDone: [], newByDay: {}, reviewsByDay: {}, texts: [], myWords: [] }
+  return { cards: {}, chars: {}, grammar: {}, grammarCards: {}, readingsDone: [], newByDay: {}, reviewsByDay: {}, reviewLog: {}, texts: [], myWords: [] }
 }
 
 export function initialProgress(activeLang = 'zh'): Progress {

@@ -5,6 +5,7 @@ import { useApp } from '../app/store'
 import { newWordsLeft } from '../app/today'
 import { deckIndex, vocabId } from '../core/lookup'
 import { dayKey } from '../core/progress'
+import { logReview } from '../core/stats'
 import { countReview, isLeech, LEECH_LAPSES, reviewQueue } from '../core/load'
 import { GRADES, formatInterval, newCard, previewIntervals, review } from '../core/srs'
 import { parseToken } from '../core/tokens'
@@ -107,7 +108,7 @@ export function Review() {
     const first = i < queue.length
     updateLang((l) => {
       const next = { ...l, cards: { ...l.cards, [id]: review(l.cards[id], g) } }
-      return first ? countReview(next) : next
+      return logReview(first ? countReview(next) : next, g !== GRADES[0].grade)
     })
     gainXp(2)
     // "Again" cards come back once more in this session.

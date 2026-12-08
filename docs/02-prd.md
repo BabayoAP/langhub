@@ -64,6 +64,8 @@ _Proposed by /away 2026-12-08, needs review. M2 is done and the roadmap was empt
 ### Content pass 2026-12-08 (run 2)
 Vocabulary +62 words in zh and +66 in ja (family, colors, numbers 4-9, body, adjectives, common verbs). Claude-written, unchecked by a native speaker (see D3).
 
+Korean +50 words (family, colors, native numbers 4-10, body, places, adjectives, verbs), bringing ko to 135. Same caveat (D3).
+
 ### Nice-to-have
 - Handwriting input check for characters (draw and get graded), beyond the stroke-order quiz
 - Listening-only mode / shadowing with mic recording: listening built as F9; **shadowing built 2026-12-08 by /away** (Practice → Shadowing: hear a line, record yourself, play both back, self-rate; recordings stay in memory, never saved; no automatic scoring)

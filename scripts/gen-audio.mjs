@@ -1,0 +1,76 @@
+// Pre-renders recorded audio for every spoken string using macOS `say` + ffmpeg (run on a Mac).
+// Output: public/audio/<lang>/<key>.m4a and public/audio/manifest.json (list of keys per language).
+// Usage: node scripts/gen-audio.mjs [lang...]
+import { createServer } from 'vite'
+import { execFileSync } from 'node:child_process'
+import { existsSync, mkdirSync, writeFileSync, readdirSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+
+const VOICES = { zh: 'Tingting', ja: 'Kyoko', ko: 'Yuna' }
+const SCRIPT = { zh: /[㐀-鿿]/g, ja: /[぀-ヿ㐀-鿿]/g, ko: /[가-힣ᄀ-ᇿ]/g }
+const only = process.argv.slice(2)
+
+const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
+const { PACKS } = await server.ssrLoadModule('/src/packs/index.ts')
+const { parseSentence } = await server.ssrLoadModule('/src/core/tokens.ts')
+const { audioKey } = await server.ssrLoadModule('/src/core/audioKey.ts')
+
+const plain = (s) => parseSentence(s).map((t) => t.text).join('')
+
+function harvest(pack) {
+  const out = new Set()
+  const seen = new WeakSet()
+  const re = SCRIPT[pack.id]
+  const add = (s) => {
+    if (typeof s !== 'string' || s.length > 90) return
+    const p = plain(s).trim()
+    if (!p) return
+    const letters = p.replace(/[\s.,!?;:'"()、。！？「」…—·・]/g, '')
+    if (!letters) return
+    const hits = (letters.match(re) ?? []).length
+    if (hits / letters.length < 0.6) return
+    out.add(p)
+  }
+  const walk = (v, key) => {
+    if (typeof v === 'string') return add(v)
+    if (!v || typeof v !== 'object' || seen.has(v)) return
+    seen.add(v)
+    // item.speak overrides the character; add it too
+    if (typeof v.speak === 'string') add(v.speak)
+    if (typeof v.said === 'string') add(v.said)
+    for (const [k, x] of Object.entries(v)) {
+      if (k === 'dictionary' || k === 'strokes' || typeof x === 'function') continue
+      walk(x, k)
+    }
+  }
+  walk({ ...pack, dictionary: undefined })
+  return [...out]
+}
+
+const manifest = {}
+for (const pack of PACKS) {
+  if (!VOICES[pack.id] || (only.length && !only.includes(pack.id))) continue
+  const dir = join('public/audio', pack.id)
+  mkdirSync(dir, { recursive: true })
+  const texts = harvest(pack)
+  console.log(pack.id, texts.length, 'strings')
+  let made = 0
+  for (const t of texts) {
+    const key = audioKey(t)
+    const file = join(dir, key + '.m4a')
+    if (existsSync(file)) continue
+    const aiff = join(tmpdir(), `lh-${pack.id}-${key}.aiff`)
+    execFileSync('say', ['-v', VOICES[pack.id], '-r', '150', '-o', aiff, '--', t])
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', aiff, '-ac', '1', '-c:a', 'aac', '-b:a', '28k', file])
+    execFileSync('rm', [aiff])
+    made++
+  }
+  console.log(' rendered', made)
+}
+for (const id of Object.keys(VOICES)) {
+  const dir = join('public/audio', id)
+  manifest[id] = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.m4a')).map((f) => f.slice(0, -4)).sort() : []
+}
+writeFileSync('public/audio/manifest.json', JSON.stringify(manifest))
+await server.close()

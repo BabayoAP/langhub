@@ -166,3 +166,7 @@ Apps exist that cover one language well (Chinese Guru, ChineseSkill for zh; Tenj
 8. **F5 sentence builder** · done when the acceptance criterion holds.
 9. **F6 reader** · done when a tapped word becomes an F4 card.
 10. **Polish + deploy** · done when it's live and used 5 days in a row.
+
+
+### Recorded audio (2026-12-08)
+Pre-rendered speech for every zh/ja/ko word, sentence and character (~1,560 clips, 9 MB, `public/audio`) from macOS voices Tingting, Kyoko, Yuna via `node scripts/gen-audio.mjs [lang]`. The player uses a clip when one exists and falls back to browser TTS otherwise (custom text, Traditional zh). Re-run the script after adding content. Check Apple's voice licence before commercial use.

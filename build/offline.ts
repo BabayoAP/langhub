@@ -5,8 +5,8 @@ import { readdirSync } from 'node:fs'
 import { relative } from 'node:path'
 import type { Plugin, ResolvedConfig } from 'vite'
 
-/** Folders in public/ cached on first use instead of at install (the dictionaries are ~10 MB). */
-export const RUNTIME_DIRS = ['dict/']
+/** Folders in public/ cached on first use instead of at install (dictionaries ~10 MB, recorded audio). */
+export const RUNTIME_DIRS = ['dict/', 'audio/']
 
 function listFiles(dir: string): string[] {
   return readdirSync(dir, { recursive: true, withFileTypes: true })

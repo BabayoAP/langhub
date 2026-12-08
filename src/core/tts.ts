@@ -1,3 +1,5 @@
+import { audioKey } from './audioKey'
+
 // Text-to-speech via the browser's Web Speech API (free; voice quality depends on the OS).
 
 let voices: SpeechSynthesisVoice[] = []
@@ -38,10 +40,39 @@ export function voiceFor(locale: string): SpeechSynthesisVoice | undefined {
 }
 
 export function hasVoice(locale: string): boolean {
-  return !!voiceFor(locale)
+  return !!voiceFor(locale) || (locale.toLowerCase() !== 'zh-tw' && !!manifest?.[locale.toLowerCase().split(/[-_]/)[0]]?.size)
 }
 
-export function speak(text: string, locale: string, rate = 0.85): void {
+// Recorded audio (public/audio, made by scripts/gen-audio.mjs) is used when it exists for a string;
+// anything else falls back to the browser voice.
+let manifest: Record<string, Set<string>> | null = null
+let manifestLoad: Promise<void> | null = null
+let current: HTMLAudioElement | null = null
+
+function loadManifest(): Promise<void> {
+  if (!manifestLoad) {
+    manifestLoad = fetch('./audio/manifest.json')
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((m: Record<string, string[]>) => {
+        manifest = Object.fromEntries(Object.entries(m).map(([k, v]) => [k, new Set(v)]))
+      })
+      .catch(() => {
+        manifest = {}
+      })
+  }
+  return manifestLoad
+}
+if (typeof fetch !== 'undefined' && typeof window !== 'undefined') void loadManifest()
+
+/** Language id used for the audio folder, from a BCP-47 locale ("zh-CN" -> "zh"). */
+const langId = (locale: string) => locale.toLowerCase().split(/[-_]/)[0]
+
+/** True when pre-recorded audio exists for this text (only known once the manifest has loaded). */
+export function hasRecording(text: string, locale: string): boolean {
+  return !!manifest?.[langId(locale)]?.has(audioKey(text)) && locale.toLowerCase() !== 'zh-tw'
+}
+
+function speakSynth(text: string, locale: string, rate: number): void {
   if (!ttsSupported() || !text) return
   speechSynthesis.cancel()
   const u = new SpeechSynthesisUtterance(text)
@@ -50,4 +81,18 @@ export function speak(text: string, locale: string, rate = 0.85): void {
   if (v) u.voice = v
   u.rate = rate
   speechSynthesis.speak(u)
+}
+
+export function speak(text: string, locale: string, rate = 0.85): void {
+  if (!text) return
+  if (typeof Audio !== 'undefined' && hasRecording(text, locale)) {
+    if (ttsSupported()) speechSynthesis.cancel()
+    current?.pause()
+    const a = new Audio(`./audio/${langId(locale)}/${audioKey(text)}.m4a`)
+    a.playbackRate = Math.min(2, Math.max(0.5, rate / 0.85)) // files are rendered at the default 0.85 pace
+    current = a
+    a.play().catch(() => speakSynth(text, locale, rate))
+    return
+  }
+  speakSynth(text, locale, rate)
 }

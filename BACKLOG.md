@@ -3,7 +3,7 @@
 Ideas not yet in the PRD. Each: pitch · why uncertain · what would make it confident.
 Sources for research-backed items: r/LearnJapanese threads and WaniKani forum (via 03-audit.md), Clozemaster/Migaku blogs (vendor), App Store listings for LingQ, Chinese Guru, ChineseSkill, Tenjin.
 
-- **Korean full pack** (Hangul trainer with syllable-block builder, batchim, ~80 words, 4 readings). · Priority 3 language; F7 already proves it plugs in. · Confident once zh/ja M2 lands; mostly content work.
+- **Korean full pack** _(moved to the PRD as proposed M3 F13, 2026-12-08)_ (Hangul trainer with syllable-block builder, batchim, ~80 words, 4 readings). · Priority 3 language; F7 already proves it plugs in. · Confident once zh/ja M2 lands; mostly content work.
 - **Recorded native audio** instead of browser TTS. · Costs money or needs a licensed open dataset; TTS quality varies by OS. · Spike: test Windows/Edge "natural" voices for tones; look for CC-licensed syllable sets.
 - **Pitch-accent marks for Japanese.** · Niche for beginners; needs accent data (license check). · Confident if the user wants speaking accuracy early.
 - **Free handwriting recognition** (draw any character, get it recognized). · The trace quiz covers learning; full recognition needs a model or service. · Confident if writing becomes a focus.
@@ -13,3 +13,8 @@ Sources for research-backed items: r/LearnJapanese threads and WaniKani forum (v
 - **Cloud sync + accounts** (Supabase). · Personal use works with export/import; only needed for multiple devices or selling. · Confident when a second device is in daily use.
 - **AI tutor / conversation practice.** · Cost per use, and accuracy for beginners. · Confident if it's ever sold; the Claude API fits this.
 - **Story-based units** (readings that unlock after their grammar point). · Ties F5 and F6 together, but locks content. · Test whether gating feels motivating or restrictive.
+
+Added by /away 2026-12-08:
+- **Study reminders** (PWA notification at a chosen time). · Reliable web push needs a server (or the app open); local-only scheduling is flaky on phones. · Confident if the app gets deployed and a push service is acceptable.
+- **Automatic pronunciation feedback for shadowing** (pitch contour of your recording vs. the target tones). · Browser TTS audio can't be captured to compare against; would need recorded model audio (see D4). · Confident once real audio exists; Praat-style pitch tracking runs in the browser.
+- **Cloze vs. word-card choice per card.** · A LingQ forum user found cloze reviews too slow at high volume. · Decide after F14 is used for a few weeks.

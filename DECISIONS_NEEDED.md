@@ -21,6 +21,18 @@ _Write your answer under each entry, then run /away again (or ask Claude). Answe
 **What I did meanwhile:** TTS with a "no voice" warning and a speed slider (default 0.85×).
 **Your answer:**
 
+### D6 · Approve the proposed M3 (F13–F16)? · important
+**Context:** M2 is finished. `docs/02-prd.md` now has "Next milestone (M3): proposed": Korean pack v1, sentence (cloze) cards from any text, progress stats, and "report a mistake" on content (helps with D3).
+**Options:** (a) approve all (b) approve some (list the IDs) (c) something else first (e.g. merge + deploy, D1)
+**What I did meanwhile:** nothing built; marked "needs review".
+**Your answer:**
+
+### D7 · Keep dark mode and shadowing? · when you get to it
+**Context:** You said "continue building" once the other session finished M2. With no approved milestone left, I took the default: the two buildable items from the PRD's own nice-to-have list. **Dark mode** (Settings → Appearance: Auto/Light/Dark) and **Shadowing** (Practice → Shadowing: hear a line, record yourself, play both, self-rate). Both are on `away/2026-12-08`, built on top of `m2`.
+**Options:** (a) keep both (b) drop one (c) change something (say what)
+**What I did meanwhile:** kept both. The recording uses the microphone only while you press Record and is never saved. Shadowing has no automatic scoring (browser voices can't be captured to compare against; see BACKLOG).
+**Your answer:**
+
 ## Resolved
 
 ### D2 · Approve the proposed M2 (F8–F12)? · important

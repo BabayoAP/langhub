@@ -51,6 +51,16 @@ _Asked for by the user: better grammar section, more material, cleaner UI keepin
 | G6 | **Reading coverage**: each story shows % of its words in your deck (Comfortable ≥95% / Stretch / Challenging); Today picks the most comprehensible unread story | Hu & Nation (2000) 95–98% coverage | Story cards show the badge once the deck has words |
 | G7 | **Navigation**: sidebar grouped Learn / Practice / Library; phone bar Today · Grammar · Cards · Read · More; new "How it works" page | Keep: short sessions, goal, streak with freezes, instant feedback, a path. Drop: hearts, leagues, unexplained grammar | All screens reachable on desktop and phone |
 
+### Next milestone (M3): proposed
+_Proposed by /away 2026-12-08, needs review. M2 is done and the roadmap was empty, so this is one milestone's worth (4 items). Sources: Migaku/Clozemaster/Mandarin Mosaic sentence-mining guides (vendor), LingQ forum, Korean batchim guides (cursa.app, Teuida, KoreanClass101)._
+
+| ID | Feature | Problem → value | Acceptance criterion |
+|---|---|---|---|
+| F13 | **Korean pack v1**: Hangul trainer (letters → syllable-block builder), the 7 final sounds plus linking/nasalization drills with audio, ~80 words, 6 grammar points, 2 stories | Korean is the stated third language; F7 only proves a stub. Beginners trip on batchim (neutralized finals, linking 국물→[궁물]) and lean on romanization. | Given Korean selected, when I finish the first Hangul lesson, then I can build 가/각/국 from letters, hear each, and the stub-pack test is replaced by a full pack test (every word resolves) |
+| F14 | **Sentence cards (cloze)**: in any story or pasted text, "Save sentence" on a tapped word makes a card with that word blanked; reviewed by FSRS with the rest of the deck | Words learned in context stick better than isolated words (the sentence-mining loop of Migaku/LingQ); F11 already gives the texts. | Given a pasted text, when I tap 才 and choose Save sentence, then a card shows the sentence with 才 blanked, accepts typed or chosen 才, and appears in Flashcards on its due date |
+| F15 | **Progress stats**: review forecast (next 7 days), retention % (last 30 days), words known over time, time studied | Load guard (F10) caps reviews but the learner can't see what's coming; Anki's stats are a frequently used feature. | Given 30 days of reviews, when I open Stats, then the forecast matches the FSRS due dates and retention = correct / total reviews in the window |
+| F16 | **"Report a mistake" on content**: flag any sentence, reading or meaning with a note; flags are kept locally and exported as a list | All zh/ja content was written by Claude (D3); a cheap way to collect fixes while studying or from a native-speaker reviewer. | Given a sentence in a lesson, when I flag it with a note, then it appears in Settings → Reported mistakes and in the JSON export |
+
 ### Nice-to-have
 - Handwriting input check for characters (draw and get graded), beyond the stroke-order quiz
 - Listening-only mode / shadowing with mic recording: listening built as F9; **shadowing built 2026-12-08 by /away** (Practice → Shadowing: hear a line, record yourself, play both back, self-rate; recordings stay in memory, never saved; no automatic scoring)

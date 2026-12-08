@@ -53,7 +53,7 @@ _Asked for by the user: better grammar section, more material, cleaner UI keepin
 
 ### Nice-to-have
 - Handwriting input check for characters (draw and get graded), beyond the stroke-order quiz
-- Listening-only mode / shadowing with mic recording
+- Listening-only mode / shadowing with mic recording: listening built as F9; **shadowing built 2026-12-08 by /away** (Practice → Shadowing: hear a line, record yourself, play both back, self-rate; recordings stay in memory, never saved; no automatic scoring)
 - PWA install + offline: built as F12
 - Dark mode: **built 2026-12-08 by /away** (Settings → Appearance: Auto / Light / Dark; Auto follows the device)
 - Pitch-accent marks for Japanese

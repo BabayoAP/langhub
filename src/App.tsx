@@ -9,6 +9,7 @@ import { Listen } from './screens/Listen'
 import { MyTextView, ReaderList, ReaderView, TextImport } from './screens/Reader'
 import { ScriptHub } from './screens/Script'
 import { Settings } from './screens/Settings'
+import { Shadow } from './screens/Shadow'
 import { Learn, Review, Words } from './screens/Srs'
 import { Sounds, ToneDrill, Tones } from './screens/Tones'
 import { Shell } from './ui/Shell'
@@ -36,6 +37,7 @@ function Routes() {
   if (a === 'review') return <Review key={pack.id} />
   if (a === 'learn') return <Learn key={pack.id} />
   if (a === 'listen') return <Listen key={pack.id} />
+  if (a === 'shadow') return <Shadow key={pack.id} />
   if (a === 'grammar' && b === 'review') return <GrammarReview key={pack.id + (c ?? '')} mixed={c === 'mixed'} />
   if (a === 'grammar' && b && c === 'practice') return <GrammarPractice key={pack.id + b} id={b} />
   if (a === 'tones' && (b === 'single' || b === 'pairs')) return <ToneDrill key={b} mode={b} />

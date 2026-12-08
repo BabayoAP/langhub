@@ -72,3 +72,10 @@ export function checkDictation(pack: LanguagePack, s: SentenceStr, input: string
   }
   return targets.some(fits)
 }
+
+/** Shadowing set: sentences the learner has met, long enough to be worth repeating aloud. */
+export function shadowLines(pack: LanguagePack, lang: LangProgress, rng: Rng = Math.random, n = 6): Heard[] {
+  const pool = shuffle(listenPool(pack, lang), rng)
+  const longer = pool.filter((h) => words(h.s) >= 3)
+  return [...longer, ...pool.filter((h) => !longer.includes(h))].slice(0, n)
+}

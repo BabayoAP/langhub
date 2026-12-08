@@ -124,7 +124,7 @@ export function parseJaDict(tsv: string): Dictionary {
   const add = (f: string, e: DictEntry, front = false) => {
     const list = index.get(f)
     if (!list) index.set(f, [e])
-    else if (!list.includes(e)) front ? list.unshift(e) : list.push(e)
+    else if (!list.includes(e)) { if (front) list.unshift(e); else list.push(e) }
     if (f.length > maxLen && f.length <= 10) maxLen = f.length
   }
   const kanaOnly: [string, DictEntry][] = []

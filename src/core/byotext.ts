@@ -28,7 +28,7 @@ export function findWord(dict: Dictionary, src: DictionarySource, s: string): Wo
 export function dictLookup(dict: Dictionary, src: DictionarySource, t: Token): DictEntry[] {
   const seen = new Set<DictEntry>()
   const out: DictEntry[] = []
-  for (const s of [t.lemma, t.text]) for (const e of dict.get(s)) if (!seen.has(e)) (seen.add(e), out.push(e))
+  for (const s of [t.lemma, t.text]) for (const e of dict.get(s)) if (!seen.has(e)) { seen.add(e); out.push(e) }
   if (!out.length) {
     const m = findWord(dict, src, t.text)
     if (m) out.push(m.entry)

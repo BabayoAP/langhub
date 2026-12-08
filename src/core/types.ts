@@ -128,6 +128,36 @@ export type StrokeSource =
   | { type: 'svg'; load: () => Promise<Record<string, string[]>> }
   | { type: 'none' }
 
+/** A dictionary entry for "bring your own text" (F11). */
+export interface DictEntry {
+  /** Headword as usually written (Simplified for zh). */
+  word: string
+  /** Other written forms (Traditional, kanji variants). */
+  forms?: string[]
+  /** Display reading (pinyin with tone marks, kana). */
+  reading: string
+  meaning: string
+  /** Part-of-speech codes (JMdict style: v1, v5k, adj-i, vs...). */
+  pos?: string[]
+}
+
+export interface Dictionary {
+  /** Entries for any written form or reading, best first. */
+  get(form: string): DictEntry[]
+  /** Longest form worth trying when segmenting. */
+  maxLen: number
+}
+
+export interface DictionarySource {
+  load: () => Promise<Dictionary>
+  /** Dictionary forms an inflected string may come from, with the parts of speech that inflect that way. */
+  deinflect?: (s: string) => { base: string; pos: string[] }[]
+  /** Token string for `surface` read as `entry`, e.g. 食[た]べました. */
+  token: (surface: string, entry: DictEntry) => TokenStr
+  /** Attribution shown in About and under pasted texts. */
+  credit: string
+}
+
 export interface LanguagePack {
   id: string
   /** Name in English and in the language. */
@@ -168,5 +198,7 @@ export interface LanguagePack {
     alts?: Record<string, string[]>
   }
   readings: Reading[]
+  /** Dictionary for pasted texts; languages without one can't import texts yet. */
+  dictionary?: DictionarySource
   credits?: string[]
 }

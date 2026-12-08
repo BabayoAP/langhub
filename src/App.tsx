@@ -6,7 +6,7 @@ import { GrammarList, GrammarPractice, GrammarReview, GrammarView } from './scre
 import { Method, More } from './screens/Method'
 import { Lesson } from './screens/Lesson'
 import { Listen } from './screens/Listen'
-import { ReaderList, ReaderView } from './screens/Reader'
+import { MyTextView, ReaderList, ReaderView, TextImport } from './screens/Reader'
 import { ScriptHub } from './screens/Script'
 import { Settings } from './screens/Settings'
 import { Learn, Review, Words } from './screens/Srs'
@@ -45,7 +45,9 @@ function Routes() {
     case undefined: page = <Dashboard />; break
     case 'script': page = <ScriptHub key={pack.id + (b ?? '')} setId={b} />; break
     case 'grammar': page = b ? <GrammarView id={b} /> : <GrammarList />; break
-    case 'read': page = b ? <ReaderView key={pack.id + b} id={b} /> : <ReaderList />; break
+    case 'read':
+      page = b === 'new' ? <TextImport key={pack.id} /> : b === 'my' && c ? <MyTextView key={pack.id + c} id={c} /> : b ? <ReaderView key={pack.id + b} id={b} /> : <ReaderList />
+      break
     case 'tones': page = <Tones />; break
     case 'sounds': page = <Sounds />; break
     case 'words': page = <Words />; break

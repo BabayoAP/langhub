@@ -10,4 +10,7 @@ describe('service worker', () => {
   it('matches cached assets regardless of Vary: Origin (crossorigin module scripts)', () => {
     expect(src).toContain('ignoreVary: true')
   })
+  it('caches the dictionaries on first use, not at install', () => {
+    expect(src).toContain(`const RUNTIME_PATHS = ["/dict/"]`)
+  })
 })

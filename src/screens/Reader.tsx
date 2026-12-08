@@ -1,9 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { go } from '../app/router'
 import { useSession } from '../app/session'
 import { useApp } from '../app/store'
-import { coverage, coverageLabel, lookup, type Entry } from '../core/lookup'
+import { dictLookup, segmentText } from '../core/byotext'
+import { coverage, coverageLabel, deckIndex, lookup, type Entry } from '../core/lookup'
 import { newCard } from '../core/srs'
 import { parseSentence, type Token } from '../core/tokens'
+import type { Dictionary, Reading } from '../core/types'
 import { AudioButton, Empty, PageTitle, Sentence, VoiceNotice } from '../ui/kit'
 
 const COVER_COLOR = { good: 'bg-brand-100 text-brand-700', ok: 'bg-amber-100 text-amber-700', hard: 'bg-rose-100 text-rose-600' }
@@ -44,14 +47,126 @@ export function ReaderList() {
           )
         })}
       </div>
+      <MyTexts />
     </div>
   )
 }
 
-export function ReaderView({ id }: { id: string }) {
+function MyTexts() {
+  const { pack, lang } = useApp()
+  const deck = deckIndex(pack, lang)
+  return (
+    <section className="mt-8">
+      <div className="mb-3 flex items-end justify-between gap-3">
+        <div>
+          <h2 className="text-xl font-black">Your texts</h2>
+          <p className="text-sm font-semibold text-mute">Paste anything you want to read: an article, lyrics, a message. Every word gets a reading and a tap-to-look-up.</p>
+        </div>
+        {pack.dictionary && <a href="#/read/new" className="btn btn-primary shrink-0">+ Paste text</a>}
+      </div>
+      {!pack.dictionary ? (
+        <Empty>Pasting your own texts isn't available for {pack.name} yet.</Empty>
+      ) : !lang.texts.length ? (
+        <Empty>No texts yet.</Empty>
+      ) : (
+        <div className="grid gap-3 sm:grid-cols-2">
+          {lang.texts.map((t) => {
+            const cov = coverage(pack, t.lines, (id) => !!lang.cards[id])
+            const saved = new Set(t.lines.flatMap((l) => parseSentence(l).map((x) => x.lemma)).filter((w) => deck.has(w) && lang.cards[w]))
+            return (
+              <a key={t.id} href={`#/read/my/${t.id}`} className="card flex flex-col gap-1 p-5 transition-transform hover:-translate-y-0.5">
+                <div lang={pack.locale} className="text-lg font-black">{t.title}</div>
+                <div className="text-sm font-bold text-mute">
+                  {t.lines.length} lines · {saved.size} of its words in your deck
+                  {cov.total > 0 && ` · ${Math.round(cov.ratio * 100)}% of course words known`}
+                </div>
+              </a>
+            )
+          })}
+        </div>
+      )}
+    </section>
+  )
+}
+
+/** Loads the pack's dictionary (fetched once, then cached for offline use). */
+function useDictionary(): { dict: Dictionary | null; error: string | null } {
+  const { pack } = useApp()
+  const [state, setState] = useState<{ dict: Dictionary | null; error: string | null }>({ dict: null, error: null })
+  useEffect(() => {
+    let live = true
+    pack.dictionary
+      ?.load()
+      .then((d) => live && setState({ dict: d, error: null }))
+      .catch((e: Error) => live && setState({ dict: null, error: e.message }))
+    return () => {
+      live = false
+    }
+  }, [pack])
+  return state
+}
+
+const MAX_CHARS = 20000
+
+export function TextImport() {
+  const { pack, updateLang, textLocale } = useApp()
+  const { dict, error } = useDictionary()
+  const [title, setTitle] = useState('')
+  const [text, setText] = useState('')
+  if (!pack.dictionary) return <Empty>Pasting your own texts isn't available for {pack.name} yet.</Empty>
+  const open = () => {
+    if (!dict || !text.trim()) return
+    const lines = segmentText(text.slice(0, MAX_CHARS), dict, pack.dictionary!, pack.locale.split('-')[0])
+    const id = Date.now().toString(36)
+    const name = title.trim() || text.trim().slice(0, 16)
+    updateLang((l) => ({ ...l, texts: [{ id, title: name, lines, added: new Date().toISOString() }, ...l.texts] }))
+    go(`/read/my/${id}`)
+  }
+  return (
+    <div>
+      <PageTitle back="/read" sub="Paste Chinese or Japanese text. It's split into words using a dictionary and saved in this browser.">
+        Paste a text
+      </PageTitle>
+      <div className="card flex flex-col gap-3 p-5">
+        <input
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="Title (optional)"
+          className="rounded-2xl border-2 border-line px-4 py-2.5 font-bold outline-none focus:border-sky-300"
+        />
+        <textarea
+          value={text}
+          lang={textLocale}
+          onChange={(e) => setText(e.target.value)}
+          rows={10}
+          placeholder={pack.id === 'ja' ? '例：私は毎朝コーヒーを飲みます。' : '例：我每天早上喝咖啡。'}
+          className="rounded-2xl border-2 border-line px-4 py-3 text-xl outline-none focus:border-sky-300"
+        />
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-mute">
+          <span>
+            {text.length > MAX_CHARS ? `Only the first ${MAX_CHARS.toLocaleString()} characters will be kept.` : `${text.length.toLocaleString()} characters`}
+          </span>
+          <span>{error ? `Dictionary failed to load: ${error}` : dict ? 'Dictionary ready' : 'Loading dictionary… (first time only)'}</span>
+        </div>
+        <button className="btn btn-primary" disabled={!dict || !text.trim()} onClick={open}>Open in reader</button>
+        <p className="text-xs font-semibold text-mute">{pack.dictionary.credit} Word splitting is automatic and can be wrong for names and rare words.</p>
+      </div>
+    </div>
+  )
+}
+
+export function MyTextView({ id }: { id: string }) {
+  const { lang } = useApp()
+  const t = lang.texts.find((x) => x.id === id)
+  if (!t) return <Empty>That text was deleted.</Empty>
+  return <ReaderView id={id} story={{ id: t.id, title: t.title, level: 'beginner', lines: t.lines.map((s) => ({ s, en: '' })) }} mine />
+}
+
+export function ReaderView({ id, story, mine }: { id: string; story?: Reading; mine?: boolean }) {
   const { pack, lang, updateLang, gainXp, p, setProgress } = useApp()
   const { finish, steps } = useSession()
-  const r = pack.readings.find((x) => x.id === id)
+  const r = story ?? pack.readings.find((x) => x.id === id)
+  const { dict } = useDictionary()
   const [sel, setSel] = useState<{ tok: Token; entry: Entry | null; line: number } | null>(null)
   const [showEn, setShowEn] = useState<Record<number, boolean>>({})
   const [listen, setListen] = useState(false)
@@ -61,15 +176,35 @@ export function ReaderView({ id }: { id: string }) {
   const plain = (s: string) => parseSentence(s).map((t) => t.text).join('')
   const lineText = r.lines.map((l) => plain(l.s)).join('')
 
-  const tap = (line: number) => (tok: Token) => setSel({ tok, entry: lookup(pack, tok), line })
+  const tap = (line: number) => (tok: Token) => {
+    let entry = lookup(pack, tok)
+    if (!entry && mine && dict && pack.dictionary) {
+      const found = dictLookup(dict, pack.dictionary, tok)
+      if (found.length) entry = { id: found[0].word, word: found[0].word, reading: found[0].reading, meaning: found[0].meaning, dict: found }
+    }
+    setSel({ tok, entry, line })
+  }
   const saved = sel?.entry?.id ? !!lang.cards[sel.entry.id] : false
   const save = () => {
-    const vid = sel?.entry?.id
-    if (!vid || lang.cards[vid]) return
-    updateLang((l) => ({ ...l, cards: { ...l.cards, [vid]: newCard() } }))
+    const e = sel?.entry
+    const vid = e?.id
+    if (!e || !vid || lang.cards[vid]) return
+    updateLang((l) => {
+      const next = { ...l, cards: { ...l.cards, [vid]: newCard() } }
+      // A dictionary word becomes one of your own cards, with the sentence you found it in.
+      if (e.dict && pack.dictionary && !deckIndex(pack, l).has(vid))
+        next.myWords = [...l.myWords, { w: pack.dictionary.token(e.word, e.dict[0]), m: e.meaning, ex: r!.lines[sel!.line].s, pos: e.dict[0].pos?.join(',') }]
+      return next
+    })
     gainXp(1)
   }
+  const remove = () => {
+    if (!confirm('Delete this text? Words you saved from it stay in your deck.')) return
+    updateLang((l) => ({ ...l, texts: l.texts.filter((t) => t.id !== id) }))
+    go('/read')
+  }
   const complete = () => {
+    if (mine) return go('/read')
     if (!done) {
       updateLang((l) => ({ ...l, readingsDone: [...l.readingsDone, r.id] }))
       gainXp(10)
@@ -124,20 +259,26 @@ export function ReaderView({ id }: { id: string }) {
             </div>
             <div className="mt-2 flex shrink-0 gap-1">
               <AudioButton size="sm" text={plain(l.s)} />
-              <button
+              {l.en && <button
                 onClick={() => setShowEn((s) => ({ ...s, [k]: !s[k] }))}
                 className="h-8 rounded-xl border-2 border-line px-2 text-xs font-extrabold text-mute hover:bg-white"
                 aria-label="Show translation"
               >
                 EN
-              </button>
+              </button>}
             </div>
           </div>
         ))}
       </div>
       <button className="btn btn-primary mt-5 w-full" onClick={complete}>
-        {done ? (steps ? 'Continue' : 'Back to stories') : 'Finish story (+10 XP)'}
+        {mine ? 'Back to texts' : done ? (steps ? 'Continue' : 'Back to stories') : 'Finish story (+10 XP)'}
       </button>
+      {mine && (
+        <div className="mt-3 flex items-center justify-between text-xs font-semibold text-mute">
+          <span>{pack.dictionary?.credit}{!dict && ' Loading dictionary for look-ups…'}</span>
+          <button className="font-extrabold text-rose-500 hover:underline" onClick={remove}>Delete text</button>
+        </div>
+      )}
 
       {sel && (
         <div className="pop fixed inset-x-0 bottom-16 z-20 mx-auto max-w-3xl px-4 md:bottom-4 md:pl-64">
@@ -149,7 +290,12 @@ export function ReaderView({ id }: { id: string }) {
                 <span className="font-extrabold text-brand-700">{sel.entry?.reading ?? sel.tok.reading}</span>
                 {pack.romanize && sel.entry && <span className="text-sm font-bold text-mute">{pack.romanize(sel.entry.reading)}</span>}
               </div>
-              <div className="font-semibold text-mute">{sel.entry?.meaning ?? 'No entry yet'}</div>
+              <div className="font-semibold text-mute">{sel.entry?.meaning ?? (mine && !dict ? 'Loading dictionary…' : 'Not in the dictionary')}</div>
+              {sel.entry?.dict && sel.entry.dict.length > 1 && (
+                <div className="mt-1 text-xs font-semibold text-mute">
+                  Also: {sel.entry.dict.slice(1, 3).map((d) => `${d.reading}: ${d.meaning}`).join(' · ')}
+                </div>
+              )}
               {sel.entry && sel.entry.word !== sel.tok.text && (
                 <div className="text-xs font-bold text-mute">
                   Here: <span lang={pack.locale}>{sel.tok.text}</span>

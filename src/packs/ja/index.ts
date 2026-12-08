@@ -1,5 +1,6 @@
 import { toHiragana, toRomaji } from 'wanakana'
 import type { LanguagePack } from '../../core/types'
+import { jaDictionary } from './dict'
 import { GLOSSARY, GRAMMAR, GRAMMAR_UNITS, READINGS, VOCAB } from './content'
 import { kanaGrid, kanaRows } from './kana'
 import { KANJI } from './kanji'
@@ -51,7 +52,9 @@ export const ja: LanguagePack = {
     alts: { は: ['わ', 'wa'], を: ['お', 'o'], へ: ['え', 'e'] },
   },
   readings: READINGS,
+  dictionary: jaDictionary,
   credits: [
+    jaDictionary.credit,
     'Stroke order: KanjiVG by Ulrich Apel and contributors, CC BY-SA 3.0 (kanjivg.tagaini.net).',
     'Romaji: WanaKana (MIT).',
   ],

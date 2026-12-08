@@ -1,4 +1,5 @@
 // Progress state + pure update helpers. Persisted through a StorageAdapter.
+import type { SentenceStr, VocabItem } from './types'
 
 export interface StoredCard {
   due: string
@@ -27,6 +28,17 @@ export interface LangProgress {
   newByDay: Record<string, number>
   /** Day → word reviews graded, for the daily review cap. */
   reviewsByDay: Record<string, number>
+  /** Texts the learner pasted in (F11), already split into words. */
+  texts: MyText[]
+  /** Words saved from the dictionary that aren't in the pack's word list. */
+  myWords: VocabItem[]
+}
+
+export interface MyText {
+  id: string
+  title: string
+  lines: SentenceStr[]
+  added: string
 }
 
 export interface Settings {
@@ -61,7 +73,7 @@ export interface Progress {
 export const MAX_FREEZES = 2
 
 export function emptyLang(): LangProgress {
-  return { cards: {}, chars: {}, grammar: {}, grammarCards: {}, readingsDone: [], newByDay: {}, reviewsByDay: {} }
+  return { cards: {}, chars: {}, grammar: {}, grammarCards: {}, readingsDone: [], newByDay: {}, reviewsByDay: {}, texts: [], myWords: [] }
 }
 
 export function initialProgress(activeLang = 'zh'): Progress {

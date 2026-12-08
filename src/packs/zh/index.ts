@@ -1,4 +1,5 @@
 import type { LanguagePack } from '../../core/types'
+import { zhDictionary } from './dict'
 import { GLOSSARY, GRAMMAR, GRAMMAR_UNITS, READINGS, SOUNDS, TONES, TRAD, VOCAB } from './content'
 import { HANZI } from './hanzi'
 
@@ -33,7 +34,9 @@ export const zh: LanguagePack = {
       s.trim().toLowerCase().replace(/ü/g, 'u').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[0-9\s'’]/g, '').replace(/v/g, 'u'),
   },
   readings: READINGS,
+  dictionary: zhDictionary,
   credits: [
+    zhDictionary.credit,
     'Stroke order: Hanzi Writer (MIT) with data from Make Me a Hanzi (Arphic Public License / LGPL), loaded from jsDelivr.',
   ],
 }

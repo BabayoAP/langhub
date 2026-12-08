@@ -1,5 +1,6 @@
 import { parseSentence, parseToken, type Token } from './tokens'
-import type { LanguagePack, VocabItem } from './types'
+import type { LangProgress } from './progress'
+import type { DictEntry, LanguagePack, VocabItem } from './types'
 
 export interface Entry {
   /** Vocab id when the word is a study card. */
@@ -8,6 +9,8 @@ export interface Entry {
   reading: string
   meaning: string
   vocab?: VocabItem
+  /** Dictionary entries (pasted texts), best first. */
+  dict?: DictEntry[]
 }
 
 export const vocabId = (v: VocabItem) => parseToken(v.w).text
@@ -20,6 +23,14 @@ export function vocabIndex(pack: LanguagePack): Map<string, VocabItem> {
     m = new Map(pack.vocab.map((v) => [vocabId(v), v]))
     cache.set(pack, m)
   }
+  return m
+}
+
+/** The learner's whole deck: the pack's words plus words saved from the dictionary. */
+export function deckIndex(pack: LanguagePack, lang: LangProgress): Map<string, VocabItem> {
+  if (!lang.myWords.length) return vocabIndex(pack)
+  const m = new Map(vocabIndex(pack))
+  for (const v of lang.myWords) if (!m.has(vocabId(v))) m.set(vocabId(v), v)
   return m
 }
 

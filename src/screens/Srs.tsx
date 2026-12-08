@@ -3,7 +3,7 @@ import { go } from '../app/router'
 import { useSession } from '../app/session'
 import { useApp } from '../app/store'
 import { newWordsLeft } from '../app/today'
-import { vocabId, vocabIndex } from '../core/lookup'
+import { deckIndex, vocabId } from '../core/lookup'
 import { dayKey } from '../core/progress'
 import { countReview, isLeech, LEECH_LAPSES, reviewQueue } from '../core/load'
 import { GRADES, formatInterval, newCard, previewIntervals, review } from '../core/srs'
@@ -43,7 +43,7 @@ export function Review() {
   const [i, setI] = useState(0)
   const [flipped, setFlipped] = useState(false)
   const [again, setAgain] = useState<string[]>([])
-  const idx = vocabIndex(pack)
+  const idx = deckIndex(pack, lang)
   const all = useMemo(() => [...queue, ...again], [queue, again])
   const id = all[i]
   const v = id ? idx.get(id) : undefined
@@ -229,8 +229,9 @@ export function Words() {
   const [q, setQ] = useState('')
   const [leechOnly, setLeechOnly] = useState(false)
   const now = Date.now()
-  const leeches = pack.vocab.filter((v) => isLeech(lang.cards[vocabId(v)])).length
-  const rows = pack.vocab.filter((v) => {
+  const leeches = [...pack.vocab, ...lang.myWords].filter((v) => isLeech(lang.cards[vocabId(v)])).length
+  const all = [...pack.vocab, ...lang.myWords.filter((v) => !pack.vocab.some((x) => vocabId(x) === vocabId(v)))]
+  const rows = all.filter((v) => {
     if (leechOnly && !isLeech(lang.cards[vocabId(v)])) return false
     const t = parseToken(v.w)
     const s = q.trim().toLowerCase()
@@ -238,7 +239,7 @@ export function Words() {
   })
   return (
     <div>
-      <PageTitle back="/" sub={`${Object.keys(lang.cards).length} of ${pack.vocab.length} words in your deck`}>Words</PageTitle>
+      <PageTitle back="/" sub={`${Object.keys(lang.cards).length} words in your deck${lang.myWords.length ? `, ${lang.myWords.length} saved from your own texts` : ''}`}>Words</PageTitle>
       <input
         value={q}
         onChange={(e) => setQ(e.target.value)}

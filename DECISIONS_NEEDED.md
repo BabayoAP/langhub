@@ -1,0 +1,36 @@
+# Decisions needed: LangHub
+_Write your answer under each entry, then run /away again (or ask Claude). Answered entries get applied first and moved to "Resolved"._
+
+## Open
+
+### D1 · Merge the MVP into main and deploy? · important
+**Context:** The whole MVP lives on `away/2026-12-07`. `main` has only the scaffold and docs. Nothing is deployed (the away rules forbid deploys).
+**Options:** (a) merge to main and deploy as a static site on Vercel (free; `npm run build` → `dist/`) (b) merge only, keep running it locally (c) review first
+**What I did meanwhile:** nothing. Branch pushed to GitHub. To try it: `npm install && npm run dev`.
+**Your answer:**
+
+### D2 · Approve the proposed M2 (F8–F12)? · important
+**Context:** `docs/02-prd.md` now has "Next milestone (M2): proposed": production drills (typing answers), listening mode, review load guard, bring-your-own-text, offline PWA. Each comes from a learner complaint in the research.
+**Options:** (a) approve all (b) approve some (list the IDs) (c) swap in Korean (see BACKLOG) first
+**What I did meanwhile:** nothing built; they're marked "needs review".
+**Your answer:**
+
+### D3 · Get the content checked by a native speaker? · when you get to it
+**Context:** All Chinese/Japanese content (≈90 words per language, 13 grammar points, 8 stories, tone pairs, character breakdowns) was written by Claude. Tests check structure (every word resolves, readings present), not accuracy. Mnemonic "parts" are simplified folk breakdowns, not etymology.
+**Options:** (a) ask a teacher/native speaker to skim `src/packs/zh/content.ts`, `src/packs/ja/content.ts` (b) trust it and fix as you spot issues
+**What I did meanwhile:** double-checked readings while writing; avoided ambiguous Simplified→Traditional characters (发, 后, 里).
+**Your answer:**
+
+### D4 · Audio: stay on browser text-to-speech? · when you get to it
+**Context:** Audio uses the OS voices. Headless testing had no voices, so I couldn't hear it. On Windows, quality depends on installed voices; Edge's "Natural" online voices are much better. The app shows a notice when a language has no voice.
+**Options:** (a) keep TTS, install zh-CN + ja-JP voices (Settings → Time & language → Speech) (b) look into a recorded or licensed audio set (cost/licensing) (c) a cloud TTS API later (paid)
+**What I did meanwhile:** TTS with a "no voice" warning and a speed slider (default 0.85×).
+**Your answer:**
+
+### D5 · Dictionary data license for "bring your own text" (F11) · when you get to it
+**Context:** Looking up arbitrary text needs CC-CEDICT / JMdict, both CC BY-SA (share-alike). That's fine for personal use; if sold, the dictionary data (not your code) must stay share-alike, with attribution.
+**Options:** (a) OK, use them (b) only hand-made content for now
+**What I did meanwhile:** nothing; F11 is only proposed.
+**Your answer:**
+
+## Resolved

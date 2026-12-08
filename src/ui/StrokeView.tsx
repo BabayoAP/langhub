@@ -1,5 +1,6 @@
 import HanziWriter from 'hanzi-writer'
 import { useEffect, useRef, useState } from 'react'
+import { strokeMatches, type Pt } from '../core/strokeMatch'
 import type { StrokeSource } from '../core/types'
 
 const svgCache = new Map<StrokeSource, Promise<Record<string, string[]>>>()
@@ -79,6 +80,7 @@ function HanziStroke({ char, size }: { char: string; size: number }) {
 function SvgStroke({ char, source, size }: { char: string; source: Extract<StrokeSource, { type: 'svg' }>; size: number }) {
   const [paths, setPaths] = useState<string[] | null>(null)
   const [run, setRun] = useState(0)
+  const [quiz, setQuiz] = useState(false)
   useEffect(() => {
     let p = svgCache.get(source)
     if (!p) {
@@ -94,6 +96,7 @@ function SvgStroke({ char, source, size }: { char: string; source: Extract<Strok
 
   if (!paths) return <div style={{ width: size, height: size }} />
   if (!paths.length) return <div className="text-sm font-bold text-mute">No stroke data for {char}.</div>
+  if (quiz) return <TraceQuiz paths={paths} size={size} onExit={() => setQuiz(false)} />
   const per = 0.55
   return (
     <div className="flex flex-col items-center gap-2">
@@ -118,7 +121,83 @@ function SvgStroke({ char, source, size }: { char: string; source: Extract<Strok
           })}
         </svg>
       </div>
-      <button className="btn btn-ghost px-3 py-2 text-xs" onClick={() => setRun((r) => r + 1)}>▶ Strokes ({paths.length})</button>
+      <div className="flex gap-2">
+        <button className="btn btn-ghost px-3 py-2 text-xs" onClick={() => setRun((r) => r + 1)}>▶ Strokes ({paths.length})</button>
+        <button className="btn btn-ghost px-3 py-2 text-xs" onClick={() => setQuiz(true)}>✍ Write it</button>
+      </div>
+    </div>
+  )
+}
+
+/** Trace each stroke in order over a faint outline; 3 misses on a stroke shows a hint. */
+function TraceQuiz({ paths, size, onExit }: { paths: string[]; size: number; onExit: () => void }) {
+  const svg = useRef<SVGSVGElement>(null)
+  const refs = useRef<(SVGPathElement | null)[]>([])
+  const [done, setDone] = useState(0)
+  const [drawing, setDrawing] = useState<Pt[] | null>(null)
+  const [misses, setMisses] = useState(0)
+  const [total, setTotal] = useState(0)
+  const [flash, setFlash] = useState<'bad' | null>(null)
+  const finished = done >= paths.length
+
+  const toLocal = (e: React.PointerEvent): Pt => {
+    const r = svg.current!.getBoundingClientRect()
+    return [((e.clientX - r.left) / r.width) * 109, ((e.clientY - r.top) / r.height) * 109]
+  }
+  const sample = (el: SVGPathElement): Pt[] => {
+    const len = el.getTotalLength()
+    return Array.from({ length: 24 }, (_, k) => {
+      const pt = el.getPointAtLength((k / 23) * len)
+      return [pt.x, pt.y] as Pt
+    })
+  }
+  const end = () => {
+    if (!drawing || finished) return setDrawing(null)
+    const el = refs.current[done]
+    if (el && strokeMatches(sample(el), drawing)) {
+      setDone(done + 1)
+      setMisses(0)
+    } else if (drawing.length > 2) {
+      setMisses((m) => m + 1)
+      setTotal((t) => t + 1)
+      setFlash('bad')
+      setTimeout(() => setFlash(null), 300)
+    }
+    setDrawing(null)
+  }
+
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <div className="relative touch-none" style={{ width: size, height: size }}>
+        <Grid size={size} />
+        <svg
+          ref={svg} viewBox="0 0 109 109" width={size} height={size} className={`relative cursor-crosshair ${flash ? 'shake' : ''}`}
+          onPointerDown={(e) => {
+            ;(e.target as Element).setPointerCapture?.(e.pointerId)
+            setDrawing([toLocal(e)])
+          }}
+          onPointerMove={(e) => drawing && setDrawing([...drawing, toLocal(e)])}
+          onPointerUp={end}
+          onPointerCancel={() => setDrawing(null)}
+        >
+          {paths.map((d, i) => (
+            <path
+              key={i} ref={(el) => { refs.current[i] = el }} d={d} fill="none" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"
+              stroke={i < done ? '#1f2937' : i === done && misses >= 3 ? '#38bdf8' : '#f1f5f9'}
+            />
+          ))}
+          {drawing && (
+            <polyline points={drawing.map((p) => p.join(',')).join(' ')} fill="none" stroke={flash ? '#f43f5e' : '#0284c7'} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          )}
+        </svg>
+      </div>
+      <div className="h-5 text-sm font-bold text-mute">
+        {finished ? (total === 0 ? 'Perfect! 🎉' : `Done with ${total} miss${total === 1 ? '' : 'es'}.`) : misses >= 3 ? 'Follow the blue stroke.' : `Stroke ${done + 1} of ${paths.length}`}
+      </div>
+      <div className="flex gap-2">
+        <button className="btn btn-ghost px-3 py-2 text-xs" onClick={() => (setDone(0), setTotal(0), setMisses(0))}>↺ Again</button>
+        <button className="btn btn-ghost px-3 py-2 text-xs" onClick={onExit}>▶ Watch</button>
+      </div>
     </div>
   )
 }

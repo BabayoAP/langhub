@@ -158,6 +158,33 @@ export interface DictionarySource {
   credit: string
 }
 
+/** Build a written block from its parts (Hangul: initial + vowel + final consonant). */
+export interface BlockBuilder {
+  title: string
+  description: string
+  initials: string[]
+  vowels: string[]
+  /** Final parts; '' = none. */
+  finals: string[]
+  compose: (initial: string, vowel: string, final: string) => string
+  decompose: (block: string) => { initial: string; vowel: string; final: string } | null
+  /** Blocks to build, with their romanization and an optional meaning. */
+  targets: { text: string; reading: string; m?: string }[]
+}
+
+/** "How is it said?" drill: spelling changes when sounds meet. */
+export interface SoundShift {
+  written: TokenStr
+  /** How it is said, in the native script. */
+  said: string
+  /** Romanization of how it is said. */
+  reading: string
+  /** Plausible wrong pronunciations. */
+  wrong: string[]
+  /** The rule in one line. */
+  rule: string
+}
+
 export interface LanguagePack {
   id: string
   /** Name in English and in the language. */
@@ -182,6 +209,8 @@ export interface LanguagePack {
   strokes: StrokeSource
   sounds?: SoundChart
   tones?: ToneSystem
+  builder?: BlockBuilder
+  soundShifts?: SoundShift[]
   vocab: VocabItem[]
   /** Words that appear in readings but aren't study cards (particles etc.). */
   glossary?: Record<string, string>

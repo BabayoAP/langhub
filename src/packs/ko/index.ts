@@ -1,5 +1,6 @@
 import type { LanguagePack } from '../../core/types'
 import { GLOSSARY, GRAMMAR, GRAMMAR_UNITS, READINGS, SOUNDS, VOCAB } from './content'
+import { BUILDER, SOUND_SHIFTS } from './blocks'
 import { HANGUL_SETS } from './hangul'
 
 export const ko: LanguagePack = {
@@ -13,6 +14,8 @@ export const ko: LanguagePack = {
   scripts: HANGUL_SETS,
   strokes: { type: 'none' },
   sounds: SOUNDS,
+  builder: BUILDER,
+  soundShifts: SOUND_SHIFTS,
   vocab: VOCAB,
   glossary: GLOSSARY,
   grammar: GRAMMAR,

@@ -1,6 +1,7 @@
 import { useRoute } from './app/router'
 import { SessionProvider } from './app/session'
 import { AppProvider, useApp } from './app/store'
+import { Blocks, Shifts } from './screens/Blocks'
 import { Dashboard } from './screens/Dashboard'
 import { GrammarList, GrammarPractice, GrammarReview, GrammarView } from './screens/Grammar'
 import { Method, More } from './screens/Method'
@@ -38,6 +39,8 @@ function Routes() {
   if (a === 'review') return <Review key={pack.id} />
   if (a === 'learn') return <Learn key={pack.id} />
   if (a === 'listen') return <Listen key={pack.id} />
+  if (a === 'blocks') return <Blocks key={pack.id} />
+  if (a === 'shifts') return <Shifts key={pack.id} />
   if (a === 'shadow') return <Shadow key={pack.id} />
   if (a === 'grammar' && b === 'review') return <GrammarReview key={pack.id + (c ?? '')} mixed={c === 'mixed'} />
   if (a === 'grammar' && b && c === 'practice') return <GrammarPractice key={pack.id + b} id={b} />

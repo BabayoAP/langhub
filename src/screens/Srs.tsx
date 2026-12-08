@@ -61,7 +61,7 @@ function ClozeFace({ c, flipped, typed, setTyped, reveal }: { c: ClozeCard; flip
         <input
           value={typed} lang={textLocale} autoFocus onChange={(e) => setTyped(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), reveal())}
-          placeholder="Type the missing word (optional), then press Enter"
+          placeholder="Type the word (optional), Enter"
           className="w-full max-w-sm rounded-2xl border-2 border-line bg-surface px-4 py-2.5 text-center font-bold outline-none focus:border-sky-300"
         />
       ) : (

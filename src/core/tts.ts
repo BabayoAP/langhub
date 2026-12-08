@@ -96,3 +96,9 @@ export function speak(text: string, locale: string, rate = 0.85): void {
   }
   speakSynth(text, locale, rate)
 }
+
+/** URL of the pre-recorded clip for this text, or null (waits for the manifest). */
+export async function recordingUrl(text: string, locale: string): Promise<string | null> {
+  await loadManifest()
+  return hasRecording(text, locale) ? `./audio/${langId(locale)}/${audioKey(text)}.m4a` : null
+}

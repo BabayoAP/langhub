@@ -25,6 +25,8 @@ export interface LangProgress {
   readingsDone: string[]
   /** Day (YYYY-MM-DD) → new cards added, for the daily new-card cap. */
   newByDay: Record<string, number>
+  /** Day → word reviews graded, for the daily review cap. */
+  reviewsByDay: Record<string, number>
 }
 
 export interface Settings {
@@ -35,6 +37,10 @@ export interface Settings {
   useVariant: boolean
   newPerDay: number
   speechRate: number
+  /** Most word reviews per day; the rest wait (most overdue go first). */
+  reviewCap: number
+  /** Day (YYYY-MM-DD) marked as a light day: reviews only, no new material. */
+  lightDay: string | null
 }
 
 export interface Streak {
@@ -55,13 +61,13 @@ export interface Progress {
 export const MAX_FREEZES = 2
 
 export function emptyLang(): LangProgress {
-  return { cards: {}, chars: {}, grammar: {}, grammarCards: {}, readingsDone: [], newByDay: {} }
+  return { cards: {}, chars: {}, grammar: {}, grammarCards: {}, readingsDone: [], newByDay: {}, reviewsByDay: {} }
 }
 
 export function initialProgress(activeLang = 'zh'): Progress {
   return {
     version: 1,
-    settings: { activeLang, dailyGoal: 50, showReadings: true, useVariant: false, newPerDay: 8, speechRate: 0.85 },
+    settings: { activeLang, dailyGoal: 50, showReadings: true, useVariant: false, newPerDay: 8, speechRate: 0.85, reviewCap: 100, lightDay: null },
     langs: {},
     xpByDay: {},
     streak: { count: 0, best: 0, lastDay: null, freezes: 1 },

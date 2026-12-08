@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { buildToday, newWordsLeft } from './today'
-import { emptyLang, initialProgress } from '../core/progress'
+import { dayKey, emptyLang, initialProgress } from '../core/progress'
 import { newCard } from '../core/srs'
 import { getPack } from '../packs'
 
@@ -23,6 +23,12 @@ describe('today session', () => {
   it('due cards come first', () => {
     const lang = { ...emptyLang(), cards: { 我: newCard(new Date('2026-01-01')) } }
     expect(buildToday(getPack('ja'), lang, settings)[0].route).toBe('/review')
+  })
+  it('light day: reviews only', () => {
+    const lang = { ...emptyLang(), cards: { 我: newCard(new Date('2026-01-01')) } }
+    const light = { ...settings, lightDay: dayKey() }
+    expect(buildToday(getPack('zh'), lang, light).map((s) => s.route)).toEqual(['/review'])
+    expect(newWordsLeft(getPack('zh'), lang, light)).toBe(0)
   })
   it('caps new words per day', () => {
     expect(newWordsLeft(getPack('ko'), emptyLang(), settings)).toBe(5)

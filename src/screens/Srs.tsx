@@ -5,7 +5,8 @@ import { useApp } from '../app/store'
 import { newWordsLeft } from '../app/today'
 import { vocabId, vocabIndex } from '../core/lookup'
 import { dayKey } from '../core/progress'
-import { GRADES, dueIds, formatInterval, newCard, previewIntervals, review } from '../core/srs'
+import { countReview, isLeech, LEECH_LAPSES, reviewQueue } from '../core/load'
+import { GRADES, formatInterval, newCard, previewIntervals, review } from '../core/srs'
 import { parseToken } from '../core/tokens'
 import type { VocabItem } from '../core/types'
 import { AudioButton, Empty, PageTitle, Sentence, VoiceNotice, Word } from '../ui/kit'
@@ -36,9 +37,9 @@ function CardBack({ v }: { v: VocabItem }) {
 const parseSentenceText = (s: string) => s.split(' ').map((x) => parseToken(x).text).join('')
 
 export function Review() {
-  const { lang, pack, updateLang, gainXp, say } = useApp()
+  const { p, lang, pack, updateLang, gainXp, say } = useApp()
   const { finish, stop, steps } = useSession()
-  const [queue] = useState(() => dueIds(lang.cards).slice(0, 50))
+  const [{ queue, deferred }] = useState(() => reviewQueue(lang, p.settings))
   const [i, setI] = useState(0)
   const [flipped, setFlipped] = useState(false)
   const [again, setAgain] = useState<string[]>([])
@@ -73,8 +74,10 @@ export function Review() {
         <PageTitle sub="Spaced repetition (FSRS): cards come back right before you'd forget them.">Review</PageTitle>
         <Empty>
           <div className="text-5xl">🌤️</div>
-          <div className="mt-2 text-xl text-ink">Nothing due right now.</div>
-          <div className="mt-1">Add new words, or save words while reading.</div>
+          <div className="mt-2 text-xl text-ink">{deferred ? "You've hit today's review cap." : 'Nothing due right now.'}</div>
+          <div className="mt-1">
+            {deferred ? `${deferred} due cards wait until tomorrow (raise the cap in Settings).` : 'Add new words, or save words while reading.'}
+          </div>
           <div className="mt-4 flex justify-center gap-2">
             <a className="btn btn-primary" href="#/learn">Learn new words</a>
             {steps && <button className="btn btn-ghost" onClick={() => finish('/')}>Next step</button>}
@@ -91,6 +94,7 @@ export function Review() {
           <div className="text-7xl">🧠</div>
           <h1 className="text-3xl font-black">Reviews done!</h1>
           <p className="font-bold text-mute">{queue.length} cards reviewed</p>
+          {deferred > 0 && <p className="font-semibold text-mute">{deferred} more were due; they wait for tomorrow so today stays light.</p>}
           <button className="btn btn-primary mt-6 min-w-48" onClick={() => finish('/')}>Continue</button>
         </div>
       </Focus>
@@ -99,7 +103,12 @@ export function Review() {
 
   const intervals = previewIntervals(card)
   function grade(g: (typeof GRADES)[number]['grade']) {
-    updateLang((l) => ({ ...l, cards: { ...l.cards, [id]: review(l.cards[id], g) } }))
+    // Only a card's first grading today counts against the cap; "Again" repeats are free.
+    const first = i < queue.length
+    updateLang((l) => {
+      const next = { ...l, cards: { ...l.cards, [id]: review(l.cards[id], g) } }
+      return first ? countReview(next) : next
+    })
     gainXp(2)
     // "Again" cards come back once more in this session.
     if (g === GRADES[0].grade && !again.includes(id)) setAgain((a) => [...a, id])
@@ -110,7 +119,12 @@ export function Review() {
   return (
     <Focus progress={i / total} onClose={() => (stop(), go('/'))}>
       <div className="mb-2 text-right text-sm font-extrabold text-mute">{total - i} left</div>
-      <div className="card flex min-h-80 flex-col items-center justify-center gap-6 p-8">
+      <div className="card relative flex min-h-80 flex-col items-center justify-center gap-6 p-8">
+        {isLeech(card) && (
+          <div className="absolute top-3 left-3 rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-700" title={`Forgotten ${card.lapses} times`}>
+            🐛 Leech: try a mnemonic or an example sentence
+          </div>
+        )}
         <Word t={v.w} readings={false} className="text-6xl font-bold" />
         {flipped ? <CardBack v={v} /> : <div className="font-bold text-mute">Recall the reading and meaning, then flip.</div>}
       </div>
@@ -213,8 +227,11 @@ export function Learn() {
 export function Words() {
   const { pack, lang, updateLang } = useApp()
   const [q, setQ] = useState('')
+  const [leechOnly, setLeechOnly] = useState(false)
   const now = Date.now()
+  const leeches = pack.vocab.filter((v) => isLeech(lang.cards[vocabId(v)])).length
   const rows = pack.vocab.filter((v) => {
+    if (leechOnly && !isLeech(lang.cards[vocabId(v)])) return false
     const t = parseToken(v.w)
     const s = q.trim().toLowerCase()
     return !s || t.text.includes(s) || t.reading.toLowerCase().includes(s) || v.m.toLowerCase().includes(s)
@@ -228,6 +245,11 @@ export function Words() {
         placeholder="Search word, reading or meaning"
         className="mb-4 w-full rounded-2xl border-2 border-line bg-white px-4 py-3 font-bold outline-none focus:border-sky-300"
       />
+      {leeches > 0 && (
+        <button onClick={() => setLeechOnly((x) => !x)} className={`choice mb-4 py-2 text-sm ${leechOnly ? 'sel' : ''}`} title={`Forgotten ${LEECH_LAPSES}+ times`}>
+          🐛 {leeches} leech{leeches === 1 ? '' : 'es'}: words you keep forgetting
+        </button>
+      )}
       <ul className="card divide-y-2 divide-line">
         {rows.map((v) => {
           const id = vocabId(v)
@@ -237,6 +259,7 @@ export function Words() {
               <AudioButton size="sm" text={parseToken(v.w).text} />
               <Word t={v.w} className="text-xl" readings />
               <span className="flex-1 font-semibold text-mute">{v.m}</span>
+              {isLeech(c) && <span title={`Forgotten ${c.lapses} times`}>🐛</span>}
               {c ? (
                 <span className="text-xs font-extrabold text-brand-600">
                   {new Date(c.due).getTime() <= now ? 'due' : 'in ' + formatInterval(new Date(c.due).getTime() - now)}

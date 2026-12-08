@@ -4,7 +4,7 @@ import { buildToday, newWordsLeft } from '../app/today'
 import { setMastery } from '../core/exercises'
 import { byUnit, dueGrammar, learnedGrammar } from '../core/grammar'
 import { dayKey, visibleStreak } from '../core/progress'
-import { dueIds } from '../core/srs'
+import { isLightDay, reviewQueue } from '../core/load'
 import { ProgressBar, Ring, VoiceNotice } from '../ui/kit'
 
 function lastDays(n: number): string[] {
@@ -20,10 +20,13 @@ function lastDays(n: number): string[] {
 const CHEERS = ['Small steps, every day.', 'Consistency beats intensity.', 'A few minutes counts.', 'Your future self says thanks.']
 
 export function Dashboard() {
-  const { p, pack, lang, todayXp } = useApp()
+  const { p, pack, lang, todayXp, setProgress } = useApp()
   const { start } = useSession()
   const goal = p.settings.dailyGoal
-  const due = dueIds(lang.cards).length
+  const { queue, deferred } = reviewQueue(lang, p.settings)
+  const due = queue.length
+  const light = isLightDay(p.settings)
+  const toggleLight = () => setProgress((q) => ({ ...q, settings: { ...q.settings, lightDay: light ? null : dayKey() } }))
   const newLeft = newWordsLeft(pack, lang, p.settings)
   const steps = buildToday(pack, lang, p.settings)
   const streak = visibleStreak(p.streak, dayKey())
@@ -59,9 +62,22 @@ export function Dashboard() {
               <li key={s.route} className="rounded-full bg-gray-100 px-3 py-1 text-xs font-extrabold text-mute">{s.label}</li>
             ))}
           </ul>
-          <button className="btn btn-primary mt-4 w-full sm:w-auto" onClick={() => start(steps)} disabled={!steps.length}>
-            ▶ Start today
-          </button>
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+            <button className="btn btn-primary w-full sm:w-auto" onClick={() => start(steps)} disabled={!steps.length}>
+              ▶ Start today
+            </button>
+            <button
+              className={`btn w-full sm:w-auto ${light ? 'btn-sky' : 'btn-ghost'}`} onClick={toggleLight} aria-pressed={light}
+              title="Reviews only, no new words or patterns. Keeps the streak alive on a busy day."
+            >
+              {light ? '☁️ Light day on' : '☁️ Light day'}
+            </button>
+          </div>
+          {deferred > 0 && (
+            <p className="mt-2 text-sm font-semibold text-mute">
+              {deferred} more cards are due but wait for tomorrow (daily cap {p.settings.reviewCap}).
+            </p>
+          )}
         </div>
       </section>
 

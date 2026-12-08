@@ -52,6 +52,13 @@ export function Settings() {
             className="w-20 rounded-xl border-2 border-line px-3 py-2 font-bold"
           />
         </Row>
+        <Row label="Review cap per day" hint="Most word reviews a day. Extra due cards wait; the most overdue come first.">
+          <input
+            type="number" min={10} max={999} value={p.settings.reviewCap}
+            onChange={(e) => set('reviewCap', Math.max(10, Math.min(999, +e.target.value || 10)))}
+            className="w-20 rounded-xl border-2 border-line px-3 py-2 font-bold"
+          />
+        </Row>
         <Row label={`Show ${pack.readingLabel.toLowerCase()}`} hint="Reading aids above characters. Turn off to test yourself.">
           <Toggle on={p.settings.showReadings} set={(v) => set('showReadings', v)} />
         </Row>

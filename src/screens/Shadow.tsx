@@ -3,12 +3,34 @@ import { go } from '../app/router'
 import { useSession } from '../app/session'
 import { useApp } from '../app/store'
 import { shadowLines } from '../core/listening'
+import { contourOf, pitchSupported } from '../core/pitchAudio'
 import { recordingSupported, startRecording, type Recording } from '../core/recorder'
+import { recordingUrl } from '../core/tts'
 import { parseSentence } from '../core/tokens'
 import { Empty, Sentence } from '../ui/kit'
 import { Focus } from '../ui/Shell'
 
 const plain = (s: string) => parseSentence(s).map((t) => t.text).join('')
+
+type Curves = { model: number[]; mine: number[] }
+type Melody = { state: 'checking' } | { state: 'none'; why: string } | ({ state: 'done' } & Curves)
+
+/** Your melody against the recorded voice's, both in semitones around each speaker's own middle. */
+function PitchChart({ m }: { m: Curves }) {
+  const W = 300
+  const H = 110
+  const all = [...m.model, ...m.mine]
+  const top = Math.min(9, Math.max(3, ...all.map(Math.abs)))
+  const pts = (xs: number[]) =>
+    xs.map((v, i) => `${((i / (xs.length - 1)) * W).toFixed(1)},${(H / 2 - (Math.max(-top, Math.min(top, v)) / top) * (H / 2 - 6)).toFixed(1)}`).join(' ')
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-sm" role="img" aria-label="Pitch of the voice and of your recording">
+      <line x1="0" x2={W} y1={H / 2} y2={H / 2} stroke="currentColor" strokeOpacity="0.15" strokeDasharray="4 4" />
+      <polyline points={pts(m.model)} fill="none" stroke="#0ea5e9" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" opacity="0.55" />
+      <polyline points={pts(m.mine)} fill="none" stroke="#f97316" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
 
 /** Shadowing: hear a line, say it aloud (recorded), then compare your voice with the model.
  *  Recordings live only in memory for the current line. */
@@ -22,6 +44,8 @@ export function Shadow() {
   const [url, setUrl] = useState<string | null>(null)
   const [err, setErr] = useState<string | null>(null)
   const [again, setAgain] = useState(0)
+  const [melody, setMelody] = useState<Melody | null>(null)
+  const modelCurve = useRef<{ line: number; curve: Promise<number[] | null> } | null>(null)
   const audio = useRef<HTMLAudioElement>(null)
   const canRecord = recordingSupported()
   const close = () => (rec?.cancel(), stop(), go('/'))
@@ -69,11 +93,29 @@ export function Shadow() {
     setRec(null)
     setUrl(URL.createObjectURL(blob))
     setTimeout(() => audio.current?.play().catch(() => {}), 50)
+    void checkMelody(blob)
+  }
+  const checkMelody = async (blob: Blob) => {
+    if (!pitchSupported()) return setMelody(null)
+    setMelody({ state: 'checking' })
+    try {
+      if (modelCurve.current?.line !== i) {
+        const curve = recordingUrl(plain(line.s), pack.locale).then((u) => (u ? contourOf(u) : null))
+        modelCurve.current = { line: i, curve }
+      }
+      const [model, mine] = await Promise.all([modelCurve.current.curve, contourOf(blob)])
+      if (!model) return setMelody({ state: 'none', why: 'No recorded voice for this line, so there is no melody to compare.' })
+      if (!mine) return setMelody({ state: 'none', why: "Couldn't hear a clear voice. Try again a little closer to the mic." })
+      setMelody({ state: 'done', model, mine })
+    } catch {
+      setMelody({ state: 'none', why: "This browser couldn't read the recording, so there is no melody check." })
+    }
   }
   const next = (ok: boolean) => {
     gainXp(2)
     if (!ok) setAgain((n) => n + 1)
     setUrl(null)
+    setMelody(null)
     setI((n) => n + 1)
   }
   const done = canRecord ? !!url : true
@@ -118,6 +160,26 @@ export function Shadow() {
           </div>
         ) : (
           <p className="text-center font-bold text-mute">This browser can't record. Repeat the line out loud along with the voice.</p>
+        )}
+        {url && melody && (
+          <div className="card flex flex-col items-center gap-2 p-4 text-center">
+            {melody.state === 'checking' && <div className="font-bold text-mute">Checking your melody…</div>}
+            {melody.state === 'none' && <div className="text-sm font-bold text-mute">{melody.why}</div>}
+            {melody.state === 'done' && (
+              <>
+                <div className="font-extrabold">Your melody vs. the voice</div>
+                <PitchChart m={melody} />
+                <div className="flex gap-4 text-xs font-bold text-mute">
+                  <span><span className="text-sky-500">━</span> Voice</span>
+                  <span><span className="text-orange-500">━</span> You</span>
+                </div>
+                <p className="max-w-sm text-xs font-bold text-mute">
+                  The rise and fall of your pitch (tones and intonation), stretched to the same length and centred
+                  on each voice's middle, so speed and how high your voice is don't matter. Look for the same shape.
+                </p>
+              </>
+            )}
+          </div>
         )}
         {err && <p className="text-center font-bold text-rose-600">{err}</p>}
 

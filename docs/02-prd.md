@@ -68,7 +68,7 @@ Korean +50 words (family, colors, native numbers 4-10, body, places, adjectives,
 
 ### Nice-to-have
 - Handwriting input check for characters (draw and get graded), beyond the stroke-order quiz
-- Listening-only mode / shadowing with mic recording: listening built as F9; **shadowing built 2026-12-08 by /away** (Practice → Shadowing: hear a line, record yourself, play both back, self-rate; recordings stay in memory, never saved; no automatic scoring)
+- Listening-only mode / shadowing with mic recording: listening built as F9; **shadowing built 2026-12-08 by /away** (Practice → Shadowing: hear a line, record yourself, play both back, self-rate; recordings stay in memory, never saved; no automatic scoring). **Pitch overlay added 2026-12-08** (branch `shadow-pitch`): after recording, your pitch line is drawn over the recorded voice's (YIN pitch tracking in the browser, centred on each speaker's middle, stretched to the same length). No score: on real clips a whole-sentence distance couldn't tell the same sentence in another voice from a different sentence. Needs a recorded clip for the line (not Traditional zh / pasted text).
 - PWA install + offline: built as F12
 - Dark mode: **built 2026-12-08 by /away** (Settings → Appearance: Auto / Light / Dark; Auto follows the device)
 - Pitch-accent marks for Japanese

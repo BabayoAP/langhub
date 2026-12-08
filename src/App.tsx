@@ -1,122 +1,63 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useRoute } from './app/router'
+import { SessionProvider } from './app/session'
+import { AppProvider, useApp } from './app/store'
+import { Dashboard } from './screens/Dashboard'
+import { GrammarList, GrammarPractice, GrammarView } from './screens/Grammar'
+import { Lesson } from './screens/Lesson'
+import { ReaderList, ReaderView } from './screens/Reader'
+import { ScriptHub } from './screens/Script'
+import { Settings } from './screens/Settings'
+import { Learn, Review, Words } from './screens/Srs'
+import { Sounds, ToneDrill, Tones } from './screens/Tones'
+import { Shell } from './ui/Shell'
 
-function App() {
-  const [count, setCount] = useState(0)
-
+function Done() {
+  const { todayXp, p } = useApp()
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    <div className="pop flex flex-col items-center gap-3 pt-10 text-center">
+      <div className="text-7xl">🌟</div>
+      <h1 className="text-3xl font-black">Today's session complete!</h1>
+      <p className="font-bold text-mute">
+        {todayXp} XP today{todayXp >= p.settings.dailyGoal ? ' · daily goal reached' : ''}. See you tomorrow!
+      </p>
+      <a href="#/" className="btn btn-primary mt-6 min-w-48">Home</a>
+    </div>
   )
 }
 
-export default App
+function Routes() {
+  const route = useRoute()
+  const { pack } = useApp()
+  const [a, b, c] = route
+  // Focus screens (no nav)
+  if (a === 'lesson' && b) return <Lesson key={pack.id + b} setId={b} />
+  if (a === 'review') return <Review key={pack.id} />
+  if (a === 'learn') return <Learn key={pack.id} />
+  if (a === 'grammar' && b && c === 'practice') return <GrammarPractice key={pack.id + b} id={b} />
+  if (a === 'tones' && (b === 'single' || b === 'pairs')) return <ToneDrill key={b} mode={b} />
+
+  let page
+  switch (a) {
+    case undefined: page = <Dashboard />; break
+    case 'script': page = <ScriptHub key={pack.id + (b ?? '')} setId={b} />; break
+    case 'grammar': page = b ? <GrammarView id={b} /> : <GrammarList />; break
+    case 'read': page = b ? <ReaderView key={pack.id + b} id={b} /> : <ReaderList />; break
+    case 'tones': page = <Tones />; break
+    case 'sounds': page = <Sounds />; break
+    case 'words': page = <Words />; break
+    case 'settings': page = <Settings />; break
+    case 'done': page = <Done />; break
+    default: page = <Dashboard />
+  }
+  return <Shell route={route}>{page}</Shell>
+}
+
+export default function App() {
+  return (
+    <AppProvider>
+      <SessionProvider>
+        <Routes />
+      </SessionProvider>
+    </AppProvider>
+  )
+}

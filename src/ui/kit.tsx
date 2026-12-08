@@ -1,0 +1,193 @@
+import { useEffect, useState, type ReactNode } from 'react'
+import { useApp } from '../app/store'
+import { parseSentence, parseToken, type Token } from '../core/tokens'
+import { hasVoice, onVoicesChanged, ttsSupported } from '../core/tts'
+
+/** One token with optional ruby reading, in the user's script variant. */
+export function Word({ t, className = '', readings }: { t: Token | string; className?: string; readings?: boolean }) {
+  const { p, show, textLocale } = useApp()
+  const tok = typeof t === 'string' ? parseToken(t) : t
+  const showRt = readings ?? p.settings.showReadings
+  const text = show(tok)
+  const hasRuby = tok.segments.some((s) => s.ruby)
+  if (!hasRuby) return <span lang={textLocale} className={className}>{text}</span>
+  // Variant text may differ from the base segments; then ruby covers the whole token.
+  const hide = showRt ? '' : 'hide-rt'
+  if (text === tok.text && tok.segments.length > 1)
+    return (
+      <span lang={textLocale} className={`${className} ${hide}`}>
+        {tok.segments.map((g, i) =>
+          g.ruby ? (
+            <ruby key={i}>
+              {g.base}
+              <rt>{g.ruby}</rt>
+            </ruby>
+          ) : (
+            <span key={i}>{g.base}</span>
+          ),
+        )}
+      </span>
+    )
+  return (
+    <ruby lang={textLocale} className={`${className} ${hide}`}>
+      {text}
+      <rt>{tok.reading}</rt>
+    </ruby>
+  )
+}
+
+/** A sentence; tokens are tappable when onTap is given. */
+export function Sentence({ s, onTap, active, className = '' }: { s: string; onTap?: (t: Token) => void; active?: string; className?: string }) {
+  const toks = parseSentence(s)
+  const word = (t: Token, i: number) =>
+    t.punct || !onTap ? (
+      <Word key={i} t={t} className={t.punct ? '' : 'mx-[1px]'} />
+    ) : (
+      <button
+        key={i}
+        onClick={() => onTap(t)}
+        className={`mx-[1px] rounded-lg px-0.5 transition-colors hover:bg-sky-100 ${active === t.raw ? 'bg-sky-200' : ''}`}
+      >
+        <Word t={t} />
+      </button>
+    )
+  // Keep punctuation on the same line as the word before it.
+  const groups: number[][] = []
+  toks.forEach((t, i) => (t.punct && groups.length ? groups[groups.length - 1].push(i) : groups.push([i])))
+  return (
+    <span className={`leading-[2.4] ${className}`}>
+      {groups.map((g) =>
+        g.length === 1 ? word(toks[g[0]], g[0]) : (
+          <span key={'g' + g[0]} className="whitespace-nowrap">{g.map((i) => word(toks[i], i))}</span>
+        ),
+      )}
+    </span>
+  )
+}
+
+export function AudioButton({ text, size = 'md', label }: { text: string; size?: 'sm' | 'md' | 'lg'; label?: string }) {
+  const { say } = useApp()
+  const sz = size === 'lg' ? 'h-20 w-20 text-3xl' : size === 'sm' ? 'h-8 w-8 text-sm' : 'h-11 w-11 text-lg'
+  return (
+    <button
+      aria-label={label ?? 'Play audio'}
+      onClick={(e) => {
+        e.stopPropagation()
+        say(text)
+      }}
+      className={`${sz} inline-flex shrink-0 items-center justify-center rounded-2xl border-b-4 border-sky-700 bg-sky-500 text-white transition-transform hover:bg-sky-400 active:translate-y-0.5 active:border-b-2`}
+    >
+      🔊
+    </button>
+  )
+}
+
+export function ProgressBar({ value, className = '' }: { value: number; className?: string }) {
+  return (
+    <div className={`h-4 w-full overflow-hidden rounded-full bg-gray-200 ${className}`}>
+      <div
+        className="h-full rounded-full bg-brand-500 transition-all duration-500"
+        style={{ width: `${Math.max(0, Math.min(1, value)) * 100}%`, boxShadow: 'inset 0 -4px 0 rgba(0,0,0,.08)' }}
+      />
+    </div>
+  )
+}
+
+export function Ring({ value, size = 120, stroke = 12, children, color = '#10b981' }: { value: number; size?: number; stroke?: number; children?: ReactNode; color?: string }) {
+  const r = (size - stroke) / 2
+  const c = 2 * Math.PI * r
+  const v = Math.max(0, Math.min(1, value))
+  return (
+    <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
+      <svg width={size} height={size} className="-rotate-90">
+        <circle cx={size / 2} cy={size / 2} r={r} stroke="#e5e7eb" strokeWidth={stroke} fill="none" />
+        <circle
+          cx={size / 2} cy={size / 2} r={r} stroke={color} strokeWidth={stroke} fill="none" strokeLinecap="round"
+          strokeDasharray={c} strokeDashoffset={c * (1 - v)} style={{ transition: 'stroke-dashoffset .6s ease' }}
+        />
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center">{children}</div>
+    </div>
+  )
+}
+
+/** Bottom feedback bar used by every exercise. */
+export function CheckBar({
+  state, onCheck, onNext, canCheck, correctText, hint,
+}: {
+  state: 'idle' | 'right' | 'wrong'
+  onCheck: () => void
+  onNext: () => void
+  canCheck: boolean
+  correctText?: ReactNode
+  hint?: ReactNode
+}) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter') return
+      if (state === 'idle' && canCheck) onCheck()
+      else if (state !== 'idle') onNext()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [state, canCheck, onCheck, onNext])
+  const bg = state === 'right' ? 'bg-brand-100' : state === 'wrong' ? 'bg-rose-100' : 'bg-white'
+  return (
+    <div className={`fixed inset-x-0 bottom-0 z-20 border-t-2 border-line ${bg} transition-colors`}>
+      <div className="mx-auto flex max-w-3xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-h-[2.5rem]">
+          {state === 'right' && <div className="pop text-xl font-black text-brand-700">✓ Nice!{hint && <div className="text-sm font-bold text-brand-700/80">{hint}</div>}</div>}
+          {state === 'wrong' && (
+            <div className="pop text-rose-600">
+              <div className="text-xl font-black">Not quite</div>
+              {correctText && <div className="font-bold">Answer: {correctText}</div>}
+            </div>
+          )}
+        </div>
+        {state === 'idle' ? (
+          <button className="btn btn-primary sm:min-w-40" disabled={!canCheck} onClick={onCheck}>Check</button>
+        ) : (
+          <button className={`btn sm:min-w-40 ${state === 'right' ? 'btn-primary' : 'btn-danger'}`} onClick={onNext}>Continue</button>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export function VoiceNotice() {
+  const { pack } = useApp()
+  const [, force] = useState(0)
+  useEffect(() => onVoicesChanged(() => force((n) => n + 1)), [])
+  if (!ttsSupported())
+    return <Notice>Your browser has no text-to-speech, so audio exercises are silent.</Notice>
+  if (!hasVoice(pack.locale))
+    return (
+      <Notice>
+        No {pack.name} voice found on this device yet. Audio may be missing or read in the wrong accent. On Windows, add one under
+        Settings → Time &amp; language → Speech → Add voices.
+      </Notice>
+    )
+  return null
+}
+
+export function Notice({ children }: { children: ReactNode }) {
+  return <div className="rounded-2xl border-2 border-amber-200 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-800">{children}</div>
+}
+
+export function PageTitle({ children, sub, back }: { children: ReactNode; sub?: ReactNode; back?: string }) {
+  return (
+    <div className="mb-5">
+      {back && (
+        <a href={'#' + back} className="mb-2 inline-block text-sm font-extrabold uppercase tracking-wide text-mute hover:text-ink">
+          ← Back
+        </a>
+      )}
+      <h1 className="text-3xl font-black">{children}</h1>
+      {sub && <p className="mt-1 font-semibold text-mute">{sub}</p>}
+    </div>
+  )
+}
+
+export function Empty({ children }: { children: ReactNode }) {
+  return <div className="card p-8 text-center font-bold text-mute">{children}</div>
+}

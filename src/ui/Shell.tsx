@@ -1,0 +1,153 @@
+import { useState, type ReactNode } from 'react'
+import { useApp } from '../app/store'
+import { visibleStreak, dayKey } from '../core/progress'
+import { PACKS } from '../packs'
+
+interface NavItem { path: string; label: string; icon: string }
+
+export function navItems(hasSounds: boolean, hasTones: boolean): NavItem[] {
+  return [
+    { path: '/', label: 'Home', icon: '🏠' },
+    { path: '/script', label: 'Script', icon: '✍️' },
+    { path: '/review', label: 'Review', icon: '🧠' },
+    { path: '/grammar', label: 'Grammar', icon: '🧩' },
+    { path: '/read', label: 'Read', icon: '📖' },
+    ...(hasTones ? [{ path: '/tones', label: 'Tones', icon: '🎵' }] : []),
+    ...(hasSounds ? [{ path: '/sounds', label: 'Sounds', icon: '🔤' }] : []),
+  ]
+}
+
+export function LangSwitcher() {
+  const { pack, setProgress } = useApp()
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="relative">
+      <button
+        onClick={() => setOpen((o) => !o)}
+        className="flex items-center gap-2 rounded-2xl border-2 border-line bg-white px-3 py-1.5 font-extrabold hover:bg-gray-50"
+        aria-label="Switch language"
+      >
+        <span lang={pack.locale} className="text-xl">{pack.badge}</span>
+        <span className="hidden sm:inline">{pack.name}</span>
+        <span className="text-mute">▾</span>
+      </button>
+      {open && (
+        <div className="pop absolute left-0 z-30 mt-2 w-56 rounded-2xl border-2 border-line bg-white p-2 shadow-lg">
+          {PACKS.map((pk) => (
+            <button
+              key={pk.id}
+              onClick={() => {
+                setProgress((p) => ({ ...p, settings: { ...p.settings, activeLang: pk.id } }))
+                setOpen(false)
+              }}
+              className={`flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left font-bold hover:bg-gray-50 ${pk.id === pack.id ? 'bg-brand-50 text-brand-700' : ''}`}
+            >
+              <span lang={pk.locale} className="text-2xl">{pk.badge}</span>
+              <span>
+                {pk.name} <span lang={pk.locale} className="text-mute">{pk.native}</span>
+                {pk.beta && <span className="ml-1 rounded bg-amber-100 px-1.5 text-xs text-amber-700">preview</span>}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function Stats() {
+  const { p, todayXp } = useApp()
+  const streak = visibleStreak(p.streak, dayKey())
+  return (
+    <div className="flex items-center gap-3 font-black">
+      <span title={`Streak: ${streak} day(s). Freezes: ${p.streak.freezes}`} className={streak ? 'text-orange-500' : 'text-gray-300'}>
+        🔥 {streak}
+      </span>
+      <span title="Streak freezes" className="text-sky-500">🧊 {p.streak.freezes}</span>
+      <span title="XP today" className="text-amber-500">⚡ {todayXp}</span>
+    </div>
+  )
+}
+
+export function Shell({ route, children }: { route: string[]; children: ReactNode }) {
+  const { pack, toast } = useApp()
+  const items = navItems(!!pack.sounds, !!pack.tones)
+  const current = '/' + (route[0] ?? '')
+  return (
+    <div className="min-h-screen pb-24 md:pb-8 md:pl-60">
+      <aside className="fixed inset-y-0 left-0 z-10 hidden w-60 flex-col gap-1 border-r-2 border-line bg-white px-4 py-6 md:flex">
+        <a href="#/" className="mb-6 px-3 text-3xl font-black tracking-tight text-brand-500">langhub</a>
+        {items.map((it) => (
+          <a
+            key={it.path}
+            href={'#' + it.path}
+            className={`flex items-center gap-3 rounded-2xl border-2 px-3 py-2.5 font-extrabold uppercase tracking-wide ${
+              current === it.path ? 'border-sky-300 bg-sky-50 text-sky-600' : 'border-transparent text-mute hover:bg-gray-50'
+            }`}
+          >
+            <span className="text-xl">{it.icon}</span>
+            {it.label}
+          </a>
+        ))}
+        <a
+          href="#/settings"
+          className={`mt-auto flex items-center gap-3 rounded-2xl border-2 px-3 py-2.5 font-extrabold uppercase tracking-wide ${
+            current === '/settings' ? 'border-sky-300 bg-sky-50 text-sky-600' : 'border-transparent text-mute hover:bg-gray-50'
+          }`}
+        >
+          <span className="text-xl">⚙️</span>Settings
+        </a>
+      </aside>
+
+      <header className="sticky top-0 z-10 border-b-2 border-line bg-white/90 backdrop-blur">
+        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-2.5">
+          <LangSwitcher />
+          <div className="flex items-center gap-3">
+            <Stats />
+            <a href="#/settings" className="text-xl md:hidden" aria-label="Settings">⚙️</a>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-3xl px-4 py-6">{children}</main>
+
+      <nav className="fixed inset-x-0 bottom-0 z-10 flex justify-around border-t-2 border-line bg-white py-1.5 md:hidden">
+        {items.slice(0, 6).map((it) => (
+          <a
+            key={it.path}
+            href={'#' + it.path}
+            className={`flex flex-col items-center rounded-xl px-2 py-1 text-[10px] font-extrabold uppercase ${current === it.path ? 'text-sky-600' : 'text-mute'}`}
+          >
+            <span className="text-xl">{it.icon}</span>
+            {it.label}
+          </a>
+        ))}
+      </nav>
+
+      {toast && (
+        <div className="pop fixed left-1/2 top-16 z-40 -translate-x-1/2 rounded-2xl bg-ink px-5 py-3 font-extrabold text-white shadow-lg">{toast}</div>
+      )}
+    </div>
+  )
+}
+
+/** Full-screen frame for lessons: progress bar + close button, no nav. */
+export function Focus({ progress, onClose, children }: { progress: number; onClose: () => void; children: ReactNode }) {
+  const { toast } = useApp()
+  return (
+    <div className="min-h-screen bg-white pb-40">
+      <div className="mx-auto flex max-w-3xl items-center gap-4 px-4 pt-6">
+        <button onClick={onClose} className="text-2xl font-black text-gray-400 hover:text-ink" aria-label="Close">✕</button>
+        <div className="flex-1">
+          <div className="h-4 w-full overflow-hidden rounded-full bg-gray-200">
+            <div className="h-full rounded-full bg-brand-500 transition-all duration-500" style={{ width: `${progress * 100}%` }} />
+          </div>
+        </div>
+      </div>
+      <div className="mx-auto max-w-3xl px-4 pt-8">{children}</div>
+      {toast && (
+        <div className="pop fixed left-1/2 top-16 z-40 -translate-x-1/2 rounded-2xl bg-ink px-5 py-3 font-extrabold text-white shadow-lg">{toast}</div>
+      )}
+    </div>
+  )
+}

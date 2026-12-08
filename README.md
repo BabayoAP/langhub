@@ -1,32 +1,15 @@
-# React + TypeScript + Vite
+# LangHub
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+All-in-one Chinese + Japanese learning in the browser (Korean is a preview pack). Script trainers, SRS flashcards,
+sentence building and graded reading share one deck and one daily goal. No account; progress stays in localStorage.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```
+npm install
+npm run dev        # http://localhost:5173
+npm run verify     # typecheck + tests + build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+- PRD, research and audit: `docs/`
+- Add a language: create `src/packs/<id>/index.ts` exporting a `LanguagePack`, add it to `src/packs/index.ts`.
+- Japanese stroke data: `npm run fetch:kanjivg` regenerates `src/packs/ja/strokes.json` from KanjiVG (CC BY-SA 3.0).
+- Audio uses the browser's text-to-speech; install a Chinese/Japanese voice in your OS for best results.

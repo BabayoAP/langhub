@@ -1,0 +1,258 @@
+import { useEffect, useMemo, useState } from 'react'
+import { go } from '../app/router'
+import { useSession } from '../app/session'
+import { useApp } from '../app/store'
+import { newWordsLeft } from '../app/today'
+import { vocabId, vocabIndex } from '../core/lookup'
+import { dayKey } from '../core/progress'
+import { GRADES, dueIds, formatInterval, newCard, previewIntervals, review } from '../core/srs'
+import { parseToken } from '../core/tokens'
+import type { VocabItem } from '../core/types'
+import { AudioButton, Empty, PageTitle, Sentence, VoiceNotice, Word } from '../ui/kit'
+import { Focus, Shell } from '../ui/Shell'
+
+/** Card face shared by review and learn. */
+function CardBack({ v }: { v: VocabItem }) {
+  const { pack } = useApp()
+  const t = parseToken(v.w)
+  return (
+    <div className="pop flex flex-col items-center gap-3 text-center">
+      <div className="text-2xl font-black text-brand-700">{t.reading}</div>
+      {pack.romanize && t.reading !== t.text && <div className="-mt-2 text-sm font-bold text-mute">{pack.romanize(t.reading)}</div>}
+      <div className="text-xl font-bold">{v.m}</div>
+      {v.ex && (
+        <div className="mt-2 w-full rounded-2xl bg-gray-50 p-4">
+          <div className="flex items-center justify-center gap-2 text-xl">
+            <Sentence s={v.ex} />
+            <AudioButton size="sm" text={parseSentenceText(v.ex)} />
+          </div>
+          <div className="font-semibold text-mute">{v.exEn}</div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+const parseSentenceText = (s: string) => s.split(' ').map((x) => parseToken(x).text).join('')
+
+export function Review() {
+  const { lang, pack, updateLang, gainXp, say } = useApp()
+  const { finish, stop, steps } = useSession()
+  const [queue] = useState(() => dueIds(lang.cards).slice(0, 50))
+  const [i, setI] = useState(0)
+  const [flipped, setFlipped] = useState(false)
+  const [again, setAgain] = useState<string[]>([])
+  const idx = vocabIndex(pack)
+  const all = useMemo(() => [...queue, ...again], [queue, again])
+  const id = all[i]
+  const v = id ? idx.get(id) : undefined
+  const card = id ? lang.cards[id] : undefined
+
+  useEffect(() => {
+    if (flipped && v) say(parseToken(v.w).text)
+  }, [flipped]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!v) return
+      if (!flipped && (e.key === ' ' || e.key === 'Enter')) {
+        e.preventDefault()
+        setFlipped(true)
+      } else if (flipped) {
+        const g = GRADES.find((x) => x.key === e.key)
+        if (g) grade(g.grade)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
+
+  if (!queue.length)
+    return (
+      <Shell route={['review']}>
+        <PageTitle sub="Spaced repetition (FSRS): cards come back right before you'd forget them.">Review</PageTitle>
+        <Empty>
+          <div className="text-5xl">🌤️</div>
+          <div className="mt-2 text-xl text-ink">Nothing due right now.</div>
+          <div className="mt-1">Add new words, or save words while reading.</div>
+          <div className="mt-4 flex justify-center gap-2">
+            <a className="btn btn-primary" href="#/learn">Learn new words</a>
+            {steps && <button className="btn btn-ghost" onClick={() => finish('/')}>Next step</button>}
+          </div>
+        </Empty>
+      </Shell>
+    )
+
+  const total = all.length
+  if (!v || !card) {
+    return (
+      <Focus progress={1} onClose={() => (stop(), go('/'))}>
+        <div className="pop flex flex-col items-center gap-3 pt-10 text-center">
+          <div className="text-7xl">🧠</div>
+          <h1 className="text-3xl font-black">Reviews done!</h1>
+          <p className="font-bold text-mute">{queue.length} cards reviewed</p>
+          <button className="btn btn-primary mt-6 min-w-48" onClick={() => finish('/')}>Continue</button>
+        </div>
+      </Focus>
+    )
+  }
+
+  const intervals = previewIntervals(card)
+  function grade(g: (typeof GRADES)[number]['grade']) {
+    updateLang((l) => ({ ...l, cards: { ...l.cards, [id]: review(l.cards[id], g) } }))
+    gainXp(2)
+    // "Again" cards come back once more in this session.
+    if (g === GRADES[0].grade && !again.includes(id)) setAgain((a) => [...a, id])
+    setFlipped(false)
+    setI((n) => n + 1)
+  }
+
+  return (
+    <Focus progress={i / total} onClose={() => (stop(), go('/'))}>
+      <div className="mb-2 text-right text-sm font-extrabold text-mute">{total - i} left</div>
+      <div className="card flex min-h-80 flex-col items-center justify-center gap-6 p-8">
+        <Word t={v.w} readings={false} className="text-6xl font-bold" />
+        {flipped ? <CardBack v={v} /> : <div className="font-bold text-mute">Recall the reading and meaning, then flip.</div>}
+      </div>
+      <div className="fixed inset-x-0 bottom-0 border-t-2 border-line bg-white">
+        <div className="mx-auto max-w-3xl px-4 py-4">
+          {!flipped ? (
+            <button className="btn btn-sky w-full" onClick={() => setFlipped(true)}>Show answer (space)</button>
+          ) : (
+            <div className="grid grid-cols-4 gap-2">
+              {GRADES.map((g, k) => (
+                <button
+                  key={g.label}
+                  onClick={() => grade(g.grade)}
+                  className={`btn flex-col gap-0 px-2 py-2 text-sm ${['btn-danger', 'btn-ghost', 'btn-primary', 'btn-sky'][k]}`}
+                >
+                  {g.label}
+                  <span className="text-[11px] font-bold normal-case opacity-80">{intervals[g.grade]} · {g.key}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </Focus>
+  )
+}
+
+export function Learn() {
+  const { p, pack, lang, updateLang, gainXp, say } = useApp()
+  const { finish, stop } = useSession()
+  const [batch] = useState(() => {
+    const n = newWordsLeft(pack, lang, p.settings)
+    return pack.vocab.filter((v) => !lang.cards[vocabId(v)]).slice(0, n)
+  })
+  const [i, setI] = useState(0)
+  const v = batch[i]
+  useEffect(() => {
+    if (v) say(parseToken(v.w).text)
+  }, [i]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (!batch.length)
+    return (
+      <Shell route={['learn']}>
+        <PageTitle back="/">New words</PageTitle>
+        <Empty>
+          <div className="text-5xl">✅</div>
+          <div className="mt-2 text-xl text-ink">You've added today's new words.</div>
+          <div className="mt-1">Come back tomorrow, raise the daily limit in Settings, or save words from the reader.</div>
+          <button className="btn btn-primary mt-4" onClick={() => finish('/')}>Continue</button>
+        </Empty>
+      </Shell>
+    )
+
+  if (!v)
+    return (
+      <Focus progress={1} onClose={() => (stop(), go('/'))}>
+        <div className="pop flex flex-col items-center gap-3 pt-10 text-center">
+          <div className="text-7xl">🌱</div>
+          <h1 className="text-3xl font-black">{batch.length} new words planted</h1>
+          <p className="font-bold text-mute">They'll show up in Review when it's time.</p>
+          <button className="btn btn-primary mt-6 min-w-48" onClick={() => finish('/')}>Continue</button>
+        </div>
+      </Focus>
+    )
+
+  const add = (known: boolean) => {
+    const id = vocabId(v)
+    updateLang((l) => {
+      let c = newCard()
+      // "I know this" schedules it out with an Easy rating right away.
+      if (known) c = review(c, GRADES[3].grade)
+      const today = dayKey()
+      return { ...l, cards: { ...l.cards, [id]: c }, newByDay: { ...l.newByDay, [today]: (l.newByDay[today] ?? 0) + 1 } }
+    })
+    gainXp(3)
+    setI((n) => n + 1)
+  }
+
+  return (
+    <Focus progress={i / batch.length} onClose={() => (stop(), go('/'))}>
+      <VoiceNotice />
+      <div className="mt-2 mb-2 text-center text-xs font-extrabold uppercase tracking-wide text-sky-600">New word</div>
+      <div className="card flex flex-col items-center gap-5 p-8">
+        <div className="flex items-center gap-3">
+          <Word t={v.w} readings={false} className="text-6xl font-bold" />
+          <AudioButton text={parseToken(v.w).text} />
+        </div>
+        <CardBack v={v} />
+      </div>
+      <div className="fixed inset-x-0 bottom-0 border-t-2 border-line bg-white">
+        <div className="mx-auto grid max-w-3xl grid-cols-2 gap-3 px-4 py-4">
+          <button className="btn btn-ghost" onClick={() => add(true)}>I know this</button>
+          <button className="btn btn-primary" onClick={() => add(false)} autoFocus>Add to deck</button>
+        </div>
+      </div>
+    </Focus>
+  )
+}
+
+export function Words() {
+  const { pack, lang, updateLang } = useApp()
+  const [q, setQ] = useState('')
+  const now = Date.now()
+  const rows = pack.vocab.filter((v) => {
+    const t = parseToken(v.w)
+    const s = q.trim().toLowerCase()
+    return !s || t.text.includes(s) || t.reading.toLowerCase().includes(s) || v.m.toLowerCase().includes(s)
+  })
+  return (
+    <div>
+      <PageTitle back="/" sub={`${Object.keys(lang.cards).length} of ${pack.vocab.length} words in your deck`}>Words</PageTitle>
+      <input
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        placeholder="Search word, reading or meaning"
+        className="mb-4 w-full rounded-2xl border-2 border-line bg-white px-4 py-3 font-bold outline-none focus:border-sky-300"
+      />
+      <ul className="card divide-y-2 divide-line">
+        {rows.map((v) => {
+          const id = vocabId(v)
+          const c = lang.cards[id]
+          return (
+            <li key={id} className="flex items-center gap-3 px-4 py-3">
+              <AudioButton size="sm" text={parseToken(v.w).text} />
+              <Word t={v.w} className="text-xl" readings />
+              <span className="flex-1 font-semibold text-mute">{v.m}</span>
+              {c ? (
+                <span className="text-xs font-extrabold text-brand-600">
+                  {new Date(c.due).getTime() <= now ? 'due' : 'in ' + formatInterval(new Date(c.due).getTime() - now)}
+                </span>
+              ) : (
+                <button
+                  className="rounded-xl border-2 border-line px-2 py-1 text-xs font-extrabold text-sky-600 hover:bg-sky-50"
+                  onClick={() => updateLang((l) => ({ ...l, cards: { ...l.cards, [id]: newCard() } }))}
+                >
+                  + Add
+                </button>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )
+}

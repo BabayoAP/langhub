@@ -1,0 +1,137 @@
+import { useRef, useState } from 'react'
+import { useApp } from '../app/store'
+import type { Settings as S } from '../core/progress'
+import { exportJson, importJson } from '../core/storage'
+import { PACKS } from '../packs'
+import { AudioButton, PageTitle } from '../ui/kit'
+
+export function Settings() {
+  const { p, pack, setProgress } = useApp()
+  const file = useRef<HTMLInputElement>(null)
+  const [msg, setMsg] = useState('')
+  const set = <K extends keyof S>(k: K, v: S[K]) => setProgress((q) => ({ ...q, settings: { ...q.settings, [k]: v } }))
+
+  const download = () => {
+    const blob = new Blob([exportJson(p)], { type: 'application/json' })
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(blob)
+    a.download = `langhub-progress-${new Date().toISOString().slice(0, 10)}.json`
+    a.click()
+    URL.revokeObjectURL(a.href)
+  }
+  const upload = async (f: File) => {
+    try {
+      const next = importJson(await f.text())
+      setProgress(() => next)
+      setMsg('Progress imported ✓')
+    } catch (e) {
+      setMsg(`Import failed: ${(e as Error).message}`)
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <PageTitle>Settings</PageTitle>
+
+      <Section title="Daily goal">
+        <div className="grid grid-cols-4 gap-2">
+          {[20, 50, 100, 150].map((g) => (
+            <button key={g} onClick={() => set('dailyGoal', g)} className={`choice ${p.settings.dailyGoal === g ? 'sel' : ''}`}>
+              {g} XP
+              <div className="text-xs font-bold text-mute">{g === 20 ? 'casual' : g === 50 ? 'regular' : g === 100 ? 'serious' : 'intense'}</div>
+            </button>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Study">
+        <Row label="New words per day" hint="Fewer new cards = fewer reviews later. 5–10 is sustainable.">
+          <input
+            type="number" min={0} max={50} value={p.settings.newPerDay}
+            onChange={(e) => set('newPerDay', Math.max(0, Math.min(50, +e.target.value || 0)))}
+            className="w-20 rounded-xl border-2 border-line px-3 py-2 font-bold"
+          />
+        </Row>
+        <Row label={`Show ${pack.readingLabel.toLowerCase()}`} hint="Reading aids above characters. Turn off to test yourself.">
+          <Toggle on={p.settings.showReadings} set={(v) => set('showReadings', v)} />
+        </Row>
+        {pack.variants && (
+          <Row label="Character set" hint="Applies to every character on screen.">
+            <div className="flex gap-2">
+              {pack.variants.map((v, k) => (
+                <button key={v} onClick={() => set('useVariant', k === 1)} className={`choice py-2 ${p.settings.useVariant === (k === 1) ? 'sel' : ''}`}>
+                  {v}
+                </button>
+              ))}
+            </div>
+          </Row>
+        )}
+        <Row label="Speech speed" hint="Slower is easier for tones and new sounds.">
+          <div className="flex items-center gap-3">
+            <input
+              type="range" min={0.5} max={1.2} step={0.05} value={p.settings.speechRate}
+              onChange={(e) => set('speechRate', +e.target.value)} className="accent-emerald-500"
+            />
+            <span className="w-10 font-bold">{p.settings.speechRate.toFixed(2)}</span>
+            <AudioButton size="sm" text={pack.vocab[0] ? pack.vocab[0].w.replace(/\[.*?\]/g, '') : ''} />
+          </div>
+        </Row>
+      </Section>
+
+      <Section title="Your data">
+        <p className="mb-3 text-sm font-semibold text-mute">
+          Progress lives only in this browser. Export a backup now and then, or to move to another device.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <button className="btn btn-ghost" onClick={download}>⬇ Export</button>
+          <button className="btn btn-ghost" onClick={() => file.current?.click()}>⬆ Import</button>
+          <input ref={file} type="file" accept="application/json" hidden onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
+        </div>
+        {msg && <p className="mt-2 font-bold">{msg}</p>}
+      </Section>
+
+      <Section title="About">
+        <p className="text-sm font-semibold text-mute">
+          LangHub: script, SRS flashcards (FSRS via ts-fsrs, MIT), grammar and reading in one place. Audio uses your browser's built-in voices.
+        </p>
+        <ul className="mt-2 list-disc pl-5 text-sm font-semibold text-mute">
+          {PACKS.flatMap((pk) => pk.credits ?? []).map((c) => (
+            <li key={c}>{c}</li>
+          ))}
+        </ul>
+      </Section>
+    </div>
+  )
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="card p-5">
+      <h2 className="mb-3 font-black">{title}</h2>
+      <div className="flex flex-col gap-4">{children}</div>
+    </section>
+  )
+}
+
+function Row({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <div className="font-extrabold">{label}</div>
+        {hint && <div className="text-sm font-semibold text-mute">{hint}</div>}
+      </div>
+      {children}
+    </div>
+  )
+}
+
+function Toggle({ on, set }: { on: boolean; set: (v: boolean) => void }) {
+  return (
+    <button
+      role="switch" aria-checked={on} onClick={() => set(!on)}
+      className={`relative h-8 w-14 rounded-full transition-colors ${on ? 'bg-brand-500' : 'bg-gray-300'}`}
+    >
+      <span className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all ${on ? 'left-7' : 'left-1'}`} />
+    </button>
+  )
+}

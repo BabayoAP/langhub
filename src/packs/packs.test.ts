@@ -59,8 +59,30 @@ describe('japanese strokes', () => {
 })
 
 describe('registry', () => {
-  it('includes the Korean stub without core changes', () => {
+  it('registers zh, ja and ko without core changes', () => {
     expect(PACKS.map((p) => p.id)).toEqual(['zh', 'ja', 'ko'])
     expect(getPack('nope').id).toBe('zh')
+  })
+})
+
+describe('korean pack', () => {
+  const ko = getPack('ko')
+  it('has Hangul sets with every letter, vowel and the seven finals', () => {
+    const count = (id: string) => ko.scripts.find((s) => s.id === id)?.items.length
+    expect(count('consonants')).toBe(14)
+    expect(count('tense')).toBe(5)
+    expect(count('vowels')).toBe(10)
+    expect(count('compound')).toBe(11)
+    expect(count('batchim')).toBe(7)
+  })
+  it('keeps particles attached and points them at a vocab lemma', () => {
+    const lemmas = ko.grammar.flatMap((g) => g.examples.map((e) => e.s)).flatMap((s) => parseSentence(s)).filter((t) => t.text.endsWith('는'))
+    expect(lemmas.length).toBeGreaterThan(0)
+    for (const t of lemmas) expect(t.lemma).not.toBe(t.text)
+  })
+  it('has the planned size', () => {
+    expect(ko.vocab.length).toBeGreaterThanOrEqual(80)
+    expect(ko.grammar.length).toBeGreaterThanOrEqual(6)
+    expect(ko.readings.length).toBeGreaterThanOrEqual(2)
   })
 })

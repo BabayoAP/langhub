@@ -31,6 +31,6 @@ describe('today session', () => {
     expect(newWordsLeft(getPack('zh'), lang, light)).toBe(0)
   })
   it('caps new words per day', () => {
-    expect(newWordsLeft(getPack('ko'), emptyLang(), settings)).toBe(5)
+    expect(newWordsLeft(getPack('ko'), emptyLang(), settings)).toBe(settings.newPerDay)
   })
 })

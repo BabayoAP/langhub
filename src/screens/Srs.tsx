@@ -4,13 +4,15 @@ import { useSession } from '../app/session'
 import { useApp } from '../app/store'
 import { newWordsLeft } from '../app/today'
 import { deckIndex, vocabId } from '../core/lookup'
-import { dayKey } from '../core/progress'
+import { dayKey, type ClozeCard } from '../core/progress'
 import { logReview } from '../core/stats'
+import { CLOZE_PREFIX } from '../core/cloze'
+import { checkTyped } from '../core/grammar'
 import { countReview, isLeech, LEECH_LAPSES, reviewQueue } from '../core/load'
 import { GRADES, formatInterval, newCard, previewIntervals, review } from '../core/srs'
-import { parseToken } from '../core/tokens'
+import { parseSentence, parseToken } from '../core/tokens'
 import type { VocabItem } from '../core/types'
-import { AudioButton, Empty, PageTitle, Sentence, VoiceNotice, Word } from '../ui/kit'
+import { AudioButton, Empty, PageTitle, ReportButton, Sentence, VoiceNotice, Word } from '../ui/kit'
 import { Focus, Shell } from '../ui/Shell'
 
 /** Card face shared by review and learn. */
@@ -22,6 +24,7 @@ function CardBack({ v }: { v: VocabItem }) {
       <div className="text-2xl font-black text-brand-700">{t.reading}</div>
       {pack.romanize && t.reading !== t.text && <div className="-mt-2 text-sm font-bold text-mute">{pack.romanize(t.reading)}</div>}
       <div className="text-xl font-bold">{v.m}</div>
+      <ReportButton text={v.w} where="Word card" />
       {v.ex && (
         <div className="mt-2 w-full rounded-2xl bg-gray-50 p-4">
           <div className="flex items-center justify-center gap-2 text-xl">
@@ -29,6 +32,43 @@ function CardBack({ v }: { v: VocabItem }) {
             <AudioButton size="sm" text={parseSentenceText(v.ex)} />
           </div>
           <div className="font-semibold text-mute">{v.exEn}</div>
+          <ReportButton text={v.ex} where={`Example: ${t.text}`} />
+        </div>
+      )}
+    </div>
+  )
+}
+
+function ClozeFace({ c, flipped, typed, setTyped, reveal }: { c: ClozeCard; flipped: boolean; typed: string; setTyped: (s: string) => void; reveal: () => void }) {
+  const { pack, textLocale } = useApp()
+  const toks = parseSentence(c.s)
+  const target = toks[c.at]
+  const ok = flipped && typed.trim() !== '' && checkTyped(pack, target, typed)
+  return (
+    <div className="flex w-full flex-col items-center gap-4 text-center">
+      <div className="text-3xl leading-[2.4]">
+        {toks.map((t, i) =>
+          i === c.at && !flipped ? (
+            <span key={i} className="mx-1 inline-block min-w-16 border-b-4 border-sky-400 align-bottom">&nbsp;</span>
+          ) : (
+            <span key={i} className={i === c.at ? 'rounded-lg bg-brand-100 px-1' : ''}><Word t={t} readings={flipped} /></span>
+          ),
+        )}
+      </div>
+      {c.en && <div className="font-semibold text-mute">{c.en}</div>}
+      {!flipped && c.hint && <div className="rounded-full bg-gray-100 px-3 py-1 text-sm font-bold text-mute">Hint: {c.hint}</div>}
+      {!flipped ? (
+        <input
+          value={typed} lang={textLocale} autoFocus onChange={(e) => setTyped(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), reveal())}
+          placeholder="Type the missing word (optional), then press Enter"
+          className="w-full max-w-sm rounded-2xl border-2 border-line bg-surface px-4 py-2.5 text-center font-bold outline-none focus:border-sky-300"
+        />
+      ) : (
+        <div className="pop flex flex-col items-center gap-1">
+          {typed.trim() !== '' && <div className={`font-extrabold ${ok ? 'text-brand-600' : 'text-rose-500'}`}>{ok ? '✓ Correct' : `✗ You typed ${typed}`}</div>}
+          <div className="text-xl font-black text-brand-700">{target.reading}</div>
+          <AudioButton size="sm" text={parseSentenceText(c.s)} />
         </div>
       )}
     </div>
@@ -47,16 +87,20 @@ export function Review() {
   const idx = deckIndex(pack, lang)
   const all = useMemo(() => [...queue, ...again], [queue, again])
   const id = all[i]
-  const v = id ? idx.get(id) : undefined
-  const card = id ? lang.cards[id] : undefined
+  const clozeCard = id?.startsWith(CLOZE_PREFIX) ? lang.cloze[id.slice(CLOZE_PREFIX.length)] : undefined
+  const v = id && !clozeCard ? idx.get(id) : undefined
+  const card = clozeCard ? clozeCard.card : id ? lang.cards[id] : undefined
+  const [typed, setTyped] = useState('')
 
   useEffect(() => {
     if (flipped && v) say(parseToken(v.w).text)
+    if (flipped && clozeCard) say(parseSentenceText(clozeCard.s))
   }, [flipped]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (!v) return
+      if (!v && !clozeCard) return
+      if (clozeCard && !flipped && (e.target as HTMLElement)?.tagName === 'INPUT') return
       if (!flipped && (e.key === ' ' || e.key === 'Enter')) {
         e.preventDefault()
         setFlipped(true)
@@ -88,7 +132,7 @@ export function Review() {
     )
 
   const total = all.length
-  if (!v || !card) {
+  if ((!v && !clozeCard) || !card) {
     return (
       <Focus progress={1} onClose={() => (stop(), go('/'))}>
         <div className="pop flex flex-col items-center gap-3 pt-10 text-center">
@@ -107,13 +151,17 @@ export function Review() {
     // Only a card's first grading today counts against the cap; "Again" repeats are free.
     const first = i < queue.length
     updateLang((l) => {
-      const next = { ...l, cards: { ...l.cards, [id]: review(l.cards[id], g) } }
+      const cz = clozeCard && l.cloze[clozeCard.id]
+      const next = cz
+        ? { ...l, cloze: { ...l.cloze, [cz.id]: { ...cz, card: review(cz.card, g) } } }
+        : { ...l, cards: { ...l.cards, [id]: review(l.cards[id], g) } }
       return logReview(first ? countReview(next) : next, g !== GRADES[0].grade)
     })
     gainXp(2)
     // "Again" cards come back once more in this session.
     if (g === GRADES[0].grade && !again.includes(id)) setAgain((a) => [...a, id])
     setFlipped(false)
+    setTyped('')
     setI((n) => n + 1)
   }
 
@@ -126,8 +174,14 @@ export function Review() {
             🐛 Leech: try a mnemonic or an example sentence
           </div>
         )}
-        <Word t={v.w} readings={false} className="text-6xl font-bold" />
-        {flipped ? <CardBack v={v} /> : <div className="font-bold text-mute">Recall the reading and meaning, then flip.</div>}
+        {clozeCard ? (
+          <ClozeFace c={clozeCard} flipped={flipped} typed={typed} setTyped={setTyped} reveal={() => setFlipped(true)} />
+        ) : v ? (
+          <>
+            <Word t={v.w} readings={false} className="text-6xl font-bold" />
+            {flipped ? <CardBack v={v} /> : <div className="font-bold text-mute">Recall the reading and meaning, then flip.</div>}
+          </>
+        ) : null}
       </div>
       <div className="fixed inset-x-0 bottom-0 border-t-2 border-line bg-surface">
         <div className="mx-auto max-w-3xl px-4 py-4">

@@ -7,7 +7,8 @@ import { coverage, coverageLabel, deckIndex, lookup, type Entry } from '../core/
 import { newCard } from '../core/srs'
 import { parseSentence, type Token } from '../core/tokens'
 import type { Dictionary, Reading } from '../core/types'
-import { AudioButton, Empty, PageTitle, Sentence, VoiceNotice } from '../ui/kit'
+import { addCloze, hasCloze } from '../core/cloze'
+import { AudioButton, Empty, PageTitle, ReportButton, Sentence, VoiceNotice } from '../ui/kit'
 
 const COVER_COLOR = { good: 'bg-brand-100 text-brand-700', ok: 'bg-amber-100 text-amber-700', hard: 'bg-rose-100 text-rose-600' }
 const LEVEL_COLOR = { beginner: 'bg-brand-100 text-brand-700', elementary: 'bg-sky-100 text-sky-700', intermediate: 'bg-violet-100 text-violet-700' }
@@ -167,7 +168,7 @@ export function ReaderView({ id, story, mine }: { id: string; story?: Reading; m
   const { finish, steps } = useSession()
   const r = story ?? pack.readings.find((x) => x.id === id)
   const { dict } = useDictionary()
-  const [sel, setSel] = useState<{ tok: Token; entry: Entry | null; line: number } | null>(null)
+  const [sel, setSel] = useState<{ tok: Token; entry: Entry | null; line: number; at: number } | null>(null)
   const [showEn, setShowEn] = useState<Record<number, boolean>>({})
   const [listen, setListen] = useState(false)
   const [heard, setHeard] = useState<Record<number, boolean>>({})
@@ -176,13 +177,13 @@ export function ReaderView({ id, story, mine }: { id: string; story?: Reading; m
   const plain = (s: string) => parseSentence(s).map((t) => t.text).join('')
   const lineText = r.lines.map((l) => plain(l.s)).join('')
 
-  const tap = (line: number) => (tok: Token) => {
+  const tap = (line: number) => (tok: Token, at: number) => {
     let entry = lookup(pack, tok)
     if (!entry && mine && dict && pack.dictionary) {
       const found = dictLookup(dict, pack.dictionary, tok)
       if (found.length) entry = { id: found[0].word, word: found[0].word, reading: found[0].reading, meaning: found[0].meaning, dict: found }
     }
-    setSel({ tok, entry, line })
+    setSel({ tok, entry, line, at })
   }
   const saved = sel?.entry?.id ? !!lang.cards[sel.entry.id] : false
   const save = () => {
@@ -196,6 +197,14 @@ export function ReaderView({ id, story, mine }: { id: string; story?: Reading; m
         next.myWords = [...l.myWords, { w: pack.dictionary.token(e.word, e.dict[0]), m: e.meaning, ex: r!.lines[sel!.line].s, pos: e.dict[0].pos?.join(',') }]
       return next
     })
+    gainXp(1)
+  }
+  const sentenceSaved = sel ? hasCloze(lang, r.lines[sel.line].s, sel.at) : false
+  const saveSentence = () => {
+    if (!sel) return
+    const line = r.lines[sel.line]
+    const hint = sel.entry?.meaning ?? ''
+    updateLang((l) => addCloze(l, line.s, line.en, sel.at, hint))
     gainXp(1)
   }
   const remove = () => {
@@ -259,6 +268,7 @@ export function ReaderView({ id, story, mine }: { id: string; story?: Reading; m
             </div>
             <div className="mt-2 flex shrink-0 gap-1">
               <AudioButton size="sm" text={plain(l.s)} />
+              {!mine && <ReportButton text={l.s} where={`Story: ${r.title}`} />}
               {l.en && <button
                 onClick={() => setShowEn((s) => ({ ...s, [k]: !s[k] }))}
                 className="h-8 rounded-xl border-2 border-line px-2 text-xs font-extrabold text-mute hover:bg-surface"
@@ -302,6 +312,12 @@ export function ReaderView({ id, story, mine }: { id: string; story?: Reading; m
                 </div>
               )}
             </div>
+            {parseSentence(r.lines[sel.line].s).filter((x) => !x.punct).length >= 2 &&
+              (sentenceSaved ? (
+                <span className="text-sm font-extrabold text-brand-600">✓ Sentence saved</span>
+              ) : (
+                <button className="btn btn-ghost px-3 py-2 text-sm" onClick={saveSentence} title="Make a card with this word blanked out">+ Sentence</button>
+              ))}
             {sel.entry?.id &&
               (saved ? (
                 <span className="text-sm font-extrabold text-brand-600">✓ In deck</span>

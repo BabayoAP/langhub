@@ -1,4 +1,5 @@
 import { useApp } from '../app/store'
+import { allCards } from '../core/cloze'
 import { forecast, maturity, recentReviews, retention } from '../core/stats'
 import { PageTitle } from '../ui/kit'
 
@@ -22,11 +23,11 @@ const WEEKDAY = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
 export function Stats() {
   const { lang } = useApp()
   const now = new Date()
-  const fc = forecast(lang.cards, now, 7)
+  const fc = forecast(allCards(lang), now, 7)
   const ret = retention(lang, now, 30)
-  const mat = maturity(lang.cards)
+  const mat = maturity(allCards(lang))
   const recent = recentReviews(lang, now, 14)
-  const total = Object.keys(lang.cards).length
+  const total = Object.keys(allCards(lang)).length
   const dayLabel = (offset: number) => (offset === 0 ? 'Today' : WEEKDAY[new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset).getDay()])
 
   return (
@@ -43,7 +44,7 @@ export function Stats() {
               <div className="text-sm font-semibold text-mute">{ret.reviews} reviews, remembered ÷ total</div>
             </div>
             <div className="card p-4">
-              <div className="text-xs font-extrabold uppercase tracking-widest text-mute">Words in deck</div>
+              <div className="text-xs font-extrabold uppercase tracking-widest text-mute">Cards in deck</div>
               <div className="text-3xl font-black">{total}</div>
               <div className="text-sm font-semibold text-mute">{mat.mature} mature · {mat.young} young · {mat.learning} learning · {mat.fresh} new</div>
             </div>

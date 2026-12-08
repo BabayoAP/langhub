@@ -11,7 +11,7 @@ import { checkDictation } from '../core/listening'
 import { parseSentence, parseToken, type Token } from '../core/tokens'
 import { speak } from '../core/tts'
 import type { GrammarPoint } from '../core/types'
-import { AudioButton, CheckBar, Empty, PageTitle, ProgressBar, Sentence, VoiceNotice, Word } from '../ui/kit'
+import { AudioButton, CheckBar, Empty, PageTitle, ProgressBar, Sentence, VoiceNotice, Word, ReportButton } from '../ui/kit'
 import { Focus } from '../ui/Shell'
 
 const plain = (s: string) => parseSentence(s).map((t) => t.text).join('')
@@ -151,10 +151,11 @@ export function GrammarView({ id }: { id: string }) {
         {g.examples.map((e, k) => (
           <div key={k} className="card flex items-center gap-3 p-4">
             <AudioButton size="sm" text={plain(e.s)} />
-            <div>
+            <div className="flex-1">
               <div className="text-xl"><Sentence s={e.s} /></div>
               <div className="font-semibold text-mute">{e.en}</div>
             </div>
+            <ReportButton text={e.s} where={`Grammar: ${g.title}`} />
           </div>
         ))}
       </div>

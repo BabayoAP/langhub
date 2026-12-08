@@ -3,10 +3,11 @@ import { useApp } from '../app/store'
 import type { Settings as S } from '../core/progress'
 import { exportJson, importJson } from '../core/storage'
 import { PACKS } from '../packs'
-import { AudioButton, PageTitle } from '../ui/kit'
+import { removeReport, reportsText } from '../core/report'
+import { AudioButton, PageTitle, Sentence } from '../ui/kit'
 
 export function Settings() {
-  const { p, pack, setProgress } = useApp()
+  const { p, pack, lang, setProgress, updateLang } = useApp()
   const file = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState('')
   const set = <K extends keyof S>(k: K, v: S[K]) => setProgress((q) => ({ ...q, settings: { ...q.settings, [k]: v } }))
@@ -104,6 +105,36 @@ export function Settings() {
           <input ref={file} type="file" accept="application/json" hidden onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
         </div>
         {msg && <p className="mt-2 font-bold">{msg}</p>}
+      </Section>
+
+      <Section title={`Reported mistakes (${lang.reports.length})`}>
+        <p className="mb-3 text-sm font-semibold text-mute">
+          Tap 🚩 next to a sentence, word or story line to flag it. Flags stay in this browser and are included in the export. Copy the list to send to a native speaker or teacher.
+        </p>
+        {lang.reports.length === 0 ? (
+          <p className="text-sm font-bold text-mute">No flags for {pack.name} yet.</p>
+        ) : (
+          <>
+            <ul className="mb-3 flex flex-col divide-y-2 divide-line">
+              {lang.reports.map((r) => (
+                <li key={r.id} className="flex items-start gap-3 py-2">
+                  <div className="flex-1">
+                    <div className="text-xs font-extrabold uppercase tracking-wide text-mute">{r.where}</div>
+                    <div lang={pack.locale} className="font-bold"><Sentence s={r.text} /></div>
+                    <div className="text-sm font-semibold text-mute">{r.note || '(no note)'}</div>
+                  </div>
+                  <button className="text-sm font-extrabold text-rose-500 hover:underline" onClick={() => updateLang((l) => removeReport(l, r.id))}>Remove</button>
+                </li>
+              ))}
+            </ul>
+            <button
+              className="btn btn-ghost"
+              onClick={() => navigator.clipboard?.writeText(reportsText(pack.name, lang.reports)).then(() => setMsg('List copied ✓'), () => setMsg('Copy failed'))}
+            >
+              📋 Copy list
+            </button>
+          </>
+        )}
       </Section>
 
       <Section title="About">

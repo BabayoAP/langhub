@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useApp } from '../app/store'
+import { addReport } from '../core/report'
 import { parseSentence, parseToken, type Token } from '../core/tokens'
 import { hasVoice, onVoicesChanged, ttsSupported } from '../core/tts'
 
@@ -37,7 +38,7 @@ export function Word({ t, className = '', readings }: { t: Token | string; class
 }
 
 /** A sentence; tokens are tappable when onTap is given. */
-export function Sentence({ s, onTap, active, className = '' }: { s: string; onTap?: (t: Token) => void; active?: string; className?: string }) {
+export function Sentence({ s, onTap, active, className = '' }: { s: string; onTap?: (t: Token, i: number) => void; active?: string; className?: string }) {
   const toks = parseSentence(s)
   const word = (t: Token, i: number) =>
     t.punct || !onTap ? (
@@ -45,7 +46,7 @@ export function Sentence({ s, onTap, active, className = '' }: { s: string; onTa
     ) : (
       <button
         key={i}
-        onClick={() => onTap(t)}
+        onClick={() => onTap(t, i)}
         className={`mx-[1px] rounded-lg px-0.5 transition-colors hover:bg-sky-100 ${active === t.raw ? 'bg-sky-200' : ''}`}
       >
         <Word t={t} />
@@ -193,4 +194,34 @@ export function PageTitle({ children, sub, back }: { children: ReactNode; sub?: 
 
 export function Empty({ children }: { children: ReactNode }) {
   return <div className="card p-8 text-center font-bold text-mute">{children}</div>
+}
+
+/** Small flag that lets the learner note a mistake in a sentence, word or reading (F16). */
+export function ReportButton({ text, where, className = '' }: { text: string; where: string; className?: string }) {
+  const { updateLang } = useApp()
+  const [open, setOpen] = useState(false)
+  const [done, setDone] = useState(false)
+  const [note, setNote] = useState('')
+  if (done) return <span className={`px-2 text-xs font-extrabold text-brand-600 ${className}`}>✓ Flagged</span>
+  if (!open)
+    return (
+      <button onClick={() => setOpen(true)} title="Report a mistake" aria-label="Report a mistake" className={`h-8 rounded-xl px-2 text-xs font-extrabold text-mute hover:bg-surface ${className}`}>
+        🚩
+      </button>
+    )
+  const save = () => {
+    updateLang((l) => addReport(l, text, where, note))
+    setOpen(false)
+    setDone(true)
+  }
+  return (
+    <span className="flex items-center gap-1">
+      <input
+        autoFocus value={note} onChange={(e) => setNote(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && save()}
+        placeholder="What looks wrong?" className="w-44 rounded-xl border-2 border-line bg-surface px-2 py-1 text-sm font-semibold outline-none focus:border-sky-300"
+      />
+      <button onClick={save} className="rounded-xl bg-brand-500 px-2 py-1 text-xs font-extrabold text-white">Flag</button>
+      <button onClick={() => setOpen(false)} className="text-sm font-black text-gray-400" aria-label="Cancel">✕</button>
+    </span>
+  )
 }

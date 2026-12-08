@@ -30,10 +30,37 @@ export interface LangProgress {
   reviewsByDay: Record<string, number>
   /** Day → word reviews graded and how many were remembered (not "Again"), for retention stats. */
   reviewLog: Record<string, { n: number; ok: number }>
+  /** Sentence (cloze) cards (F14), keyed by id; scheduled like word cards. */
+  cloze: Record<string, ClozeCard>
+  /** Mistakes the learner flagged in the content (F16). */
+  reports: Report[]
   /** Texts the learner pasted in (F11), already split into words. */
   texts: MyText[]
   /** Words saved from the dictionary that aren't in the pack's word list. */
   myWords: VocabItem[]
+}
+
+/** A sentence with one word blanked. `s` is a token string; `at` is the blanked token's index. */
+export interface ClozeCard {
+  id: string
+  s: SentenceStr
+  en: string
+  at: number
+  /** Meaning of the blanked word, shown as a hint. */
+  hint: string
+  added: string
+  card: StoredCard
+}
+
+/** A learner's note that some content looks wrong. */
+export interface Report {
+  id: string
+  /** The sentence, word or reading as shown (token string). */
+  text: string
+  /** Where it was found, e.g. "Story: 아침". */
+  where: string
+  note: string
+  added: string
 }
 
 export interface MyText {
@@ -79,7 +106,7 @@ export interface Progress {
 export const MAX_FREEZES = 2
 
 export function emptyLang(): LangProgress {
-  return { cards: {}, chars: {}, grammar: {}, grammarCards: {}, readingsDone: [], newByDay: {}, reviewsByDay: {}, reviewLog: {}, texts: [], myWords: [] }
+  return { cards: {}, chars: {}, grammar: {}, grammarCards: {}, readingsDone: [], newByDay: {}, reviewsByDay: {}, reviewLog: {}, cloze: {}, reports: [], texts: [], myWords: [] }
 }
 
 export function initialProgress(activeLang = 'zh'): Progress {

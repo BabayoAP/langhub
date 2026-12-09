@@ -184,6 +184,8 @@ export const VOCAB: VocabItem[] = [
   { w: '昼[ひる]', m: 'noon, daytime' },
   { w: 'ホテル', m: 'hotel' },
   { w: '休[やす]む', m: 'to rest; to take a day off', pos: 'verb' },
+  { w: '前[まえ]', m: 'before; front (～前に = before …)' },
+  { w: '後[あと]', m: 'after, later (～後で = after …)' },
 ]
 
 export const GLOSSARY: Record<string, string> = {
@@ -200,6 +202,8 @@ export const GLOSSARY: Record<string, string> = {
   四人: 'four people', ポチ: 'Pochi (a dog’s name)', いらっしゃいませ: 'welcome (said by shop staff)', 一つ: 'one (thing)',
   いかが: 'how about (polite)', 五百円: '500 yen', じゃあ: 'well then', 何時: 'what time', 十時: "ten o'clock",
   どう: 'how', ひらがな: 'hiragana', よく: 'often; well', また: 'again',
+  まで: 'until, as far as (particle)', より: 'than (particle)', 五時: "five o'clock",
+  こと: 'thing, fact (～たことがある = have done)', もの: 'thing (an object)',
 }
 
 export const GRAMMAR_UNITS: GrammarUnit[] = [
@@ -207,6 +211,7 @@ export const GRAMMAR_UNITS: GrammarUnit[] = [
   { n: 2, title: 'Doing things', goal: 'Talk about what you do, did and don’t do: where, how and with whom.' },
   { n: 3, title: 'Describing and asking', goal: 'Describe things, say what you like and what exists, make requests and invitations.' },
   { n: 4, title: 'Connecting ideas', goal: 'Say what is happening now, what you want to do, and why.' },
+  { n: 5, title: 'More patterns', goal: 'Say from when to when, compare two things, ask permission, talk about experiences, and order events.' },
 ]
 
 export const GRAMMAR: GrammarPoint[] = [
@@ -637,6 +642,103 @@ export const GRAMMAR: GrammarPoint[] = [
     focus: ['から'], confusers: ['と', 'も', 'で'],
     mistakes: [{ wrong: 'から 雨[あめ] です 行[い]きません=行く 。', right: '雨[あめ] です から 行[い]きません=行く 。', why: 'から comes right after the reason, not before it.' }],
     related: ['to'],
+  },
+
+  // ---- Unit 5 ----
+  {
+    id: 'kara-made', unit: 5, title: 'From … to: から … まで', pattern: 'A から B まで',
+    explain: [
+      'から = "from", まで = "until, as far as". Both work for time and place: 九時から五時まで "from 9 to 5".',
+      'Each can stand alone: 駅まで歩きます "I walk to (as far as) the station".',
+    ],
+    examples: [
+      { s: '九時[くじ] から 五時[ごじ] まで 働[はたら]きます=働く 。', en: 'I work from 9 to 5.' },
+      { s: '家[いえ] から 駅[えき] まで 歩[ある]きます=歩く 。', en: 'I walk from home to the station.' },
+    ],
+    exercises: [
+      { s: '月曜日[げつようび] から 土曜日[どようび] まで 学校[がっこう] です 。', en: 'School is from Monday to Saturday.' },
+      { s: '駅[えき] から 学校[がっこう] まで バス で 行[い]きます=行く 。', en: 'I take the bus from the station to school.' },
+      { s: '朝[あさ] から 夜[よる] まで 忙[いそが]しい です 。', en: 'I’m busy from morning to night.' },
+    ],
+    focus: ['から', 'まで'], confusers: ['に', 'で', 'へ'],
+    mistakes: [{ wrong: '九時[くじ] まで 五時[ごじ] から 働[はたら]きます=働く 。', right: '九時[くじ] から 五時[ごじ] まで 働[はたら]きます=働く 。', why: 'から marks the start and まで the end: 九時から五時まで.' }],
+    related: ['kara'],
+  },
+  {
+    id: 'yori', unit: 5, title: 'Comparing: より', pattern: 'A は B より Adjective',
+    explain: [
+      'A は B より 高い = "A is more expensive than B". より means "than" and follows B.',
+      'The adjective stays as it is; Japanese has no "-er" ending.',
+    ],
+    examples: [
+      { s: '電車[でんしゃ] は バス より 早[はや]い です 。', en: 'The train is faster than the bus.' },
+      { s: '今日[きょう] は 昨日[きのう] より 寒[さむ]い です 。', en: 'Today is colder than yesterday.' },
+    ],
+    exercises: [
+      { s: '犬[いぬ] は 猫[ねこ] より 大[おお]きい です 。', en: 'Dogs are bigger than cats.' },
+      { s: 'コーヒー は お茶[ちゃ] より 高[たか]い です 。', en: 'Coffee is more expensive than tea.' },
+      { s: '漢字[かんじ] は ひらがな より 難[むずか]しい です 。', en: 'Kanji is harder than hiragana.' },
+    ],
+    focus: ['より'], confusers: ['から', 'まで', 'と'],
+    mistakes: [{ wrong: '電車[でんしゃ] より バス は 早[はや]い です 。', right: '電車[でんしゃ] は バス より 早[はや]い です 。', why: 'より goes right after the thing you compare against: the train (は) is faster than the bus (より).' }],
+    related: ['i-adj'],
+  },
+  {
+    id: 'te-mo-ii', unit: 5, title: 'Asking permission: ～てもいいですか', pattern: 'Verb-て も いい です か',
+    explain: [
+      'て-form + もいいですか = "may I …?": 入ってもいいですか "May I come in?"',
+      'A yes is はい、どうぞ. A soft no is すみません、ちょっと… (the sentence trails off politely).',
+    ],
+    examples: [
+      { s: 'ここ に 座[すわ]って=座る も いい です か 。', en: 'May I sit here?' },
+      { s: 'テレビ を 見[み]て=見る も いい です か 。', en: 'May I watch TV?' },
+    ],
+    exercises: [
+      { s: 'この 本[ほん] を 読[よ]んで=読む も いい です か 。', en: 'May I read this book?' },
+      { s: 'ここ で 待[ま]って=待つ も いい です か 。', en: 'May I wait here?' },
+      { s: '電話[でんわ] を 使[つか]って=使う も いい です か 。', en: 'May I use the phone?', pick: { at: 2, wrong: ['使[つか]いて=使う', '使[つか]んで=使う'] } },
+    ],
+    focus: ['も'], confusers: ['は', 'を', 'が'],
+    mistakes: [{ wrong: 'ここ に 座[すわ]る=座る も いい です か 。', right: 'ここ に 座[すわ]って=座る も いい です か 。', why: 'もいい needs the て-form before it: 座る → 座って.' }],
+    related: ['te-kudasai'],
+  },
+  {
+    id: 'ta-koto', unit: 5, title: 'Experiences: ～たことがあります', pattern: 'Verb-た こと が あります',
+    explain: [
+      'た-form + ことがあります = "have done (at least once)": 日本に行ったことがあります "I have been to Japan".',
+      'The た-form is the て-form with た/だ in place of て/で: 行って → 行った, 読んで → 読んだ. "Never" is ～たことがありません.',
+    ],
+    examples: [
+      { s: '日本[にほん] に 行[い]った=行く こと が あります=ある 。', en: 'I have been to Japan.' },
+      { s: 'すし を 食[た]べた=食べる こと が ありません=ある 。', en: 'I have never eaten sushi.' },
+    ],
+    exercises: [
+      { s: '日本[にほん] の 映画[えいが] を 見[み]た=見る こと が あります=ある 。', en: 'I have seen a Japanese movie.' },
+      { s: '東京[とうきょう] に 行[い]った=行く こと が あります=ある か 。', en: 'Have you ever been to Tokyo?' },
+      { s: '漢字[かんじ] で 名前[なまえ] を 書[か]いた=書く こと が あります=ある 。', en: 'I have written my name in kanji.' },
+    ],
+    focus: ['こと'], confusers: ['もの', '人', 'の'],
+    mistakes: [{ wrong: '日本[にほん] に 行[い]く=行く こと が あります=ある 。', right: '日本[にほん] に 行[い]った=行く こと が あります=ある 。', why: 'Experience needs the た-form: 行く → 行った. 行くことがあります means "I sometimes go".' }],
+    related: ['mashita'],
+  },
+  {
+    id: 'mae-ato', unit: 5, title: 'Before and after: 前に / 後で', pattern: 'Verb-る 前に · Verb-た 後で',
+    explain: [
+      'Dictionary form + 前に = "before doing": 寝る前に "before going to bed".',
+      'た-form + 後で = "after doing": 食べた後で "after eating". With nouns use の: ご飯の前に.',
+    ],
+    examples: [
+      { s: '寝[ね]る=寝る 前[まえ] に 本[ほん] を 読[よ]みます=読む 。', en: 'I read before going to bed.' },
+      { s: 'ご飯[はん] を 食[た]べた=食べる 後[あと] で テレビ を 見[み]ます=見る 。', en: 'After eating, I watch TV.' },
+    ],
+    exercises: [
+      { s: '学校[がっこう] に 行[い]く=行く 前[まえ] に 朝[あさ]ご飯[はん] を 食[た]べます=食べる 。', en: 'I eat breakfast before going to school.' },
+      { s: '映画[えいが] を 見[み]た=見る 後[あと] で 友達[ともだち] と 話[はな]しました=話す 。', en: 'After the movie I talked with a friend.' },
+      { s: '勉強[べんきょう]した=勉強 後[あと] で 寝[ね]ます=寝る 。', en: 'After studying, I go to bed.' },
+    ],
+    focus: ['前', '後'], confusers: ['中', '今', '右'],
+    mistakes: [{ wrong: '寝[ね]た=寝る 前[まえ] に 本[ほん] を 読[よ]みます=読む 。', right: '寝[ね]る=寝る 前[まえ] に 本[ほん] を 読[よ]みます=読む 。', why: '前に always takes the dictionary form, even about the past: 寝る前に, never 寝た前に.' }],
+    related: ['ta-koto'],
   },
 ]
 

@@ -186,6 +186,11 @@ export const VOCAB: VocabItem[] = [
   { w: '声调[shēngdiào]', m: 'tone (of a syllable)' },
   { w: '汉字[Hànzì]', m: 'Chinese character' },
   { w: '故事[gùshi]', m: 'story' },
+  { w: '时候[shíhou]', m: 'time, moment (…的时候 = when …)' },
+  { w: '从[cóng]', m: 'from' },
+  { w: '到[dào]', m: 'to, until; to arrive' },
+  { w: '点[diǎn]', m: "o'clock; a little" },
+  { w: '岁[suì]', m: 'years old' },
 ]
 
 export const GLOSSARY: Record<string, string> = {
@@ -194,6 +199,7 @@ export const GLOSSARY: Record<string, string> = {
   上: 'on, above', 就: 'then, just', 比: 'compared with (A 比 B …)', 几: 'how many (small numbers)',
   块: 'kuài, unit of money (yuan)', 好的: 'OK, sure', 小明: 'Xiao Ming (a name)',
   吧: 'suggestion particle (let’s …; … right?)',
+  得: 'links a verb to how it is done (说得很快 = speaks fast)',
 }
 
 /** Simplified → Traditional for characters used in this pack's content. */
@@ -334,6 +340,7 @@ export const GRAMMAR_UNITS: GrammarUnit[] = [
   { n: 2, title: 'Daily life', goal: 'Talk about what you have, where things are, how many, and what did or didn’t happen.' },
   { n: 3, title: 'Wants and abilities', goal: 'Say what you want, can and have done, what is happening now, and compare things.' },
   { n: 4, title: 'Connecting ideas', goal: 'Put time and place in the right order, give reasons, and make suggestions.' },
+  { n: 5, title: 'Telling more', goal: 'Say how well things are done, what has changed or is about to happen, when things happen, and from when to when.' },
 ]
 
 export const GRAMMAR: GrammarPoint[] = [
@@ -746,6 +753,104 @@ export const GRAMMAR: GrammarPoint[] = [
     focus: ['吧'], confusers: ['吗', '呢', '了'],
     mistakes: [{ wrong: '我们[wǒmen] 吧[ba] 走[zǒu] 。', right: '我们[wǒmen] 走[zǒu] 吧[ba] 。', why: '吧 goes at the very end of the sentence.' }],
     related: ['ma', 'ne'],
+  },
+
+  // ---- Unit 5 ----
+  {
+    id: 'de-complement', unit: 5, title: 'How it is done: Verb + 得', pattern: 'Verb 得 (很) Adjective',
+    explain: [
+      '得 (de) after a verb describes how the action is done: 他说得很快 "he speaks fast".',
+      'With an object, say the verb twice (他说中文说得很好) or put the object first (他中文说得很好).',
+    ],
+    examples: [
+      { s: '他[tā] 说[shuō] 得[de] 很[hěn] 快[kuài] 。', en: 'He speaks fast.' },
+      { s: '她[tā] 中文[Zhōngwén] 说[shuō] 得[de] 很[hěn] 好[hǎo] 。', en: 'She speaks Chinese well.' },
+    ],
+    exercises: [
+      { s: '他[tā] 走[zǒu] 得[de] 很[hěn] 慢[màn] 。', en: 'He walks slowly.' },
+      { s: '我[wǒ] 今天[jīntiān] 来[lái] 得[de] 很[hěn] 早[zǎo] 。', en: 'I came early today.' },
+      { s: '妹妹[mèimei] 学[xué] 得[de] 很[hěn] 快[kuài] 。', en: 'My little sister learns fast.', distract: ['的'] },
+    ],
+    focus: ['得'], confusers: ['的', '了', '很'],
+    mistakes: [{ wrong: '他[tā] 说[shuō] 中文[Zhōngwén] 得[de] 很[hěn] 好[hǎo] 。', right: '他[tā] 说[shuō] 中文[Zhōngwén] 说[shuō] 得[de] 很[hěn] 好[hǎo] 。', why: '得 must follow the verb directly. With an object, repeat the verb: 说中文说得很好.' }],
+    related: ['de'],
+  },
+  {
+    id: 'le-change', unit: 5, title: 'Something changed: sentence-final 了', pattern: 'Situation + 了',
+    explain: [
+      '了 at the end of a sentence can mark a change, "now": 天气冷了 "it has gotten cold".',
+      'With 不 it means "not anymore": 我不喝咖啡了 "I don’t drink coffee anymore".',
+    ],
+    examples: [
+      { s: '天气[tiānqì] 冷[lěng] 了[le] 。', en: 'It has gotten cold.' },
+      { s: '我[wǒ] 不[bù] 喝[hē] 咖啡[kāfēi] 了[le] 。', en: 'I don’t drink coffee anymore.' },
+    ],
+    exercises: [
+      { s: '现在[xiànzài] 九[jiǔ] 点[diǎn] 了[le] 。', en: 'It’s nine o’clock now.' },
+      { s: '我[wǒ] 妹妹[mèimei] 八[bā] 岁[suì] 了[le] 。', en: 'My little sister is eight now.' },
+      { s: '他[tā] 不[bù] 忙[máng] 了[le] 。', en: 'He isn’t busy anymore.' },
+      { s: '我[wǒ] 会[huì] 说[shuō] 中文[Zhōngwén] 了[le] 。', en: 'I can speak Chinese now.' },
+    ],
+    focus: ['了'], confusers: ['过', '的', '得'],
+    mistakes: [{ wrong: '我[wǒ] 没有[méiyǒu] 喝[hē] 咖啡[kāfēi] 了[le] 。', right: '我[wǒ] 不[bù] 喝[hē] 咖啡[kāfēi] 了[le] 。', why: '"Not anymore" is 不 … 了. 没有 is for something that didn’t happen.' }],
+    related: ['le'],
+  },
+  {
+    id: 'kuai-le', unit: 5, title: 'About to: 快 … 了', pattern: '快 (要) + Verb + 了',
+    explain: [
+      '快 … 了 = "about to, almost": 快下雨了 "it’s about to rain".',
+      '快要 … 了 means the same. The 了 at the end is needed.',
+    ],
+    examples: [
+      { s: '快[kuài] 下雨[xiàyǔ] 了[le] 。', en: 'It’s about to rain.' },
+      { s: '电影[diànyǐng] 快[kuài] 开始[kāishǐ] 了[le] 。', en: 'The movie is about to start.' },
+    ],
+    exercises: [
+      { s: '我们[wǒmen] 快[kuài] 到[dào] 了[le] 。', en: 'We’re almost there.' },
+      { s: '我[wǒ] 快[kuài] 睡觉[shuìjiào] 了[le] 。', en: 'I’m about to go to bed.' },
+      { s: '火车[huǒchē] 快[kuài] 来[lái] 了[le] 。', en: 'The train is about to come.' },
+    ],
+    focus: ['快'], confusers: ['很', '在', '比'],
+    mistakes: [{ wrong: '电影[diànyǐng] 快[kuài] 开始[kāishǐ] 。', right: '电影[diànyǐng] 快[kuài] 开始[kāishǐ] 了[le] 。', why: '快 … needs 了 at the end to mean "about to".' }],
+    related: ['le-change'],
+  },
+  {
+    id: 'de-shihou', unit: 5, title: 'When …: …的时候', pattern: 'Event 的时候，…',
+    explain: [
+      '… 的时候 (de shíhou) = "when …, at the time of …": 吃饭的时候 "when eating".',
+      'The "when" part comes first and 的时候 closes it, unlike English "when" which opens it.',
+    ],
+    examples: [
+      { s: '我[wǒ] 吃[chī] 饭[fàn] 的[de] 时候[shíhou] 不[bù] 看[kàn] 手机[shǒujī] 。', en: 'I don’t look at my phone when I eat.' },
+      { s: '下雨[xiàyǔ] 的[de] 时候[shíhou] ， 我[wǒ] 在[zài] 家[jiā] 看[kàn] 书[shū] 。', en: 'When it rains, I read at home.' },
+    ],
+    exercises: [
+      { s: '我[wǒ] 睡觉[shuìjiào] 的[de] 时候[shíhou] 听[tīng] 音乐[yīnyuè] 。', en: 'I listen to music when I go to sleep.' },
+      { s: '他[tā] 工作[gōngzuò] 的[de] 时候[shíhou] 很[hěn] 忙[máng] 。', en: 'He’s very busy when he works.' },
+      { s: '我[wǒ] 在[zài] 中国[Zhōngguó] 的[de] 时候[shíhou] 学[xué] 了[le] 中文[Zhōngwén] 。', en: 'I learned Chinese when I was in China.' },
+    ],
+    focus: ['时候'], confusers: ['现在', '今天', '名字'],
+    mistakes: [{ wrong: '时候[shíhou] 我[wǒ] 吃[chī] 饭[fàn] ， 我[wǒ] 不[bù] 看[kàn] 手机[shǒujī] 。', right: '我[wǒ] 吃[chī] 饭[fàn] 的[de] 时候[shíhou] 不[bù] 看[kàn] 手机[shǒujī] 。', why: '的时候 comes after the event ("eating-time"); it can’t open the sentence like English "when".' }],
+    related: ['time-order'],
+  },
+  {
+    id: 'cong-dao', unit: 5, title: 'From … to: 从 … 到', pattern: '从 A 到 B',
+    explain: [
+      '从 (cóng) A 到 (dào) B = "from A to B", for time or place: 从九点到五点 "from 9 to 5".',
+      'Like other time and place words, the whole 从 … 到 … phrase goes before the verb.',
+    ],
+    examples: [
+      { s: '我[wǒ] 从[cóng] 九[jiǔ] 点[diǎn] 到[dào] 五[wǔ] 点[diǎn] 工作[gōngzuò] 。', en: 'I work from 9 to 5.' },
+      { s: '从[cóng] 我[wǒ] 家[jiā] 到[dào] 学校[xuéxiào] 很[hěn] 近[jìn] 。', en: 'It’s close from my home to school.' },
+    ],
+    exercises: [
+      { s: '我[wǒ] 从[cóng] 早上[zǎoshang] 到[dào] 晚上[wǎnshang] 都[dōu] 很[hěn] 忙[máng] 。', en: 'I’m busy from morning to night.' },
+      { s: '从[cóng] 家[jiā] 到[dào] 公园[gōngyuán] 远[yuǎn] 吗[ma] ？', en: 'Is it far from home to the park?' },
+      { s: '我[wǒ] 从[cóng] 一[yī] 月[yuè] 到[dào] 三[sān] 月[yuè] 在[zài] 北京[Běijīng] 。', en: 'I was in Beijing from January to March.' },
+    ],
+    focus: ['从', '到'], confusers: ['在', '和', '比'],
+    mistakes: [{ wrong: '我[wǒ] 工作[gōngzuò] 从[cóng] 九[jiǔ] 点[diǎn] 到[dào] 五[wǔ] 点[diǎn] 。', right: '我[wǒ] 从[cóng] 九[jiǔ] 点[diǎn] 到[dào] 五[wǔ] 点[diǎn] 工作[gōngzuò] 。', why: '从 … 到 … is a time phrase, so it goes before the verb.' }],
+    related: ['time-order', 'zai'],
   },
 ]
 

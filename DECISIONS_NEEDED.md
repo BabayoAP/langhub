@@ -4,7 +4,7 @@ _Write your answer under each entry, then run /away again (or ask Claude). Answe
 ## Open
 
 ### D3 · Get the content checked by a native speaker? · when you get to it
-**Context:** All Chinese/Japanese/Korean content (≈115 words per language, 63 grammar points incl. 22 Korean with example sentences and "common mistakes" since grammar v2, 30 stories (10 per language), tone pairs, character breakdowns) was written by Claude. Tests check structure (every word resolves, readings present), not accuracy. Mnemonic "parts" are simplified folk breakdowns, not etymology.
+**Context:** All Chinese/Japanese/Korean content (≈115 words per language, 73 grammar points incl. 22 Korean with example sentences and "common mistakes" since grammar v2, 30 stories (10 per language), tone pairs, character breakdowns) was written by Claude. Tests check structure (every word resolves, readings present), not accuracy. Mnemonic "parts" are simplified folk breakdowns, not etymology.
 **Options:** (a) ask a teacher/native speaker to skim `src/packs/zh/content.ts`, `src/packs/ja/content.ts` (b) trust it and fix as you spot issues
 **What I did meanwhile:** double-checked readings while writing; avoided ambiguous Simplified→Traditional characters (发, 后, 里).
 **Your answer:**

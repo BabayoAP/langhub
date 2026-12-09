@@ -9,6 +9,12 @@ _Write your answer under each entry, then run /away again (or ask Claude). Answe
 **What I did meanwhile:** double-checked readings while writing; avoided ambiguous Simplified→Traditional characters (发, 后, 里).
 **Your answer:**
 
+### D8 · Cloud sync: which backend? · when you get to it
+**Context:** You approved the backlog (2026-12-09). Everything else in it is built; cloud sync is the one item that needs a hosted service under your account: a database plus sign-in, so progress follows you across devices. LangHub is a static site with no server.
+**Options:** (a) Supabase free tier: you create a project and give me its URL + anon key; I add magic-link sign-in and sync the progress JSON (last-write-wins per field, merge on login) (b) skip it: Settings → Export/Import already moves progress by file (c) something else you already use
+**What I did meanwhile:** nothing; the rest of the backlog (Anki, reminders, handwriting) is built and live.
+**Your answer:**
+
 ## Resolved
 
 ### D1 · Merge the MVP into main and deploy? · important

@@ -10,8 +10,8 @@ Sources for research-backed items: r/LearnJapanese threads and WaniKani forum (v
 - **Shadowing with mic recording** (record yourself, compare with the TTS waveform). · Browser mic permissions plus a weak comparison signal. · Spike with MediaRecorder; check whether playback alone is useful.
 - **Dictionary import (CC-CEDICT, JMdict)** for lookups beyond hand-made content. · CC BY-SA share-alike terms, plus bundle size (~10 MB). · Decide alongside F11; lazy-load it per language.
 - _(built 2026-12-09: Settings → Anki; export as Anki text, import .apkg incl. the zstd format, or text exports)_ **Anki deck import/export (.apkg)**. · Popular request, but .apkg is SQLite in a zip: heavy. · Confident if the user has existing decks to bring over.
-- **Cloud sync + accounts** (Supabase). · Personal use works with export/import; only needed for multiple devices or selling. · Confident when a second device is in daily use.
-- **AI tutor / conversation practice.** · Cost per use, and accuracy for beginners. · Confident if it's ever sold; the Claude API fits this.
+- _(approved 2026-12-09; needs a backend under your account, see D8)_ **Cloud sync + accounts** (Supabase). · Personal use works with export/import; only needed for multiple devices or selling. · Confident when a second device is in daily use.
+- _(not wanted, 2026-12-09)_ **AI tutor / conversation practice.** · Cost per use, and accuracy for beginners. · Confident if it's ever sold; the Claude API fits this.
 - _(built 2026-12-08 without locking, branch `story-grammar`; see PRD)_ **Story-based units** (readings that unlock after their grammar point). · Ties F5 and F6 together, but locks content. · Test whether gating feels motivating or restrictive.
 
 Added by /away 2026-12-08:

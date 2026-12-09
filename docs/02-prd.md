@@ -75,6 +75,9 @@ Chinese and Japanese had only 4 short stories each. +6 each (zh: 我的家, 你�
 ### Grammar unit 5 (2026-12-09)
 zh "Telling more": Verb + 得 complement, sentence-final 了 (change / not anymore), 快 … 了, …的时候, 从 … 到. ja "More patterns": から … まで, より, ～てもいいですか, ～たことがあります, 前に / 後で. Each with explanation, 2 examples, 3-4 exercises, a common mistake and recorded audio. Distractors were checked by hand so no "wrong" option is also grammatical (e.g. 東京に電車で行きます, 我们就到了 were dropped). New words: zh 时候, 从, 到, 点, 岁 (+得); ja 前, 後 (+まで, より, こと, もの). zh 25 points, ja 26. Korean got the same unit 5 the next run: -(으)면, 보다 (더), -아/어도 돼요?, -(으)ㄴ 적이 있어요, -기 전에 / -(으)ㄴ 후에 (ko 27 points; +전, 후 and glossary 더, 되다, 적). Claude-written, unchecked (D3).
 
+### Anki import / export (2026-12-09, approved with the backlog)
+Settings → Anki. Export: the deck (words with a card) as an Anki "notes in plain text" file with headers (#notetype:Basic, #deck:LangHub::<language>; Front = word, Back = reading · meaning · example). Import: .apkg/.colpkg (zip → collection.anki21b zstd / anki21 / anki2, read with sql.js), or Anki text/CSV exports. Each note's field in the target script is the word, the first Latin field the meaning; readings from the pack dictionary (CC-CEDICT/JMdict) or a kana/pinyin field. Course words get a card, others become your own words. sql.js (~700 KB wasm) loads only on import and isn't precached for offline. Tested end to end in Chromium with an old-format and a zstd-format package.
+
 ### Grammar unit 6 (2026-12-09)
 zh "Going further": 越来越, 一 … 就, 还没 … 呢, 别, Verb 了 + duration (vs. time point). ja "Plain forms at work": ～ないでください (introduces the ない-form), ～と思います (plain forms), ～ながら, ～たほうがいい, ～つもり. ko "Going further": -지 마세요, -아/어야 돼요, -(으)려고 해요, -(으)면서, -(으)ㄹ게요. Distractors screened for accidental correctness (e.g. 更/很 for 越来越, 不/没 for 别, 가도 for 가야). zh 30 points, ja 31, ko 32, with audio. Claude-written, unchecked (D3).
 

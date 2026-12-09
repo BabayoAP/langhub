@@ -5,6 +5,9 @@ import { exportJson, importJson } from '../core/storage'
 import { PACKS } from '../packs'
 import { removeReport, reportsText } from '../core/report'
 import { AudioButton, PageTitle, Sentence } from '../ui/kit'
+import { deckToAnki, importNotes, parseAnkiText, type AnkiNote } from '../core/anki'
+import { newCard } from '../core/srs'
+import type { Dictionary } from '../core/types'
 
 export function Settings() {
   const { p, pack, lang, setProgress, updateLang } = useApp()
@@ -112,6 +115,8 @@ export function Settings() {
         {msg && <p className="mt-2 font-bold">{msg}</p>}
       </Section>
 
+      <AnkiSection />
+
       <Section title={`Reported mistakes (${lang.reports.length})`}>
         <p className="mb-3 text-sm font-semibold text-mute">
           Tap 🚩 next to a sentence, word or story line to flag it. Flags stay in this browser and are included in the export. Copy the list to send to a native speaker or teacher.
@@ -144,7 +149,7 @@ export function Settings() {
 
       <Section title="About">
         <p className="text-sm font-semibold text-mute">
-          LangHub: script, SRS flashcards (FSRS via ts-fsrs, MIT), grammar and reading in one place. Audio uses your browser's built-in voices.
+          LangHub: script, SRS flashcards (FSRS via ts-fsrs, MIT), grammar and reading in one place. Anki import uses sql.js, fflate and fzstd (all MIT). Audio uses your browser's built-in voices.
         </p>
         <p className="mt-2 text-sm font-semibold text-mute">
           Works offline after the first visit. To install it as an app, use your browser's "Install" or "Add to Home Screen". Chinese stroke animations need a connection the first time each character is shown.
@@ -188,5 +193,72 @@ function Toggle({ on, set }: { on: boolean; set: (v: boolean) => void }) {
     >
       <span className={`absolute top-1 h-6 w-6 rounded-full bg-surface shadow transition-all ${on ? 'left-7' : 'left-1'}`} />
     </button>
+  )
+}
+
+/** Anki: export the deck as a text file Anki imports; import .apkg packages or Anki text exports. */
+function AnkiSection() {
+  const { pack, lang, updateLang } = useApp()
+  const file = useRef<HTMLInputElement>(null)
+  const [msg, setMsg] = useState('')
+  const [busy, setBusy] = useState(false)
+  const carded = Object.keys(lang.cards).length
+
+  const exportDeck = () => {
+    const blob = new Blob([deckToAnki(pack, lang)], { type: 'text/plain' })
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(blob)
+    a.download = `langhub-${pack.id}-anki.txt`
+    a.click()
+    URL.revokeObjectURL(a.href)
+  }
+
+  const importFile = async (f: File) => {
+    setBusy(true)
+    setMsg('Reading the deck…')
+    try {
+      let notes: AnkiNote[]
+      if (/\.(apkg|colpkg)$/i.test(f.name)) {
+        const { readApkg } = await import('../core/apkg')
+        notes = await readApkg(new Uint8Array(await f.arrayBuffer()))
+      } else notes = parseAnkiText(await f.text())
+      let dict: Dictionary | null = null
+      if (pack.dictionary) {
+        setMsg('Loading the dictionary for readings…')
+        dict = await pack.dictionary.load().catch(() => null)
+      }
+      const r = importNotes(pack, lang, notes, dict)
+      updateLang((l) => {
+        const now = importNotes(pack, l, notes, dict)
+        const cards = { ...l.cards }
+        for (const id of now.card) if (!cards[id]) cards[id] = newCard()
+        return { ...l, cards, myWords: [...l.myWords, ...now.add] }
+      })
+      const parts = [`Added ${r.card.length} word${r.card.length === 1 ? '' : 's'} to your ${pack.name} deck`]
+      if (r.add.length) parts.push(`${r.add.length} new to LangHub`)
+      if (r.already) parts.push(`${r.already} already there`)
+      if (r.skipped) parts.push(`${r.skipped} skipped (no ${pack.name} text)`)
+      setMsg(`${parts.join(' · ')} ✓`)
+    } catch (e) {
+      setMsg(`Import failed: ${(e as Error).message}`)
+    } finally {
+      setBusy(false)
+      if (file.current) file.current.value = ''
+    }
+  }
+
+  return (
+    <Section title="Anki">
+      <p className="mb-3 text-sm font-semibold text-mute">
+        Take your {pack.name} deck to Anki (File → Import in Anki), or bring an Anki deck here: .apkg packages or text exports. Imported words get
+        {pack.dictionary ? ' readings from the dictionary and' : ''} a flashcard each; review load is still capped per day.
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <button className="btn btn-ghost" onClick={exportDeck} disabled={!carded}>⬇ Export deck for Anki ({carded})</button>
+        <button className="btn btn-ghost" onClick={() => file.current?.click()} disabled={busy}>⬆ Import from Anki</button>
+        <input ref={file} type="file" accept=".apkg,.colpkg,.txt,.tsv,.csv" hidden onChange={(e) => e.target.files?.[0] && importFile(e.target.files[0])} />
+      </div>
+      {msg && <p className="mt-2 font-bold">{msg}</p>}
+    </Section>
   )
 }

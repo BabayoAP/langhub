@@ -7,6 +7,8 @@ import type { Plugin, ResolvedConfig } from 'vite'
 
 /** Folders in public/ cached on first use instead of at install (dictionaries ~10 MB, recorded audio). */
 export const RUNTIME_DIRS = ['dict/', 'audio/']
+/** Built files only needed for rare actions (the SQLite engine for Anki imports, ~700 KB): fetched when used. */
+export const ON_DEMAND = /(^|\/)sql-wasm/
 
 function listFiles(dir: string): string[] {
   return readdirSync(dir, { recursive: true, withFileTypes: true })
@@ -74,7 +76,7 @@ export function offline(): Plugin {
     generateBundle(_, bundle) {
       const pub = config.publicDir ? listFiles(config.publicDir) : []
       const files = [...Object.keys(bundle), ...pub]
-        .filter((f) => !f.endsWith('.map') && f !== 'sw.js' && !RUNTIME_DIRS.some((d) => f.startsWith(d)))
+        .filter((f) => !f.endsWith('.map') && f !== 'sw.js' && !ON_DEMAND.test(f) && !RUNTIME_DIRS.some((d) => f.startsWith(d)))
         .sort()
       const version = createHash('sha256').update(files.join('\n')).digest('hex').slice(0, 10)
       this.emitFile({ type: 'asset', fileName: 'sw.js', source: swSource(files, version) })

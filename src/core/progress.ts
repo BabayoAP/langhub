@@ -86,6 +86,10 @@ export interface Settings {
   theme: ThemePref
   /** Pitch-accent marks over word readings, for packs that have them. */
   showAccent: boolean
+  /** Daily study reminder time ("HH:MM"), or null for none. */
+  reminderTime: string | null
+  /** Also show a browser notification at that time while LangHub is open. */
+  reminderNotify: boolean
 }
 
 export type ThemePref = 'system' | 'light' | 'dark'
@@ -114,7 +118,7 @@ export function emptyLang(): LangProgress {
 export function initialProgress(activeLang = 'zh'): Progress {
   return {
     version: 1,
-    settings: { activeLang, dailyGoal: 50, showReadings: true, useVariant: false, newPerDay: 8, speechRate: 0.85, reviewCap: 100, lightDay: null, theme: 'system', showAccent: true },
+    settings: { activeLang, dailyGoal: 50, showReadings: true, useVariant: false, newPerDay: 8, speechRate: 0.85, reviewCap: 100, lightDay: null, theme: 'system', showAccent: true, reminderTime: null, reminderNotify: false },
     langs: {},
     xpByDay: {},
     streak: { count: 0, best: 0, lastDay: null, freezes: 1 },

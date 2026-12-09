@@ -7,6 +7,7 @@ import { removeReport, reportsText } from '../core/report'
 import { AudioButton, PageTitle, Sentence } from '../ui/kit'
 import { deckToAnki, importNotes, parseAnkiText, type AnkiNote } from '../core/anki'
 import { newCard } from '../core/srs'
+import { reminderIcs } from '../core/reminder'
 import type { Dictionary } from '../core/types'
 
 export function Settings() {
@@ -114,6 +115,8 @@ export function Settings() {
         </div>
         {msg && <p className="mt-2 font-bold">{msg}</p>}
       </Section>
+
+      <ReminderSection />
 
       <AnkiSection />
 
@@ -258,6 +261,54 @@ function AnkiSection() {
         <button className="btn btn-ghost" onClick={() => file.current?.click()} disabled={busy}>⬆ Import from Anki</button>
         <input ref={file} type="file" accept=".apkg,.colpkg,.txt,.tsv,.csv" hidden onChange={(e) => e.target.files?.[0] && importFile(e.target.files[0])} />
       </div>
+      {msg && <p className="mt-2 font-bold">{msg}</p>}
+    </Section>
+  )
+}
+
+/** Daily reminder: a calendar event (reliable, app closed) and an optional notification while the app is open. */
+function ReminderSection() {
+  const { p, setProgress } = useApp()
+  const [msg, setMsg] = useState('')
+  const time = p.settings.reminderTime ?? '19:00'
+  const setS = (patch: Partial<S>) => setProgress((q) => ({ ...q, settings: { ...q.settings, ...patch } }))
+  const canNotify = typeof Notification !== 'undefined'
+
+  const addToCalendar = () => {
+    setS({ reminderTime: time })
+    const url = location.href.split('#')[0]
+    const blob = new Blob([reminderIcs(time, url)], { type: 'text/calendar' })
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(blob)
+    a.download = 'langhub-reminder.ics'
+    a.click()
+    URL.revokeObjectURL(a.href)
+    setMsg('Open the downloaded file to add a daily event with an alert to your calendar.')
+  }
+  const toggleNotify = async (on: boolean) => {
+    if (!on) return setS({ reminderNotify: false })
+    const perm = Notification.permission === 'default' ? await Notification.requestPermission() : Notification.permission
+    if (perm !== 'granted') return setMsg('Notifications are blocked for this site. Allow them in your browser settings, or use the calendar reminder.')
+    setS({ reminderNotify: true, reminderTime: time })
+    setMsg('')
+  }
+
+  return (
+    <Section title="Daily reminder">
+      <Row label="Time" hint="The calendar reminder works on every device, even with LangHub closed.">
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            type="time" value={time} onChange={(e) => e.target.value && setS({ reminderTime: e.target.value })}
+            className="rounded-xl border-2 border-line px-3 py-2 font-bold"
+          />
+          <button className="btn btn-ghost" onClick={addToCalendar}>📅 Add to calendar</button>
+        </div>
+      </Row>
+      {canNotify && (
+        <Row label="Notify while open" hint="A browser notification at that time if you haven’t studied yet today. Only fires while LangHub is open in a tab or installed app.">
+          <Toggle on={p.settings.reminderNotify} set={toggleNotify} />
+        </Row>
+      )}
       {msg && <p className="mt-2 font-bold">{msg}</p>}
     </Section>
   )

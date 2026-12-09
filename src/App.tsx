@@ -15,6 +15,7 @@ import { Learn, Review, Words } from './screens/Srs'
 import { Stats } from './screens/Stats'
 import { Sounds, ToneDrill, Tones } from './screens/Tones'
 import { Shell } from './ui/Shell'
+import { ReminderTimer } from './app/reminder'
 
 function Done() {
   const { todayXp, p } = useApp()
@@ -72,6 +73,7 @@ export default function App() {
     <AppProvider>
       <SessionProvider>
         <Routes />
+        <ReminderTimer />
       </SessionProvider>
     </AppProvider>
   )

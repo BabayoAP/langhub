@@ -15,7 +15,7 @@ Sources for research-backed items: r/LearnJapanese threads and WaniKani forum (v
 - _(built 2026-12-08 without locking, branch `story-grammar`; see PRD)_ **Story-based units** (readings that unlock after their grammar point). · Ties F5 and F6 together, but locks content. · Test whether gating feels motivating or restrictive.
 
 Added by /away 2026-12-08:
-- **Study reminders** (PWA notification at a chosen time). · Reliable web push needs a server (or the app open); local-only scheduling is flaky on phones. · Confident if the app gets deployed and a push service is acceptable.
+- _(built 2026-12-09 without a server: calendar .ics + notification while open; true push still needs a server)_ **Study reminders** (PWA notification at a chosen time). · Reliable web push needs a server (or the app open); local-only scheduling is flaky on phones. · Confident if the app gets deployed and a push service is acceptable.
 - _(pitch overlay built 2026-12-08 on `shadow-pitch`, no score; see PRD)_ **Automatic pronunciation feedback for shadowing** (pitch contour of your recording vs. the target tones). · Browser TTS audio can't be captured to compare against; would need recorded model audio (see D4). · Confident once real audio exists; Praat-style pitch tracking runs in the browser.
 - **Cloze vs. word-card choice per card.** · A LingQ forum user found cloze reviews too slow at high volume. · Decide after F14 is used for a few weeks.
 

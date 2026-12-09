@@ -20,4 +20,4 @@ Added by /away 2026-12-08:
 - **Cloze vs. word-card choice per card.** · A LingQ forum user found cloze reviews too slow at high volume. · Decide after F14 is used for a few weeks.
 
 Added 2026-12-08 (shadow-pitch):
-- **Per-syllable tone scoring** (split the recording into syllables, classify each tone's shape). · A whole-sentence contour distance was tested and could not separate right from wrong sentences; syllable timing needs forced alignment. · Spike: energy-based syllable segmentation on the recorded clips, check it finds the right syllable count on 20 lines.
+- _(spiked 2026-12-09: not shippable, 37-51% per syllable across voices; see docs/spikes/tone-scoring.md)_ **Per-syllable tone scoring** (split the recording into syllables, classify each tone's shape). · A whole-sentence contour distance was tested and could not separate right from wrong sentences; syllable timing needs forced alignment. · Spike: energy-based syllable segmentation on the recorded clips, check it finds the right syllable count on 20 lines.

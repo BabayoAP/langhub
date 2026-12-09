@@ -1,7 +1,8 @@
 name: Deploy
+# Manual only: the repo is private and GitHub Pages is off (deploys fail with 404), and Actions
+# minutes are scarce. Run `npm run verify` locally; once Pages works again (public repo or paid plan),
+# deploy with `gh workflow run Deploy --ref main`, or restore the push trigger.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

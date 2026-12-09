@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useApp } from '../app/store'
+import { ACCENT_NAMES, accentKey, accentPattern } from '../core/accent'
 import { addReport } from '../core/report'
 import { parseSentence, parseToken, type Token } from '../core/tokens'
 import { hasVoice, onVoicesChanged, ttsSupported } from '../core/tts'
@@ -222,6 +223,44 @@ export function ReportButton({ text, where, className = '' }: { text: string; wh
       />
       <button onClick={save} className="rounded-xl bg-brand-500 px-2 py-1 text-xs font-extrabold text-white">Flag</button>
       <button onClick={() => setOpen(false)} className="text-sm font-black text-gray-400" aria-label="Cancel">✕</button>
+    </span>
+  )
+}
+
+/**
+ * A word's reading with pitch-accent marks: a line over high morae and a hook where the
+ * pitch drops. Falls back to the plain reading when the pack has no accent for the word
+ * or the learner turned the marks off.
+ */
+export function AccentReading({ text, reading, className = '', label = true }: { text: string; reading: string; className?: string; label?: boolean }) {
+  const { pack, p } = useApp()
+  const nums = p.settings.showAccent ? pack.accents?.[accentKey(text, reading)] : undefined
+  if (!nums?.length) return <span className={className}>{reading}</span>
+  const a = accentPattern(reading, nums[0])
+  const name = ACCENT_NAMES[a.kind]
+  const tip = `Pitch accent [${nums.join(', ')}] ${name.ja}: ${name.en}`
+  return (
+    <span className={`inline-flex flex-col items-center ${className}`}>
+      <span lang={pack.locale} className="inline-flex" title={tip} aria-label={`${reading}, ${tip}`}>
+        {a.morae.map((m, i) => (
+          <span
+            key={i}
+            className={`pt-0.5 ${a.high[i] ? 'border-t-2 border-current' : 'border-t-2 border-transparent'} ${i === a.drop ? 'border-r-2 border-r-current' : ''}`}
+          >
+            {m}
+          </span>
+        ))}
+        {/* particle placeholder: shows whether が/は after the word is high or low */}
+        <span className={`pt-0.5 pl-0.5 font-bold opacity-35 border-t-2 ${a.particleHigh ? 'border-current' : 'border-transparent'}`}>
+          が
+        </span>
+      </span>
+      {label && (
+        <span className="text-[0.45em] font-bold uppercase tracking-wide text-mute">
+          {name.ja} {a.kind}
+          {nums.length > 1 && ` · also [${nums.slice(1).join(', ')}]`}
+        </span>
+      )}
     </span>
   )
 }

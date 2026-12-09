@@ -12,7 +12,8 @@
     "typecheck": "tsc -b",
     "verify": "npm run typecheck && npm test && vite build",
     "fetch:kanjivg": "node scripts/fetch-kanjivg.mjs",
-    "fetch:dict": "node scripts/fetch-dict.mjs"
+    "fetch:dict": "node scripts/fetch-dict.mjs",
+    "fetch:accents": "node scripts/fetch-accents.mjs"
   },
   "dependencies": {
     "hanzi-writer": "^3.7.3",

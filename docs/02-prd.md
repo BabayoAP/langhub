@@ -71,7 +71,7 @@ Korean +50 words (family, colors, native numbers 4-10, body, places, adjectives,
 - Listening-only mode / shadowing with mic recording: listening built as F9; **shadowing built 2026-12-08 by /away** (Practice → Shadowing: hear a line, record yourself, play both back, self-rate; recordings stay in memory, never saved; no automatic scoring). **Pitch overlay added 2026-12-08** (branch `shadow-pitch`): after recording, your pitch line is drawn over the recorded voice's (YIN pitch tracking in the browser, centred on each speaker's middle, stretched to the same length). No score: on real clips a whole-sentence distance couldn't tell the same sentence in another voice from a different sentence. Needs a recorded clip for the line (not Traditional zh / pasted text).
 - PWA install + offline: built as F12
 - Dark mode: **built 2026-12-08 by /away** (Settings → Appearance: Auto / Light / Dark; Auto follows the device)
-- Pitch-accent marks for Japanese
+- Pitch-accent marks for Japanese: **built 2026-12-08** (branch `pitch-accent`). Word cards and the story word popup draw a line over the high morae and a hook at the drop, with a faint が that shows whether a following particle is high (平板) or low (尾高); the type (平板/頭高/中高/尾高) is named under the reading, plus any second accent. Data: Kanjium (CC BY-SA 4.0, same share-alike terms as JMdict, see D5), filtered at build time to our 167 study words (166 found, いいえ has no entry and shows plain). Toggle in Settings. Not shown on grammar sentences or pasted texts (accent changes in phrases and conjugations; a phrase-level model is out of scope).
 
 ### Later / not now
 - Korean pack (Hangul trainer) as the first proof of F7 beyond the stub

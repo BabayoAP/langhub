@@ -8,7 +8,7 @@ import { newCard } from '../core/srs'
 import { parseSentence, type Token } from '../core/tokens'
 import type { Dictionary, Reading } from '../core/types'
 import { addCloze, hasCloze } from '../core/cloze'
-import { AudioButton, Empty, PageTitle, ReportButton, Sentence, VoiceNotice } from '../ui/kit'
+import { AccentReading, AudioButton, Empty, PageTitle, ReportButton, Sentence, VoiceNotice } from '../ui/kit'
 
 const COVER_COLOR = { good: 'bg-brand-100 text-brand-700', ok: 'bg-amber-100 text-amber-700', hard: 'bg-rose-100 text-rose-600' }
 const LEVEL_COLOR = { beginner: 'bg-brand-100 text-brand-700', elementary: 'bg-sky-100 text-sky-700', intermediate: 'bg-violet-100 text-violet-700' }
@@ -295,9 +295,9 @@ export function ReaderView({ id, story, mine }: { id: string; story?: Reading; m
           <div className="card flex items-center gap-4 p-4 shadow-xl">
             <AudioButton text={sel.tok.text} />
             <div className="flex-1">
-              <div className="flex items-baseline gap-2">
-                <span lang={pack.locale} className="text-2xl font-bold">{sel.entry?.word ?? sel.tok.text}</span>
-                <span className="font-extrabold text-brand-700">{sel.entry?.reading ?? sel.tok.reading}</span>
+              <div className="flex flex-wrap items-baseline gap-x-2">
+                <span lang={pack.locale} className="whitespace-nowrap text-2xl font-bold">{sel.entry?.word ?? sel.tok.text}</span>
+                <AccentReading text={sel.entry?.word ?? sel.tok.text} reading={sel.entry?.reading ?? sel.tok.reading} label={false} className="font-extrabold text-brand-700" />
                 {pack.romanize && sel.entry && <span className="text-sm font-bold text-mute">{pack.romanize(sel.entry.reading)}</span>}
               </div>
               <div className="font-semibold text-mute">{sel.entry?.meaning ?? (mine && !dict ? 'Loading dictionary…' : 'Not in the dictionary')}</div>

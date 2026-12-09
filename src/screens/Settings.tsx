@@ -72,6 +72,11 @@ export function Settings() {
         <Row label={`Show ${pack.readingLabel.toLowerCase()}`} hint="Reading aids above characters. Turn off to test yourself.">
           <Toggle on={p.settings.showReadings} set={(v) => set('showReadings', v)} />
         </Row>
+        {pack.accents && (
+          <Row label="Pitch accent marks" hint="A line over the high syllables and a hook where the pitch drops, on word cards and in stories. The faint が shows whether a particle after the word is high or low.">
+            <Toggle on={p.settings.showAccent} set={(v) => set('showAccent', v)} />
+          </Row>
+        )}
         {pack.variants && (
           <Row label="Character set" hint="Applies to every character on screen.">
             <div className="flex gap-2">

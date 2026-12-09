@@ -227,6 +227,8 @@ export interface LanguagePack {
     alts?: Record<string, string[]>
   }
   readings: Reading[]
+  /** Pitch accent (downstep numbers) per study word, keyed "text|reading" (see core/accent). */
+  accents?: Record<string, number[]>
   /** Dictionary for pasted texts; languages without one can't import texts yet. */
   dictionary?: DictionarySource
   credits?: string[]

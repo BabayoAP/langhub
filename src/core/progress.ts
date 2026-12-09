@@ -84,6 +84,8 @@ export interface Settings {
   lightDay: string | null
   /** Colour scheme: follow the device, or force light/dark. */
   theme: ThemePref
+  /** Pitch-accent marks over word readings, for packs that have them. */
+  showAccent: boolean
 }
 
 export type ThemePref = 'system' | 'light' | 'dark'
@@ -112,7 +114,7 @@ export function emptyLang(): LangProgress {
 export function initialProgress(activeLang = 'zh'): Progress {
   return {
     version: 1,
-    settings: { activeLang, dailyGoal: 50, showReadings: true, useVariant: false, newPerDay: 8, speechRate: 0.85, reviewCap: 100, lightDay: null, theme: 'system' },
+    settings: { activeLang, dailyGoal: 50, showReadings: true, useVariant: false, newPerDay: 8, speechRate: 0.85, reviewCap: 100, lightDay: null, theme: 'system', showAccent: true },
     langs: {},
     xpByDay: {},
     streak: { count: 0, best: 0, lastDay: null, freezes: 1 },

@@ -12,7 +12,7 @@ import { countReview, isLeech, LEECH_LAPSES, reviewQueue } from '../core/load'
 import { GRADES, formatInterval, newCard, previewIntervals, review } from '../core/srs'
 import { parseSentence, parseToken } from '../core/tokens'
 import type { VocabItem } from '../core/types'
-import { AudioButton, Empty, PageTitle, ReportButton, Sentence, VoiceNotice, Word } from '../ui/kit'
+import { AccentReading, AudioButton, Empty, PageTitle, ReportButton, Sentence, VoiceNotice, Word } from '../ui/kit'
 import { Focus, Shell } from '../ui/Shell'
 
 /** Card face shared by review and learn. */
@@ -21,7 +21,7 @@ function CardBack({ v }: { v: VocabItem }) {
   const t = parseToken(v.w)
   return (
     <div className="pop flex flex-col items-center gap-3 text-center">
-      <div className="text-2xl font-black text-brand-700">{t.reading}</div>
+      <AccentReading text={t.text} reading={t.reading} className="text-2xl font-black text-brand-700" />
       {pack.romanize && t.reading !== t.text && <div className="-mt-2 text-sm font-bold text-mute">{pack.romanize(t.reading)}</div>}
       <div className="text-xl font-bold">{v.m}</div>
       <ReportButton text={v.w} where="Word card" />

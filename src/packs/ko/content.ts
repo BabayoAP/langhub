@@ -156,6 +156,22 @@ export const VOCAB: VocabItem[] = [
   { w: '살다[salda]', m: 'to live' },
   { w: '알다[alda]', m: 'to know' },
   { w: '운동하다[undonghada]', m: 'to exercise' },
+  // added with grammar units 3-4
+  { w: '안[an]', m: 'not (before a verb)', ex: '저는[jeoneun]=저 커피를[keopireul]=커피 안[an] 마셔요[masyeoyo]=마시다 .', exEn: 'I don\u2019t drink coffee.' },
+  { w: '못[mot]', m: 'cannot (before a verb)', ex: '오늘[oneul] 학교에[hakgyoe]=학교 못[mot] 가요[gayo]=가다 .', exEn: 'I can\u2019t go to school today.' },
+  { w: '공부[gongbu]', m: 'study (noun)' },
+  { w: '싶다[sipda]', m: 'to want to (after verb + 고)' },
+  { w: '수[su]', m: 'a way, ability (in -ㄹ 수 있다 "can")' },
+  { w: '같이[gachi]', m: 'together' },
+  { w: '주말[jumal]', m: 'weekend' },
+  { w: '김치[gimchi]', m: 'kimchi' },
+  { w: '한글[hangeul]', m: 'Hangul, the Korean alphabet' },
+  { w: '싸다[ssada]', m: 'to be cheap' },
+  { w: '비싸다[bissada]', m: 'to be expensive' },
+  { w: '맵다[maepda]', m: 'to be spicy' },
+  { w: '어렵다[eoryeopda]', m: 'to be difficult' },
+  { w: '쉽다[swipda]', m: 'to be easy' },
+  { w: '쉬다[swida]', m: 'to rest' },
 ]
 
 export const GLOSSARY: Record<string, string> = {
@@ -164,11 +180,19 @@ export const GLOSSARY: Record<string, string> = {
   만나서: 'on meeting (you)',
   반갑습니다: 'I am glad (formal)',
   안녕하세요: 'hello',
+  거: 'thing; after -(으)ㄹ, 거예요 marks the future ("will")',
+  꼭: 'definitely, by all means',
+  하지만: 'but, however (starts a sentence)',
+  그럼: 'then, in that case',
+  아직: 'yet, still',
+  빨리: 'fast, quickly',
 }
 
 export const GRAMMAR_UNITS: GrammarUnit[] = [
   { n: 1, title: 'Saying what things are', goal: 'Say who or what something is, and that it is not something else.' },
-  { n: 2, title: 'Doing things', goal: 'Say what you do, where, and what there is, in polite everyday Korean.' },
+  { n: 2, title: 'Doing things', goal: 'Say what you do and did, where, with whom, what there is, and what you don\u2019t do.' },
+  { n: 3, title: 'Wants and abilities', goal: 'Say what you want to do, can and can\u2019t do, what is happening now, and ask politely.' },
+  { n: 4, title: 'Connecting ideas', goal: 'Link actions, give reasons and contrasts, talk about plans and suggest doing things together.' },
 ]
 
 /** A drill item with an explicit choice: `answer` is the token text to blank, `wrong` are raw wrong options.
@@ -261,6 +285,31 @@ export const GRAMMAR: GrammarPoint[] = [
       },
     ],
     related: ['ieyo', 'eun-neun'],
+  },
+  {
+    id: 'do', unit: 1, title: 'Also / too: 도', pattern: 'A도',
+    explain: [
+      '도 means "also, too". It attaches to the word it adds: 저도 학생이에요 = "I am a student too."',
+      '도 replaces 는/은, 이/가 and 을/를. Never stack them: 저도, not 저는도. It is the same after a vowel or a consonant.',
+    ],
+    examples: [
+      { s: '저도[jeodo]=저 학생이에요[haksaengieyo]=학생 .', en: 'I am a student too.' },
+      { s: '고양이도[goyangido]=고양이 좋아해요[joahaeyo]=좋아하다 .', en: 'I like cats too.' },
+    ],
+    exercises: [
+      px('저도[jeodo]=저 한국[hanguk] 학생이에요[haksaengieyo]=학생 .', 'I am a Korean student too.', '저도', ['저는도[jeoneundo]=저', '저를[jeoreul]=저']),
+      px('친구도[chingudo]=친구 한국어를[hangugeoreul]=한국어 공부해요[gongbuhaeyo]=공부하다 .', 'My friend studies Korean too.', '친구도', ['친구는도[chinguneundo]=친구', '친구를[chingureul]=친구']),
+      px('저는[jeoneun]=저 커피도[keopido]=커피 마셔요[masyeoyo]=마시다 .', 'I drink coffee too.', '커피도', ['커피를도[keopireuldo]=커피', '커피가[keopiga]=커피']),
+      px('집에[jibe]=집 개도[gaedo]=개 있어요[isseoyo]=있다 .', 'There is also a dog at home.', '개도', ['개가도[gaegado]=개', '개를[gaereul]=개']),
+    ],
+    mistakes: [
+      {
+        wrong: '저는도[jeoneundo]=저 학생이에요[haksaengieyo]=학생 .',
+        right: '저도[jeodo]=저 학생이에요[haksaengieyo]=학생 .',
+        why: '도 takes the place of 는. A word gets one of these markers, not two.',
+      },
+    ],
+    related: ['eun-neun', 'hago'],
   },
   // ---- Unit 2 ----
   {
@@ -397,6 +446,326 @@ export const GRAMMAR: GrammarPoint[] = [
     ],
     related: ['e', 'anieyo'],
   },
+  {
+    id: 'past', unit: 2, title: 'Past: -았어요 / -었어요', pattern: 'verb stem + 았어요/었어요',
+    explain: [
+      'For the past, take the polite present and swap the final 요 for ㅆ어요: 가요 → 갔어요, 먹어요 → 먹었어요, 봐요 → 봤어요, 해요 → 했어요.',
+      'The same vowel rule as -아요/-어요: ㅏ or ㅗ in the last syllable of the stem gives 았어요, anything else gives 었어요. Korean marks the past on the verb even when 어제 (yesterday) is already there.',
+    ],
+    examples: [
+      { s: '어제[eoje] 영화를[yeonghwareul]=영화 봤어요[bwasseoyo]=보다 .', en: 'Yesterday I watched a movie.' },
+      { s: '아침에[achime]=아침 빵을[ppangeul]=빵 먹었어요[meogeosseoyo]=먹다 .', en: 'In the morning I ate bread.' },
+    ],
+    exercises: [
+      px('어제[eoje] 친구를[chingureul]=친구 만났어요[mannasseoyo]=만나다 .', 'Yesterday I met a friend.', '만났어요', ['만나요[mannayo]=만나다', '만나었어요[mannaeosseoyo]=만나다']),
+      px('어제[eoje] 밥을[babeul]=밥 먹었어요[meogeosseoyo]=먹다 .', 'Yesterday I ate a meal.', '먹었어요', ['먹어요[meogeoyo]=먹다', '먹았어요[meogasseoyo]=먹다']),
+      px('어제[eoje] 학교에[hakgyoe]=학교 갔어요[gasseoyo]=가다 .', 'Yesterday I went to school.', '갔어요', ['가요[gayo]=가다', '가었어요[gaeosseoyo]=가다']),
+      px('어제[eoje] 한국어를[hangugeoreul]=한국어 공부했어요[gongbuhaesseoyo]=공부하다 .', 'Yesterday I studied Korean.', '공부했어요', ['공부해요[gongbuhaeyo]=공부하다', '공부하았어요[gongbuhaasseoyo]=공부하다']),
+      px('어제[eoje] 우유를[uyureul]=우유 샀어요[sasseoyo]=사다 .', 'Yesterday I bought milk.', '샀어요', ['사요[sayo]=사다', '사었어요[saeosseoyo]=사다']),
+    ],
+    mistakes: [
+      {
+        wrong: '어제[eoje] 영화를[yeonghwareul]=영화 봐요[bwayo]=보다 .',
+        right: '어제[eoje] 영화를[yeonghwareul]=영화 봤어요[bwasseoyo]=보다 .',
+        why: '어제 does not make the sentence past by itself. The verb has to change too: 봐요 → 봤어요.',
+      },
+    ],
+    related: ['yo-polite', 'geoyeyo'],
+  },
+  {
+    id: 'an', unit: 2, title: 'Not: 안', pattern: '안 + verb',
+    explain: [
+      'Put 안 right before the verb or adjective to say "don’t / doesn’t": 안 가요, 안 먹어요, 안 비싸요.',
+      'For verbs made of a noun + 하다 (공부하다, 운동하다), 안 goes between the two: 공부 안 해요. 안 is a choice ("I don’t"); for "can’t", see 못.',
+    ],
+    examples: [
+      { s: '저는[jeoneun]=저 커피를[keopireul]=커피 안[an] 마셔요[masyeoyo]=마시다 .', en: 'I don’t drink coffee.' },
+      { s: '오늘[oneul] 학교에[hakgyoe]=학교 안[an] 가요[gayo]=가다 .', en: 'I am not going to school today.' },
+    ],
+    exercises: [
+      px('저는[jeoneun]=저 우유를[uyureul]=우유 안[an] 마셔요[masyeoyo]=마시다 .', 'I don’t drink milk.', '안', ['아니요[aniyo]', '없어요[eopseoyo]=없다']),
+      px('오늘[oneul] 학교에[hakgyoe]=학교 안[an] 가요[gayo]=가다 .', 'I am not going to school today.', '안', ['아니요[aniyo]', '없어요[eopseoyo]=없다']),
+      px('친구는[chinguneun]=친구 영화를[yeonghwareul]=영화 안[an] 봐요[bwayo]=보다 .', 'My friend doesn’t watch movies.', '안', ['아니요[aniyo]', '아니에요[anieyo]=아니다']),
+      px('오늘은[oneureun]=오늘 공부[gongbu] 안[an] 해요[haeyo]=하다 .', 'I am not studying today.', '해요', ['공부해요[gongbuhaeyo]=공부하다', '하다[hada]']),
+    ],
+    mistakes: [
+      {
+        wrong: '오늘은[oneureun]=오늘 안[an] 공부해요[gongbuhaeyo]=공부하다 .',
+        right: '오늘은[oneureun]=오늘 공부[gongbu] 안[an] 해요[haeyo]=하다 .',
+        why: 'With noun + 하다 verbs, 안 sits between the noun and 해요. "안 공부해요" is heard in casual talk but is not standard.',
+      },
+    ],
+    focus: ['안'],
+    related: ['mot', 'anieyo'],
+  },
+  {
+    id: 'hago', unit: 2, title: 'And / with: 하고', pattern: 'A하고 B',
+    explain: [
+      '하고 joins two nouns: 빵하고 우유 = "bread and milk". It is the same after a vowel or a consonant.',
+      'It also means "with": 친구하고 = "with a friend". 하고 only joins nouns; to join two actions use the verb ending -고 (unit 4).',
+    ],
+    examples: [
+      { s: '빵하고[ppanghago]=빵 우유를[uyureul]=우유 샀어요[sasseoyo]=사다 .', en: 'I bought bread and milk.' },
+      { s: '친구하고[chinguhago]=친구 영화를[yeonghwareul]=영화 봐요[bwayo]=보다 .', en: 'I watch a movie with a friend.' },
+    ],
+    exercises: [
+      px('빵하고[ppanghago]=빵 우유를[uyureul]=우유 사요[sayo]=사다 .', 'I buy bread and milk.', '빵하고', ['빵고[ppanggo]=빵', '빵를[ppangreul]=빵']),
+      px('엄마하고[eommahago]=엄마 아빠는[appaneun]=아빠 의사예요[uisayeyo]=의사 .', 'Mom and Dad are doctors.', '엄마하고', ['엄마고[eommago]=엄마', '엄마를[eommareul]=엄마']),
+      px('친구하고[chinguhago]=친구 식당에[sikdange]=식당 가요[gayo]=가다 .', 'I go to the restaurant with a friend.', '친구하고', ['친구고[chingugo]=친구', '친구를[chingureul]=친구']),
+      px('가방에[gabange]=가방 책하고[chaekago]=책 전화가[jeonhwaga]=전화 있어요[isseoyo]=있다 .', 'There is a book and a phone in the bag.', '책하고', ['책고[chaekgo]=책', '책을[chaegeul]=책']),
+    ],
+    related: ['go', 'do'],
+  },
+  // ---- Unit 3 ----
+  {
+    id: 'go-sipeoyo', unit: 3, title: 'Want to: -고 싶어요', pattern: 'verb stem + 고 싶어요',
+    explain: [
+      'Drop 다 and add 고 싶어요: 가다 → 가고 싶어요 = "I want to go". There is no vowel rule; every verb works the same way.',
+      'Ask with rising intonation: 뭐 먹고 싶어요? = "What do you want to eat?"',
+    ],
+    examples: [
+      { s: '한국에[hanguge]=한국 가고[gago]=가다 싶어요[sipeoyo]=싶다 .', en: 'I want to go to Korea.' },
+      { s: '오늘[oneul] 뭐[mwo] 먹고[meokgo]=먹다 싶어요[sipeoyo]=싶다 ?', en: 'What do you want to eat today?' },
+    ],
+    exercises: [
+      px('한국에[hanguge]=한국 가고[gago]=가다 싶어요[sipeoyo]=싶다 .', 'I want to go to Korea.', '가고', ['가요[gayo]=가다', '가다[gada]']),
+      px('커피를[keopireul]=커피 마시고[masigo]=마시다 싶어요[sipeoyo]=싶다 .', 'I want to drink coffee.', '마시고', ['마셔요[masyeoyo]=마시다', '마시다[masida]']),
+      px('저는[jeoneun]=저 영화를[yeonghwareul]=영화 보고[bogo]=보다 싶어요[sipeoyo]=싶다 .', 'I want to watch a movie.', '보고', ['봐요[bwayo]=보다', '보다[boda]']),
+      px('한국어를[hangugeoreul]=한국어 배우고[baeugo]=배우다 싶어요[sipeoyo]=싶다 .', 'I want to learn Korean.', '배우고', ['배워요[baewoyo]=배우다', '배우다[baeuda]']),
+    ],
+    mistakes: [
+      {
+        wrong: '한국에[hanguge]=한국 가요[gayo]=가다 싶어요[sipeoyo]=싶다 .',
+        right: '한국에[hanguge]=한국 가고[gago]=가다 싶어요[sipeoyo]=싶다 .',
+        why: '싶어요 hangs on the bare stem + 고, not on a finished verb like 가요.',
+      },
+    ],
+    focus: ['싶어요'],
+    related: ['go-isseoyo', 'su-isseoyo'],
+  },
+  {
+    id: 'su-isseoyo', unit: 3, title: 'Can: -(으)ㄹ 수 있어요 / 없어요', pattern: 'stem + ㄹ/을 수 있어요',
+    explain: [
+      'After a vowel stem, ㄹ joins the last syllable: 가다 → 갈 수 있어요 = "I can go". After a consonant stem add 을: 먹다 → 먹을 수 있어요.',
+      'Swap 있어요 for 없어요 to say "cannot": 갈 수 없어요. Stems that already end in ㄹ just add 수: 살다 → 살 수 있어요.',
+    ],
+    examples: [
+      { s: '저는[jeoneun]=저 한국어를[hangugeoreul]=한국어 읽을[ilgeul]=읽다 수[su] 있어요[isseoyo]=있다 .', en: 'I can read Korean.' },
+      { s: '내일[naeil] 갈[gal]=가다 수[su] 없어요[eopseoyo]=없다 .', en: 'I can’t go tomorrow.' },
+    ],
+    exercises: [
+      px('내일[naeil] 만날[mannal]=만나다 수[su] 있어요[isseoyo]=있다 ?', 'Can we meet tomorrow?', '만날', ['만나을[mannaeul]=만나다', '만나고[mannago]=만나다']),
+      px('저는[jeoneun]=저 김치를[gimchireul]=김치 먹을[meogeul]=먹다 수[su] 있어요[isseoyo]=있다 .', 'I can eat kimchi.', '먹을', ['먹[meok]=먹다', '먹고[meokgo]=먹다']),
+      px('저는[jeoneun]=저 영어를[yeongeoreul]=영어 읽을[ilgeul]=읽다 수[su] 있어요[isseoyo]=있다 .', 'I can read English.', '읽을', ['읽[ik]=읽다', '읽고[ilkko]=읽다']),
+      px('내일[naeil] 갈[gal]=가다 수[su] 없어요[eopseoyo]=없다 .', 'I can’t go tomorrow.', '없어요', ['아니에요[anieyo]=아니다', '있어요[isseoyo]=있다']),
+    ],
+    mistakes: [
+      {
+        wrong: '내일[naeil] 가을[gaeul]=가다 수[su] 있어요[isseoyo]=있다 ?',
+        right: '내일[naeil] 갈[gal]=가다 수[su] 있어요[isseoyo]=있다 ?',
+        why: '가 ends in a vowel, so ㄹ joins it: 갈. 을 is only for consonant stems (먹을). (가을 is a real word: "autumn".)',
+      },
+    ],
+    focus: ['수'],
+    related: ['mot', 'geoyeyo'],
+  },
+  {
+    id: 'mot', unit: 3, title: 'Can’t: 못', pattern: '못 + verb',
+    explain: [
+      '못 before a verb means "can’t" (you are unable), while 안 means "don’t" (you choose not to). 못 가요 = "I can’t go"; 안 가요 = "I’m not going".',
+      'It sits where 안 sits, including 공부 못 해요. Before ㄴ or ㅁ it is said [몬]: 못 먹어요 sounds like [몬 머거요].',
+    ],
+    examples: [
+      { s: '오늘[oneul] 학교에[hakgyoe]=학교 못[mot] 가요[gayo]=가다 .', en: 'I can’t go to school today.' },
+      { s: '저는[jeoneun]=저 김치를[gimchireul]=김치 못[mot] 먹어요[meogeoyo]=먹다 .', en: 'I can’t eat kimchi.' },
+    ],
+    exercises: [
+      px('오늘[oneul] 학교에[hakgyoe]=학교 못[mot] 가요[gayo]=가다 .', 'I can’t go to school today.', '못', ['안[an]', '없어요[eopseoyo]=없다']),
+      px('저는[jeoneun]=저 영어를[yeongeoreul]=영어 못[mot] 읽어요[ilgeoyo]=읽다 .', 'I can’t read English.', '못', ['안[an]', '아니요[aniyo]']),
+      px('내일[naeil] 친구를[chingureul]=친구 못[mot] 만나요[mannayo]=만나다 .', 'I can’t meet my friend tomorrow.', '못', ['안[an]', '아니에요[anieyo]=아니다']),
+      px('저는[jeoneun]=저 커피를[keopireul]=커피 안[an] 마셔요[masyeoyo]=마시다 .', 'I don’t drink coffee (by choice).', '안', ['못[mot]', '없어요[eopseoyo]=없다']),
+    ],
+    mistakes: [
+      {
+        wrong: '오늘은[oneureun]=오늘 못[mot] 공부해요[gongbuhaeyo]=공부하다 .',
+        right: '오늘은[oneureun]=오늘 공부[gongbu] 못[mot] 해요[haeyo]=하다 .',
+        why: 'Like 안, 못 goes between the noun and 해요 in noun + 하다 verbs.',
+      },
+    ],
+    focus: ['못'],
+    related: ['an', 'su-isseoyo'],
+  },
+  {
+    id: 'go-isseoyo', unit: 3, title: 'Doing now: -고 있어요', pattern: 'verb stem + 고 있어요',
+    explain: [
+      'Drop 다 and add 고 있어요 for something in progress: 먹다 → 먹고 있어요 = "I am eating".',
+      'The plain present (먹어요) can also mean "now"; -고 있어요 stresses that it is going on at this moment or these days.',
+    ],
+    examples: [
+      { s: '지금[jigeum] 밥을[babeul]=밥 먹고[meokgo]=먹다 있어요[isseoyo]=있다 .', en: 'I am eating now.' },
+      { s: '친구는[chinguneun]=친구 지금[jigeum] 자고[jago]=자다 있어요[isseoyo]=있다 .', en: 'My friend is sleeping now.' },
+    ],
+    exercises: [
+      px('지금[jigeum] 책을[chaegeul]=책 읽고[ilkko]=읽다 있어요[isseoyo]=있다 .', 'I am reading a book now.', '읽고', ['읽어[ilgeo]=읽다', '읽다[ikda]']),
+      px('지금[jigeum] 음악을[eumageul]=음악 듣고[deutgo]=듣다 있어요[isseoyo]=있다 .', 'I am listening to music now.', '듣고', ['들어[deureo]=듣다', '듣다[deutda]']),
+      px('동생은[dongsaengeun]=동생 지금[jigeum] 공부하고[gongbuhago]=공부하다 있어요[isseoyo]=있다 .', 'My younger sibling is studying now.', '공부하고', ['공부해[gongbuhae]=공부하다', '공부하다[gongbuhada]']),
+      px('엄마는[eommaneun]=엄마 지금[jigeum] 일하고[ilhago]=일하다 있어요[isseoyo]=있다 .', 'Mom is working now.', '일하고', ['일해[ilhae]=일하다', '일하다[ilhada]']),
+    ],
+    related: ['go-sipeoyo', 'go'],
+  },
+  {
+    id: 'seyo', unit: 3, title: 'Please: -(으)세요 · 주세요', pattern: 'stem + 세요/으세요 · noun 주세요',
+    explain: [
+      'To ask someone politely to do something, add 세요 to a vowel stem (가다 → 가세요, 쓰다 → 쓰세요) or 으세요 to a consonant stem (읽다 → 읽으세요, 앉다 → 앉으세요).',
+      'To ask for a thing, say the noun + 주세요 ("please give"): 물 주세요 = "Water, please." 커피 하나 주세요 = "One coffee, please."',
+    ],
+    examples: [
+      { s: '여기[yeogi] 앉으세요[anjeuseyo]=앉다 .', en: 'Please sit here.' },
+      { s: '물[mul] 주세요[juseyo]=주다 .', en: 'Water, please.' },
+    ],
+    exercises: [
+      px('여기[yeogi] 이름을[ireumeul]=이름 쓰세요[sseuseyo]=쓰다 .', 'Please write your name here.', '쓰세요', ['쓰으세요[sseueuseyo]=쓰다', '쓰다[sseuda]']),
+      px('책을[chaegeul]=책 많이[mani] 읽으세요[ilgeuseyo]=읽다 .', 'Please read a lot of books.', '읽으세요', ['읽세요[ikseyo]=읽다', '읽다[ikda]']),
+      px('커피[keopi] 하나[hana] 주세요[juseyo]=주다 .', 'One coffee, please.', '주세요', ['주으세요[jueuseyo]=주다', '주다[juda]']),
+      px('내일[naeil] 학교에[hakgyoe]=학교 오세요[oseyo]=오다 .', 'Please come to school tomorrow.', '오세요', ['오으세요[oeuseyo]=오다', '오다[oda]']),
+    ],
+    mistakes: [
+      {
+        wrong: '책을[chaegeul]=책 읽세요[ikseyo]=읽다 .',
+        right: '책을[chaegeul]=책 읽으세요[ilgeuseyo]=읽다 .',
+        why: '읽 ends in a consonant, so it takes 으세요. Plain 세요 is for vowel stems: 가세요, 쓰세요.',
+      },
+    ],
+    related: ['lkkayo', 'yo-polite'],
+  },
+  // ---- Unit 4 ----
+  {
+    id: 'go', unit: 4, title: 'And then: -고', pattern: 'stem + 고, next clause',
+    explain: [
+      'To join two actions or descriptions, drop 다 from the first verb and add 고: 밥을 먹고 학교에 가요 = "I eat and go to school." 싸고 맛있어요 = "cheap and tasty".',
+      'Only the last verb shows tense and politeness: 밥을 먹고 학교에 갔어요 = "I ate and went to school."',
+    ],
+    examples: [
+      { s: '밥을[babeul]=밥 먹고[meokgo]=먹다 학교에[hakgyoe]=학교 가요[gayo]=가다 .', en: 'I eat and then go to school.' },
+      { s: '여기는[yeogineun]=여기 싸고[ssago]=싸다 맛있어요[masisseoyo]=맛있다 .', en: 'This place is cheap and tasty.' },
+    ],
+    exercises: [
+      px('커피를[keopireul]=커피 마시고[masigo]=마시다 책을[chaegeul]=책 읽어요[ilgeoyo]=읽다 .', 'I drink coffee and read a book.', '마시고', ['마셔요[masyeoyo]=마시다', '마시하고[masihago]=마시다']),
+      px('친구를[chingureul]=친구 만나고[mannago]=만나다 영화를[yeonghwareul]=영화 봤어요[bwasseoyo]=보다 .', 'I met a friend and watched a movie.', '만나고', ['만났어요[mannasseoyo]=만나다', '만나하고[mannahago]=만나다']),
+      px('가방이[gabangi]=가방 크고[keugo]=크다 예뻐요[yeppeoyo]=예쁘다 .', 'The bag is big and pretty.', '크고', ['커요[keoyo]=크다', '크하고[keuhago]=크다']),
+      px('아침에[achime]=아침 운동하고[undonghago]=운동하다 학교에[hakgyoe]=학교 가요[gayo]=가다 .', 'In the morning I exercise and go to school.', '운동하고', ['운동해요[undonghaeyo]=운동하다', '운동했어요[undonghaesseoyo]=운동하다']),
+    ],
+    mistakes: [
+      {
+        wrong: '밥을[babeul]=밥 먹하고[meokago]=먹다 학교에[hakgyoe]=학교 가요[gayo]=가다 .',
+        right: '밥을[babeul]=밥 먹고[meokgo]=먹다 학교에[hakgyoe]=학교 가요[gayo]=가다 .',
+        why: '하고 joins nouns (빵하고 우유). A verb takes 고 straight on its stem: 먹고.',
+      },
+    ],
+    related: ['hago', 'jiman'],
+  },
+  {
+    id: 'jiman', unit: 4, title: 'But: -지만', pattern: 'stem + 지만',
+    explain: [
+      'Drop 다 and add 지만 = "but": 비싸지만 맛있어요 = "It is expensive but tasty."',
+      'For the past, add 지만 to the past stem: 바빴지만 = "I was busy, but". At the start of a sentence, "But…" is 하지만.',
+    ],
+    examples: [
+      { s: '김치는[gimchineun]=김치 맵지만[maepjiman]=맵다 맛있어요[masisseoyo]=맛있다 .', en: 'Kimchi is spicy but tasty.' },
+      { s: '한국어는[hangugeoneun]=한국어 어렵지만[eoryeopjiman]=어렵다 재미있어요[jaemiisseoyo]=재미있다 .', en: 'Korean is hard but fun.' },
+    ],
+    exercises: [
+      px('커피는[keopineun]=커피 비싸지만[bissajiman]=비싸다 맛있어요[masisseoyo]=맛있다 .', 'The coffee is expensive but tasty.', '비싸지만', ['비싸고[bissago]=비싸다', '비싸요[bissayo]=비싸다']),
+      px('한국어는[hangugeoneun]=한국어 어렵지만[eoryeopjiman]=어렵다 재미있어요[jaemiisseoyo]=재미있다 .', 'Korean is hard but fun.', '어렵지만', ['어렵고[eoryeopgo]=어렵다', '어려워요[eoryeowoyo]=어렵다']),
+      px('가방은[gabangeun]=가방 작지만[jakjiman]=작다 예뻐요[yeppeoyo]=예쁘다 .', 'The bag is small but pretty.', '작지만', ['작고[jakgo]=작다', '작아요[jagayo]=작다']),
+      px('어제[eoje] 바빴지만[bappatjiman]=바쁘다 운동했어요[undonghaesseoyo]=운동하다 .', 'I was busy yesterday, but I exercised.', '바빴지만', ['바쁘지만[bappeujiman]=바쁘다', '바빴고[bappatgo]=바쁘다']),
+    ],
+    mistakes: [
+      {
+        wrong: '커피는[keopineun]=커피 비싸요지만[bissayojiman]=비싸다 맛있어요[masisseoyo]=맛있다 .',
+        right: '커피는[keopineun]=커피 비싸지만[bissajiman]=비싸다 맛있어요[masisseoyo]=맛있다 .',
+        why: '지만 attaches to the bare stem (비싸-), not to the polite 요 form.',
+      },
+    ],
+    related: ['go', 'aseo'],
+  },
+  {
+    id: 'aseo', unit: 4, title: 'Because / so: -아서 / -어서', pattern: 'stem + 아서/어서',
+    explain: [
+      'The first clause gives the reason: 피곤해서 쉬어요 = "I am tired, so I rest." Make it from the polite form by swapping 요 for 서: 바빠요 → 바빠서, 먹어요 → 먹어서, 피곤해요 → 피곤해서.',
+      'Stems ending in ㅂ like 춥다 and 덥다 change: 추워요 → 추워서, 더워요 → 더워서.',
+      'Never put the past before 서: 어제 바빠서 못 갔어요, not 바빴어서. The last verb carries the tense.',
+    ],
+    examples: [
+      { s: '오늘은[oneureun]=오늘 피곤해서[pigonhaeseo]=피곤하다 집에서[jibeseo]=집 쉬어요[swieoyo]=쉬다 .', en: 'I am tired today, so I rest at home.' },
+      { s: '어제[eoje] 바빠서[bappaseo]=바쁘다 못[mot] 갔어요[gasseoyo]=가다 .', en: 'I was busy yesterday, so I couldn’t go.' },
+    ],
+    exercises: [
+      px('오늘은[oneureun]=오늘 피곤해서[pigonhaeseo]=피곤하다 집에서[jibeseo]=집 쉬어요[swieoyo]=쉬다 .', 'I am tired today, so I rest at home.', '피곤해서', ['피곤하서[pigonhaseo]=피곤하다', '피곤했어서[pigonhaesseoseo]=피곤하다']),
+      px('어제[eoje] 바빠서[bappaseo]=바쁘다 못[mot] 갔어요[gasseoyo]=가다 .', 'I was busy yesterday, so I couldn’t go.', '바빠서', ['바쁘어서[bappeueoseo]=바쁘다', '바빴어서[bappasseoseo]=바쁘다']),
+      px('날씨가[nalssiga]=날씨 추워서[chuwoseo]=춥다 집에[jibe]=집 있어요[isseoyo]=있다 .', 'It is cold, so I am staying home.', '추워서', ['춥어서[chubeoseo]=춥다', '춥고[chupgo]=춥다']),
+      px('김치가[gimchiga]=김치 맛있어서[masisseoseo]=맛있다 많이[mani] 먹었어요[meogeosseoyo]=먹다 .', 'The kimchi was tasty, so I ate a lot.', '맛있어서', ['맛있아서[masissaseo]=맛있다', '맛있었어서[masisseosseoseo]=맛있다']),
+    ],
+    mistakes: [
+      {
+        wrong: '어제[eoje] 바빴어서[bappasseoseo]=바쁘다 못[mot] 갔어요[gasseoyo]=가다 .',
+        right: '어제[eoje] 바빠서[bappaseo]=바쁘다 못[mot] 갔어요[gasseoyo]=가다 .',
+        why: '-아서/-어서 never takes the past. 갔어요 at the end already says it was yesterday.',
+      },
+    ],
+    related: ['jiman', 'past'],
+  },
+  {
+    id: 'geoyeyo', unit: 4, title: 'Will: -(으)ㄹ 거예요', pattern: 'stem + ㄹ/을 거예요',
+    explain: [
+      'For plans and predictions: vowel stem + ㄹ 거예요 (가다 → 갈 거예요, 하다 → 할 거예요), consonant stem + 을 거예요 (먹다 → 먹을 거예요).',
+      'Same ㄹ/을 rule as -(으)ㄹ 수 있어요. In speech 거예요 sounds like [꺼예요].',
+    ],
+    examples: [
+      { s: '내일[naeil] 친구를[chingureul]=친구 만날[mannal]=만나다 거예요[geoyeyo]=거 .', en: 'Tomorrow I will meet a friend.' },
+      { s: '주말에[jumare]=주말 뭐[mwo] 할[hal]=하다 거예요[geoyeyo]=거 ?', en: 'What will you do on the weekend?' },
+    ],
+    exercises: [
+      px('내일[naeil] 영화를[yeonghwareul]=영화 볼[bol]=보다 거예요[geoyeyo]=거 .', 'Tomorrow I will watch a movie.', '볼', ['보을[boeul]=보다', '봐[bwa]=보다']),
+      px('주말에[jumare]=주말 한국어를[hangugeoreul]=한국어 공부할[gongbuhal]=공부하다 거예요[geoyeyo]=거 .', 'I will study Korean on the weekend.', '공부할', ['공부하을[gongbuhaeul]=공부하다', '공부해[gongbuhae]=공부하다']),
+      px('내일[naeil] 김치를[gimchireul]=김치 먹을[meogeul]=먹다 거예요[geoyeyo]=거 .', 'Tomorrow I will eat kimchi.', '먹을', ['먹[meok]=먹다', '먹고[meokgo]=먹다']),
+      px('내일[naeil] 학교에[hakgyoe]=학교 안[an] 갈[gal]=가다 거예요[geoyeyo]=거 .', 'I won’t go to school tomorrow.', '갈', ['가을[gaeul]=가다', '가[ga]=가다']),
+    ],
+    mistakes: [
+      {
+        wrong: '어제[eoje] 영화를[yeonghwareul]=영화 볼[bol]=보다 거예요[geoyeyo]=거 .',
+        right: '어제[eoje] 영화를[yeonghwareul]=영화 봤어요[bwasseoyo]=보다 .',
+        why: '거예요 points to the future. For something that already happened, use the past: 봤어요.',
+      },
+    ],
+    focus: ['거예요'],
+    related: ['past', 'su-isseoyo'],
+  },
+  {
+    id: 'lkkayo', unit: 4, title: 'Shall we?: -(으)ㄹ까요?', pattern: 'stem + ㄹ까요/을까요?',
+    explain: [
+      'Suggest doing something together: vowel stem + ㄹ까요? (갈까요? = "Shall we go?"), consonant stem + 을까요? (먹을까요?). It often comes with 같이 (together).',
+      'Say yes with 네, 좋아요! ("Yes, sounds good!")',
+    ],
+    examples: [
+      { s: '같이[gachi] 영화를[yeonghwareul]=영화 볼까요[bolkkayo]=보다 ?', en: 'Shall we watch a movie together?' },
+      { s: '네[ne] , 좋아요[joayo]=좋다 !', en: 'Yes, sounds good!' },
+    ],
+    exercises: [
+      px('같이[gachi] 커피를[keopireul]=커피 마실까요[masilkkayo]=마시다 ?', 'Shall we drink coffee together?', '마실까요', ['마시을까요[masieulkkayo]=마시다', '마시고[masigo]=마시다']),
+      px('내일[naeil] 같이[gachi] 공원에[gongwone]=공원 갈까요[galkkayo]=가다 ?', 'Shall we go to the park together tomorrow?', '갈까요', ['가을까요[gaeulkkayo]=가다', '가고[gago]=가다']),
+      px('식당에서[sikdangeseo]=식당 같이[gachi] 밥을[babeul]=밥 먹을까요[meogeulkkayo]=먹다 ?', 'Shall we eat together at the restaurant?', '먹을까요', ['먹까요[meokkkayo]=먹다', '먹고[meokgo]=먹다']),
+      px('같이[gachi] 한국어를[hangugeoreul]=한국어 공부할까요[gongbuhalkkayo]=공부하다 ?', 'Shall we study Korean together?', '공부할까요', ['공부하을까요[gongbuhaeulkkayo]=공부하다', '공부하고[gongbuhago]=공부하다']),
+    ],
+    mistakes: [
+      {
+        wrong: '같이[gachi] 공원에[gongwone]=공원 가을까요[gaeulkkayo]=가다 ?',
+        right: '같이[gachi] 공원에[gongwone]=공원 갈까요[galkkayo]=가다 ?',
+        why: '가 ends in a vowel, so ㄹ joins the syllable: 갈까요. 을까요 follows consonant stems (먹을까요).',
+      },
+    ],
+    related: ['seyo', 'geoyeyo'],
+  },
 ]
 
 export const READINGS: Reading[] = [
@@ -429,6 +798,43 @@ export const READINGS: Reading[] = [
       { who: 'A', s: '여기[yeogi] 커피가[keopiga]=커피 맛있어요[masisseoyo]=맛있다 ?', en: 'Is the coffee tasty here?' },
       { who: 'B', s: '네[ne] , 아주[aju] 맛있어요[masisseoyo]=맛있다 .', en: 'Yes, it is very tasty.' },
       { who: 'A', s: '감사합니다[gamsahamnida] .', en: 'Thank you.' },
+    ],
+  },
+  {
+    id: 'jumal', title: '주말 · My weekend', level: 'beginner',
+    lines: [
+      { s: '주말에[jumare]=주말 친구를[chingureul]=친구 만났어요[mannasseoyo]=만나다 .', en: 'On the weekend I met a friend.' },
+      { s: '같이[gachi] 공원에[gongwone]=공원 갔어요[gasseoyo]=가다 .', en: 'We went to the park together.' },
+      { s: '날씨가[nalssiga]=날씨 아주[aju] 좋았어요[joasseoyo]=좋다 .', en: 'The weather was very nice.' },
+      { s: '공원에서[gongwoneseo]=공원 커피를[keopireul]=커피 마시고[masigo]=마시다 음악을[eumageul]=음악 들었어요[deureosseoyo]=듣다 .', en: 'At the park we drank coffee and listened to music.' },
+      { s: '그리고[geurigo] 식당에서[sikdangeseo]=식당 김치를[gimchireul]=김치 먹었어요[meogeosseoyo]=먹다 .', en: 'Then we ate kimchi at a restaurant.' },
+      { s: '김치는[gimchineun]=김치 맵지만[maepjiman]=맵다 맛있었어요[masisseosseoyo]=맛있다 .', en: 'The kimchi was spicy but tasty.' },
+      { s: '정말[jeongmal] 재미있었어요[jaemiisseosseoyo]=재미있다 .', en: 'It was really fun.' },
+    ],
+  },
+  {
+    id: 'yaksok', title: '약속 · Making plans', level: 'beginner',
+    lines: [
+      { who: 'A', s: '내일[naeil] 시간이[sigani]=시간 있어요[isseoyo]=있다 ?', en: 'Do you have time tomorrow?' },
+      { who: 'B', s: '네[ne] , 있어요[isseoyo]=있다 .', en: 'Yes, I do.' },
+      { who: 'A', s: '같이[gachi] 영화를[yeonghwareul]=영화 볼까요[bolkkayo]=보다 ?', en: 'Shall we watch a movie together?' },
+      { who: 'B', s: '좋아요[joayo]=좋다 ! 저도[jeodo]=저 영화를[yeonghwareul]=영화 보고[bogo]=보다 싶어요[sipeoyo]=싶다 .', en: 'Great! I want to see a movie too.' },
+      { who: 'A', s: '영화를[yeonghwareul]=영화 보고[bogo]=보다 같이[gachi] 밥을[babeul]=밥 먹을까요[meogeulkkayo]=먹다 ?', en: 'Shall we see the movie and then eat together?' },
+      { who: 'B', s: '네[ne] , 좋아요[joayo]=좋다 .', en: 'Yes, sounds good.' },
+      { who: 'A', s: '그럼[geureom] 내일[naeil] 역에서[yeogeseo]=역 만나요[mannayo]=만나다 .', en: 'Then let\u2019s meet at the station tomorrow.' },
+    ],
+  },
+  {
+    id: 'hangugeo', title: '한국어 공부 · Learning Korean', level: 'beginner',
+    lines: [
+      { s: '저는[jeoneun]=저 한국어를[hangugeoreul]=한국어 배우고[baeugo]=배우다 있어요[isseoyo]=있다 .', en: 'I am learning Korean.' },
+      { s: '한국어는[hangugeoneun]=한국어 어렵지만[eoryeopjiman]=어렵다 재미있어요[jaemiisseoyo]=재미있다 .', en: 'Korean is hard but fun.' },
+      { s: '한글은[hangeureun]=한글 쉬워요[swiwoyo]=쉽다 .', en: 'Hangul is easy.' },
+      { s: '지금[jigeum] 한국어[hangugeo] 책을[chaegeul]=책 읽을[ilgeul]=읽다 수[su] 있어요[isseoyo]=있다 .', en: 'Now I can read Korean books.' },
+      { s: '저는[jeoneun]=저 영화를[yeonghwareul]=영화 좋아해서[joahaeseo]=좋아하다 한국[hanguk] 영화를[yeonghwareul]=영화 많이[mani] 봐요[bwayo]=보다 .', en: 'I like movies, so I watch a lot of Korean movies.' },
+      { s: '하지만[hajiman] 아직[ajik] 빨리[ppalli] 못[mot] 말해요[malhaeyo]=말하다 .', en: 'But I can\u2019t speak fast yet.' },
+      { s: '내일도[naeildo]=내일 공부할[gongbuhal]=공부하다 거예요[geoyeyo]=거 .', en: 'I will study tomorrow too.' },
+      { s: '한국에[hanguge]=한국 꼭[kkok] 가고[gago]=가다 싶어요[sipeoyo]=싶다 .', en: 'I really want to go to Korea.' },
     ],
   },
 ]

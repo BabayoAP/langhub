@@ -66,6 +66,9 @@ Vocabulary +62 words in zh and +66 in ja (family, colors, numbers 4-9, body, adj
 
 Korean +50 words (family, colors, native numbers 4-10, body, places, adjectives, verbs), bringing ko to 135. Same caveat (D3).
 
+### Korean content pass (2026-12-08, branch `ko-content`)
+Korean grammar 8 → 22 points in 4 units, to match zh/ja: 도 (unit 1); past -았/었어요, 안, 하고 (unit 2); new unit 3 "Wants and abilities" (-고 싶어요, -(으)ㄹ 수 있어요, 못, -고 있어요, -(으)세요/주세요); new unit 4 "Connecting ideas" (-고, -지만, -아서/어서, -(으)ㄹ 거예요, -(으)ㄹ까요?). Each has ≥4 drills and a common-mistake card. +15 words, 3 new stories (주말, 약속, 한국어 공부), so ko has 6. Recorded audio re-rendered for the new lines. Claude-written, unchecked by a native speaker (see D3).
+
 ### Nice-to-have
 - Handwriting input check for characters (draw and get graded), beyond the stroke-order quiz
 - Listening-only mode / shadowing with mic recording: listening built as F9; **shadowing built 2026-12-08 by /away** (Practice → Shadowing: hear a line, record yourself, play both back, self-rate; recordings stay in memory, never saved; no automatic scoring). **Pitch overlay added 2026-12-08** (branch `shadow-pitch`): after recording, your pitch line is drawn over the recorded voice's (YIN pitch tracking in the browser, centred on each speaker's middle, stretched to the same length). No score: on real clips a whole-sentence distance couldn't tell the same sentence in another voice from a different sentence. Needs a recorded clip for the line (not Traditional zh / pasted text).

@@ -170,6 +170,20 @@ export const VOCAB: VocabItem[] = [
   { w: '今年[ことし]', m: 'this year' },
   { w: '来週[らいしゅう]', m: 'next week' },
   { w: '月曜日[げつようび]', m: 'Monday' },
+  { w: '日曜日[にちようび]', m: 'Sunday' },
+  { w: '家族[かぞく]', m: 'family', ex: '私[わたし] の 家族[かぞく] は 四人[よにん] です 。', exEn: 'There are four people in my family.' },
+  { w: 'ケーキ', m: 'cake' },
+  { w: '大丈夫[だいじょうぶ]', m: "OK, all right; (I'm) fine, no thanks" },
+  { w: '漢字[かんじ]', m: 'kanji (Chinese characters)' },
+  { w: '単語[たんご]', m: 'word, vocabulary item' },
+  { w: '覚[おぼ]える', m: 'to memorize, remember', pos: 'verb' },
+  { w: '来年[らいねん]', m: 'next year' },
+  { w: '先週[せんしゅう]', m: 'last week' },
+  { w: '東京[とうきょう]', m: 'Tokyo' },
+  { w: 'お寺[てら]', m: 'temple (Buddhist)' },
+  { w: '昼[ひる]', m: 'noon, daytime' },
+  { w: 'ホテル', m: 'hotel' },
+  { w: '休[やす]む', m: 'to rest; to take a day off', pos: 'verb' },
 ]
 
 export const GLOSSARY: Record<string, string> = {
@@ -183,6 +197,9 @@ export const GLOSSARY: Record<string, string> = {
   アキ: 'Aki (a name)', 六時: "six o'clock", 二つ目: 'the second (one)', 五分: 'five minutes', ぐらい: 'about, around',
   その: 'that (before a noun, near you)', あの: 'that (before a noun, over there)', 田中さん: 'Mr./Ms. Tanaka',
   じゃありません: 'is not (polite)', ません: 'not (verb ending)', な: 'links a な-adjective to a noun', から: 'because, so (after the reason)', 九時: "nine o'clock", 大好き: 'love, really like (な-adjective)',
+  四人: 'four people', ポチ: 'Pochi (a dog’s name)', いらっしゃいませ: 'welcome (said by shop staff)', 一つ: 'one (thing)',
+  いかが: 'how about (polite)', 五百円: '500 yen', じゃあ: 'well then', 何時: 'what time', 十時: "ten o'clock",
+  どう: 'how', ひらがな: 'hiragana', よく: 'often; well', また: 'again',
 }
 
 export const GRAMMAR_UNITS: GrammarUnit[] = [
@@ -646,6 +663,28 @@ export const READINGS: Reading[] = [
     ],
   },
   {
+    id: 'kazoku', title: '私の家族 · My family', level: 'beginner',
+    lines: [
+      { s: '私[わたし] の 家族[かぞく] は 四人[よにん] です 。', en: 'There are four people in my family.' },
+      { s: '父[ちち] は 医者[いしゃ] です 。', en: 'My father is a doctor.' },
+      { s: '母[はは] は 先生[せんせい] です 。', en: 'My mother is a teacher.' },
+      { s: '妹[いもうと] も 学生[がくせい] です 。', en: 'My younger sister is a student too.' },
+      { s: '家[いえ] に 犬[いぬ] が います=いる 。', en: 'We have a dog at home.' },
+      { s: '犬[いぬ] の 名前[なまえ] は ポチ です 。', en: "The dog's name is Pochi." },
+    ],
+  },
+  {
+    id: 'ame', title: '雨の日 · A rainy day', level: 'beginner',
+    lines: [
+      { s: '今日[きょう] は 雨[あめ] が 降[ふ]って=降る います=いる 。', en: "It's raining today." },
+      { s: '寒[さむ]い です 。', en: "It's cold." },
+      { s: '雨[あめ] です から 、 家[いえ] に います=いる 。', en: "It's raining, so I'm staying home." },
+      { s: '部屋[へや] で 本[ほん] を 読[よ]みます=読む 。', en: 'I read a book in my room.' },
+      { s: '弟[おとうと] は テレビ を 見[み]て=見る います=いる 。', en: 'My little brother is watching TV.' },
+      { s: '夜[よる] は 母[はは] と 一緒[いっしょ]に ご飯[はん] を 作[つく]りました=作る 。', en: 'In the evening I made dinner with my mother.' },
+    ],
+  },
+  {
     id: 'shuumatsu', title: '週末 · The weekend', level: 'elementary',
     lines: [
       { s: '昨日[きのう] は 土曜日[どようび] でした 。', en: 'Yesterday was Saturday.' },
@@ -657,6 +696,28 @@ export const READINGS: Reading[] = [
     ],
   },
   {
+    id: 'kafe', title: 'カフェで · At the café', level: 'elementary',
+    lines: [
+      { who: 'A', s: 'いらっしゃいませ 。', en: 'Welcome!' },
+      { who: 'B', s: 'コーヒー を 一[ひと]つ ください 。', en: 'One coffee, please.' },
+      { who: 'A', s: 'ケーキ も いかが です か 。', en: 'Would you like some cake too?' },
+      { who: 'B', s: 'いいえ 、 大丈夫[だいじょうぶ] です 。', en: "No, I'm fine, thanks." },
+      { who: 'A', s: '五百円[ごひゃくえん] です 。', en: "That's 500 yen." },
+      { who: 'B', s: 'はい 。 ありがとうございます 。', en: 'Here you are. Thank you.' },
+    ],
+  },
+  {
+    id: 'yakusoku', title: '日曜日の約束 · Sunday plans', level: 'elementary',
+    lines: [
+      { who: 'A', s: '日曜日[にちようび] に 一緒[いっしょ]に 映画[えいが] を 見[み]ません=見る か 。', en: 'Would you like to see a movie together on Sunday?' },
+      { who: 'B', s: 'いい です ね 。 何[なに] を 見[み]たい=見る です か 。', en: 'Sounds good. What do you want to see?' },
+      { who: 'A', s: '日本[にほん] の 映画[えいが] が 見[み]たい=見る です 。', en: 'I want to see a Japanese movie.' },
+      { who: 'B', s: 'じゃあ 、 駅[えき] で 会[あ]いましょう=会う 。', en: "Then let's meet at the station." },
+      { who: 'A', s: '何時[なんじ] に 会[あ]いましょう=会う か 。', en: 'What time shall we meet?' },
+      { who: 'B', s: '十時[じゅうじ] は どう です か 。', en: 'How about ten?' },
+    ],
+  },
+  {
     id: 'eki', title: '駅で · Asking the way', level: 'intermediate',
     lines: [
       { who: 'A', s: 'すみません 、 駅[えき] は どこ です か 。', en: 'Excuse me, where is the station?' },
@@ -665,6 +726,29 @@ export const READINGS: Reading[] = [
       { who: 'B', s: '歩[ある]いて=歩く 五分[ごふん] ぐらい です よ 。', en: "It's about five minutes on foot." },
       { who: 'A', s: 'ありがとうございます 。', en: 'Thank you very much.' },
       { who: 'B', s: 'いいえ 、 どういたしまして 。', en: "Not at all, you're welcome." },
+    ],
+  },
+  {
+    id: 'benkyou', title: '日本語の勉強 · Studying Japanese', level: 'intermediate',
+    lines: [
+      { s: '私[わたし] は 今年[ことし] から 日本語[にほんご] を 勉強[べんきょう]して=勉強 います=いる 。', en: "I've been studying Japanese since this year." },
+      { s: 'ひらがな は 簡単[かんたん] でした が 、 漢字[かんじ] は 難[むずか]しい です 。', en: 'Hiragana was easy, but kanji is hard.' },
+      { s: '毎日[まいにち] 電車[でんしゃ] の 中[なか] で 単語[たんご] を 覚[おぼ]えます=覚える 。', en: 'Every day I memorize words on the train.' },
+      { s: '日本[にほん] の 歌[うた] も よく 聞[き]きます=聞く 。', en: 'I often listen to Japanese songs too.' },
+      { s: '歌[うた] は 楽[たの]しい です から 、 大好[だいす]き です 。', en: "Songs are fun, so I love them." },
+      { s: '来年[らいねん] 日本[にほん] に 行[い]きたい=行く です 。', en: 'I want to go to Japan next year.' },
+    ],
+  },
+  {
+    id: 'toukyou', title: '東京の一日 · A day in Tokyo', level: 'intermediate',
+    lines: [
+      { s: '先週[せんしゅう] 東京[とうきょう] に 行[い]きました=行く 。', en: 'Last week I went to Tokyo.' },
+      { s: '東京[とうきょう] は とても 大[おお]きくて=大きい 、 人[ひと] が 多[おお]かった=多い です 。', en: 'Tokyo was very big, and there were a lot of people.' },
+      { s: '朝[あさ] は 有名[ゆうめい] な お寺[てら] を 見[み]ました=見る 。', en: 'In the morning I saw a famous temple.' },
+      { s: '昼[ひる] は 店[みせ] で すし を 食[た]べました=食べる 。', en: 'At noon I ate sushi at a restaurant.' },
+      { s: 'すし は 安[やす]くて=安い 、 とても おいしかった=おいしい です 。', en: 'The sushi was cheap and very good.' },
+      { s: '夜[よる] は ホテル で ゆっくり 休[やす]みました=休む 。', en: 'At night I rested at the hotel.' },
+      { s: 'また 行[い]きたい=行く です 。', en: 'I want to go again.' },
     ],
   },
 ]

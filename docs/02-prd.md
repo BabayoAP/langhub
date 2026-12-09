@@ -78,6 +78,9 @@ zh "Telling more": Verb + 得 complement, sentence-final 了 (change / not anymo
 ### Grammar unit 6 (2026-12-09)
 zh "Going further": 越来越, 一 … 就, 还没 … 呢, 别, Verb 了 + duration (vs. time point). ja "Plain forms at work": ～ないでください (introduces the ない-form), ～と思います (plain forms), ～ながら, ～たほうがいい, ～つもり. ko "Going further": -지 마세요, -아/어야 돼요, -(으)려고 해요, -(으)면서, -(으)ㄹ게요. Distractors screened for accidental correctness (e.g. 更/很 for 越来越, 不/没 for 别, 가도 for 가야). zh 30 points, ja 31, ko 32, with audio. Claude-written, unchecked (D3).
 
+### Unit-6 stories (2026-12-09)
++2 intermediate stories per language on the unit-6 grammar: zh 晚了, 学做饭; ja 風邪, 歌と日本語; ko 감기, 아침 운동. New words: ja 風邪 (+お大事に, でも, まだ, だから); ko 감기, 약, 아프다, 달리다 (+같다). 14 stories per language. Claude-written, unchecked (D3).
+
 ### Unit-5 stories (2026-12-09)
 +2 intermediate stories per language built on the unit-5 grammar, so those points have "See it in a story" links: zh 从早到晚, 妹妹的生日; ja 旅行の話, 休みの日; ko 여행 이야기, 도서관에서. New words: zh 回, 生日, 唱; ja 京都, 去年, 日; ko 제주도, 작년, 따뜻하다, 도서관, 빌리다. 12 stories per language. Claude-written, unchecked (D3).
 

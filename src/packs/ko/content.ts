@@ -194,6 +194,10 @@ export const VOCAB: VocabItem[] = [
   { w: '따뜻하다[ttatteutada]', m: 'to be warm' },
   { w: '도서관[doseogwan]', m: 'library' },
   { w: '빌리다[billida]', m: 'to borrow' },
+  { w: '감기[gamgi]', m: 'a cold (illness)' },
+  { w: '약[yak]', m: 'medicine' },
+  { w: '아프다[apeuda]', m: 'to hurt, to be sick' },
+  { w: '달리다[dallida]', m: 'to run' },
 ]
 
 export const GLOSSARY: Record<string, string> = {
@@ -201,7 +205,7 @@ export const GLOSSARY: Record<string, string> = {
   사천오백: '4,500', 원: 'won (Korean currency)', 또: 'again', 이번: 'this (time, week)', 주: 'week',
   그런데: 'but; by the way', 우리: 'we, our', 제: 'my (humble)',
   더: 'more', 되다: 'to be OK, allowed (돼요); to become', 적: 'time, occasion (in -(으)ㄴ 적이 있다 = have done)',
-  말다: 'to stop, not do (-지 마세요 = please don’t)',
+  말다: 'to stop, not do (-지 마세요 = please don’t)', 같다: 'to be like; to seem (감기 같아요 = I think it’s a cold)',
   민수: 'Minsu (a name)',
   그리고: 'and, and then',
   만나서: 'on meeting (you)',
@@ -1185,6 +1189,28 @@ export const READINGS: Reading[] = [
       { who: 'B', s: '아니요[aniyo] , 안[an] 돼요[dwaeyo]=되다 . 물은[mureun]=물 괜찮아요[gwaenchanayo]=괜찮다 .', en: "No, you can't. Water is fine." },
       { who: 'A', s: '책을[chaegeul]=책 빌려도[billyeodo]=빌리다 돼요[dwaeyo]=되다 ?', en: 'May I borrow books?' },
       { who: 'B', s: '네[ne] , 가기[gagi]=가다 전에[jeone]=전 여기에[yeogie]=여기 오세요[oseyo]=오다 .', en: 'Yes, come here before you leave.' },
+    ],
+  },
+  {
+    id: 'gamgi', title: '감기 · Feeling sick', level: 'intermediate', grammar: ['aya-dwaeyo', 'ji-maseyo', 'ryeogo', 'lgeyo'],
+    lines: [
+      { who: 'A', s: '어디[eodi] 아파요[apayo]=아프다 ?', en: 'Where does it hurt?' },
+      { who: 'B', s: '머리가[meoriga]=머리 아파요[apayo]=아프다 . 감기[gamgi] 같아요[gatayo]=같다 .', en: 'My head hurts. I think it’s a cold.' },
+      { who: 'A', s: '오늘은[oneureun]=오늘 집에서[jibeseo]=집 쉬어야[swieoya]=쉬다 돼요[dwaeyo]=되다 .', en: 'You have to rest at home today.' },
+      { who: 'A', s: '커피를[keopireul]=커피 마시지[masiji]=마시다 마세요[maseyo]=말다 .', en: "Don't drink coffee." },
+      { who: 'B', s: '네[ne] , 약을[yageul]=약 먹고[meokgo]=먹다 자려고[jaryeogo]=자다 해요[haeyo]=하다 .', en: "OK, I'm going to take some medicine and sleep." },
+      { who: 'A', s: '제가[jega]=저 내일[naeil] 또[tto] 올게요[olgeyo]=오다 .', en: "I'll come again tomorrow." },
+    ],
+  },
+  {
+    id: 'undong', title: '아침 운동 · Morning exercise', level: 'intermediate', grammar: ['myeonseo', 'aya-dwaeyo', 'ryeogo', 'go-isseoyo', 'lgeyo'],
+    lines: [
+      { s: '저는[jeoneun]=저 매일[maeil] 아침에[achime]=아침 운동해요[undonghaeyo]=운동하다 .', en: 'I exercise every morning.' },
+      { s: '음악을[eumageul]=음악 들으면서[deureumyeonseo]=듣다 공원에서[gongwoneseo]=공원 달려요[dallyeoyo]=달리다 .', en: 'I run in the park while listening to music.' },
+      { s: '운동한[undonghan]=운동하다 후에[hue]=후 물을[mureul]=물 많이[mani] 마셔야[masyeoya]=마시다 돼요[dwaeyo]=되다 .', en: 'After exercising, you have to drink a lot of water.' },
+      { s: '친구도[chingudo]=친구 같이[gachi] 하려고[haryeogo]=하다 해요[haeyo]=하다 .', en: 'My friend is planning to join me too.' },
+      { s: '그런데[geureonde] 친구는[chinguneun]=친구 아직[ajik] 자고[jago]=자다 있어요[isseoyo]=있다 .', en: 'But my friend is still sleeping.' },
+      { s: '내일은[naeireun]=내일 제가[jega]=저 친구[chingu] 집에[jibe]=집 갈게요[galgeyo]=가다 .', en: "Tomorrow I'll go to my friend's house." },
     ],
   },
 ]

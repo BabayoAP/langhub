@@ -1091,4 +1091,26 @@ export const READINGS: Reading[] = [
       { s: '我[wǒ] 觉得[juéde] 她[tā] 会[huì] 很[hěn] 高兴[gāoxìng] 。', en: "I think she'll be very happy." },
     ],
   },
+  {
+    id: 'wanle', title: '晚了 · Running late', level: 'intermediate', grammar: ['hai-mei', 'bie', 'yi-jiu', 'duration', 'yuelaiyue'],
+    lines: [
+      { s: '我[wǒ] 九[jiǔ] 点[diǎn] 要[yào] 去[qù] 公园[gōngyuán] 找[zhǎo] 朋友[péngyou] 。', en: "I'm supposed to meet my friend at the park at nine." },
+      { s: '但是[dànshì] 九[jiǔ] 点[diǎn] 了[le] ， 我[wǒ] 还[hái] 没[méi] 吃[chī] 饭[fàn] 呢[ne] ！', en: "But it's nine already, and I haven't eaten yet!" },
+      { s: '妈妈[māma] 说[shuō] ： 别[bié] 吃[chī] 了[le] ， 快[kuài] 走[zǒu] 吧[ba] ！', en: 'Mom said: stop eating, hurry up and go!' },
+      { s: '我[wǒ] 一[yí]=一 到[dào] 公园[gōngyuán] 就[jiù] 说[shuō] 对不起[duìbuqǐ] 。', en: 'As soon as I got to the park, I said sorry.' },
+      { s: '朋友[péngyou] 等[děng] 了[le] 我[wǒ] 二[èr] 十[shí] 分钟[fēnzhōng] 。', en: 'My friend had waited twenty minutes for me.' },
+      { s: '他[tā] 说[shuō] ： 你[nǐ] 越来越[yuèláiyuè] 慢[màn] 了[le] ！', en: "He said: you're getting slower and slower!" },
+    ],
+  },
+  {
+    id: 'xuezuofan', title: '学做饭 · Learning to cook', level: 'intermediate', grammar: ['duration', 'yuelaiyue', 'yi-jiu', 'bie', 'de-complement'],
+    lines: [
+      { s: '我[wǒ] 学[xué] 做饭[zuòfàn] 学[xué] 了[le] 两[liǎng] 个[ge]=个 月[yuè] 了[le] 。', en: "I've been learning to cook for two months." },
+      { s: '我[wǒ] 做[zuò] 的[de] 饭[fàn] 越来越[yuèláiyuè] 好吃[hǎochī] 了[le] 。', en: 'The food I make is getting tastier and tastier.' },
+      { s: '我[wǒ] 一[yì]=一 回[huí] 家[jiā] 就[jiù] 做饭[zuòfàn] 。', en: 'As soon as I get home, I cook.' },
+      { s: '但是[dànshì] 我[wǒ] 做[zuò] 鸡蛋[jīdàn] 还[hái] 做[zuò] 得[de] 不[bù] 好[hǎo] 。', en: "But I still don't cook eggs well." },
+      { s: '妹妹[mèimei] 说[shuō] ： 别[bié] 做[zuò] 鸡蛋[jīdàn] 了[le] ！', en: 'My sister said: stop making eggs!' },
+      { s: '明天[míngtiān] 我[wǒ] 做[zuò] 米饭[mǐfàn] 吧[ba] 。', en: "Tomorrow I'll make rice, then." },
+    ],
+  },
 ]

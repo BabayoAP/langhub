@@ -189,6 +189,7 @@ export const VOCAB: VocabItem[] = [
   { w: '京都[きょうと]', m: 'Kyoto' },
   { w: '去年[きょねん]', m: 'last year' },
   { w: '日[ひ]', m: 'day (休みの日 = day off)' },
+  { w: '風邪[かぜ]', m: 'a cold (illness)' },
 ]
 
 export const GLOSSARY: Record<string, string> = {
@@ -208,6 +209,7 @@ export const GLOSSARY: Record<string, string> = {
   まで: 'until, as far as (particle)', より: 'than (particle)', 五時: "five o'clock",
   こと: 'thing, fact (～たことがある = have done)', もの: 'thing (an object)',
   だ: 'is (plain form of です)', ほう: 'side, way (～たほうがいい = had better)', つもり: 'intention, plan',
+  お大事に: 'get well soon', でも: 'but', まだ: 'still; (not) yet', だから: 'so, that’s why',
 }
 
 export const GRAMMAR_UNITS: GrammarUnit[] = [
@@ -975,6 +977,28 @@ export const READINGS: Reading[] = [
       { s: '図書館[としょかん] で は 静[しず]か に して=する ください 。', en: 'Please be quiet in the library.' },
       { s: '夜[よる] は 寝[ね]る=寝る 前[まえ] に 日本語[にほんご] の 歌[うた] を 聞[き]きます=聞く 。', en: 'At night, before bed, I listen to Japanese songs.' },
       { s: '休[やす]み=休む の 日[ひ] が 大好[だいす]き です 。', en: 'I love my days off.' },
+    ],
+  },
+  {
+    id: 'kaze', title: '風邪 · Catching a cold', level: 'intermediate', grammar: ['to-omoimasu', 'hou-ga-ii', 'naide', 'tsumori'],
+    lines: [
+      { who: 'A', s: 'どう しました=する か 。', en: "What's wrong?" },
+      { who: 'B', s: '風邪[かぜ] だ と 思[おも]います=思う 。', en: 'I think I have a cold.' },
+      { who: 'A', s: '病院[びょういん] に 行[い]った=行く ほう が いい です よ 。', en: 'You should go to the hospital.' },
+      { who: 'A', s: '今日[きょう] は 学校[がっこう] に 来[こ]ないで=来る ください 。', en: "Please don't come to school today." },
+      { who: 'B', s: 'はい 、 家[いえ] で ゆっくり 休[やす]む=休む つもり です 。', en: "OK, I'm going to rest properly at home." },
+      { who: 'A', s: 'お大事に 。', en: 'Get well soon.' },
+    ],
+  },
+  {
+    id: 'utatonihongo', title: '歌と日本語 · Songs and Japanese', level: 'intermediate', grammar: ['nagara', 'to-omoimasu', 'tsumori'],
+    lines: [
+      { s: '私[わたし] は 毎日[まいにち] 音楽[おんがく] を 聞[き]きながら=聞く 歩[ある]きます=歩く 。', en: 'Every day I walk while listening to music.' },
+      { s: '日本[にほん] の 歌[うた] は いい と 思[おも]います=思う 。', en: 'I think Japanese songs are good.' },
+      { s: '歌[うた] を 聞[き]きながら=聞く 日本語[にほんご] の 単語[たんご] を 覚[おぼ]えます=覚える 。', en: 'I learn Japanese words while listening to songs.' },
+      { s: '来年[らいねん] は 日本[にほん] で 働[はたら]く=働く つもり です 。', en: 'Next year I plan to work in Japan.' },
+      { s: 'でも 、 漢字[かんじ] は まだ 難[むずか]しい と 思[おも]います=思う 。', en: 'But I think kanji is still hard.' },
+      { s: 'だから 、 毎日[まいにち] 漢字[かんじ] を 書[か]く=書く つもり です 。', en: "So I'm going to write kanji every day." },
     ],
   },
 ]

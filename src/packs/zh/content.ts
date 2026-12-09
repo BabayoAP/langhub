@@ -194,6 +194,9 @@ export const VOCAB: VocabItem[] = [
   { w: '回[huí]', m: 'to return, go back (回家 = go home)' },
   { w: '生日[shēngrì]', m: 'birthday' },
   { w: '唱[chàng]', m: 'to sing' },
+  { w: '别[bié]', m: "don't (别 + verb)" },
+  { w: '分钟[fēnzhōng]', m: 'minute (duration)' },
+  { w: '小时[xiǎoshí]', m: 'hour (duration)' },
 ]
 
 export const GLOSSARY: Record<string, string> = {
@@ -203,6 +206,7 @@ export const GLOSSARY: Record<string, string> = {
   块: 'kuài, unit of money (yuan)', 好的: 'OK, sure', 小明: 'Xiao Ming (a name)',
   吧: 'suggestion particle (let’s …; … right?)',
   得: 'links a verb to how it is done (说得很快 = speaks fast)',
+  越来越: 'more and more', 越: 'the more (越 A 越 B)',
 }
 
 /** Simplified → Traditional for characters used in this pack's content. */
@@ -212,7 +216,7 @@ export const TRAD: Record<string, string> = Object.fromEntries(
     '电電 妈媽 谢謝 见見 对對 个個 两兩 苹蘋 园園 铁鐵 车車 马馬 吗嗎 爱愛 没沒 来來 时時 间間 乐樂',
     '听聽 开開 门門 东東 边邊 认認 识識 汉漢 语語 视視 会會 样樣 长長 点點 动動 给給 让讓 从從',
     '远遠 进進 过過 还還 热熱 岁歲 鱼魚 鸡雞 读讀 写寫 问問 网網 卖賣 帮幫 准準 备備 节節 华華',
-    '药藥 声聲 调調 医醫 觉覺 兴興 难難 旧舊 经經 头頭 红紅 绿綠 蓝藍',
+    '别別 钟鐘 药藥 声聲 调調 医醫 觉覺 兴興 难難 旧舊 经經 头頭 红紅 绿綠 蓝藍',
     '为為 请請 几幾 饿餓 飞飛 菜菜 谢謝 对對 晚晚 黄黃 脑腦 机機 猫貓 啡啡 闹鬧 骂罵 汤湯 诗詩 亿億 无無 雾霧 烫燙 熊熊',
   ]
     .join(' ')
@@ -344,6 +348,7 @@ export const GRAMMAR_UNITS: GrammarUnit[] = [
   { n: 3, title: 'Wants and abilities', goal: 'Say what you want, can and have done, what is happening now, and compare things.' },
   { n: 4, title: 'Connecting ideas', goal: 'Put time and place in the right order, give reasons, and make suggestions.' },
   { n: 5, title: 'Telling more', goal: 'Say how well things are done, what has changed or is about to happen, when things happen, and from when to when.' },
+  { n: 6, title: 'Going further', goal: 'Say how things keep changing, what happens as soon as something else does, what hasn’t happened yet, tell people not to do things, and say for how long.' },
 ]
 
 export const GRAMMAR: GrammarPoint[] = [
@@ -854,6 +859,103 @@ export const GRAMMAR: GrammarPoint[] = [
     focus: ['从', '到'], confusers: ['在', '和', '比'],
     mistakes: [{ wrong: '我[wǒ] 工作[gōngzuò] 从[cóng] 九[jiǔ] 点[diǎn] 到[dào] 五[wǔ] 点[diǎn] 。', right: '我[wǒ] 从[cóng] 九[jiǔ] 点[diǎn] 到[dào] 五[wǔ] 点[diǎn] 工作[gōngzuò] 。', why: '从 … 到 … is a time phrase, so it goes before the verb.' }],
     related: ['time-order', 'zai'],
+  },
+
+  // ---- Unit 6 ----
+  {
+    id: 'yuelaiyue', unit: 6, title: 'More and more: 越来越', pattern: '越来越 + Adjective',
+    explain: [
+      '越来越 (yuè lái yuè) + adjective = "more and more …": 天气越来越冷了 "it’s getting colder and colder".',
+      'No 很 before the adjective; a 了 at the end is common.',
+    ],
+    examples: [
+      { s: '天气[tiānqì] 越来越[yuèláiyuè] 冷[lěng] 了[le] 。', en: 'It’s getting colder and colder.' },
+      { s: '他[tā] 的[de] 中文[Zhōngwén] 越来越[yuèláiyuè] 好[hǎo] 了[le] 。', en: 'His Chinese is getting better and better.' },
+    ],
+    exercises: [
+      { s: '北京[Běijīng] 的[de] 人[rén] 越来越[yuèláiyuè] 多[duō] 了[le] 。', en: 'There are more and more people in Beijing.' },
+      { s: '我[wǒ] 越来越[yuèláiyuè] 喜欢[xǐhuan] 中文[Zhōngwén] 了[le] 。', en: 'I like Chinese more and more.' },
+      { s: '汉字[Hànzì] 越来越[yuèláiyuè] 容易[róngyì] 了[le] 。', en: 'Characters are getting easier and easier.', distract: ['很'] },
+    ],
+    focus: ['越来越'], confusers: ['越', '来', '比'],
+    mistakes: [{ wrong: '天气[tiānqì] 越来越[yuèláiyuè] 很[hěn] 冷[lěng] 了[le] 。', right: '天气[tiānqì] 越来越[yuèláiyuè] 冷[lěng] 了[le] 。', why: '越来越 already means "more and more", so no 很 before the adjective.' }],
+    related: ['le-change', 'bi'],
+  },
+  {
+    id: 'yi-jiu', unit: 6, title: 'As soon as: 一 … 就', pattern: 'Subject 一 Action 1 就 Action 2',
+    explain: [
+      '一 (yī) + first action, 就 (jiù) + second action = "as soon as …": 我一到家就睡觉 "as soon as I get home, I go to sleep".',
+      'Each goes right before its verb. 一 changes tone like elsewhere: yí before a 4th tone, yì before the others.',
+    ],
+    examples: [
+      { s: '我[wǒ] 一[yí]=一 到[dào] 家[jiā] 就[jiù] 睡觉[shuìjiào] 。', en: 'As soon as I get home, I go to sleep.' },
+      { s: '他[tā] 一[yì]=一 喝[hē] 咖啡[kāfēi] 就[jiù] 很[hěn] 高兴[gāoxìng] 。', en: 'As soon as he drinks coffee, he’s happy.' },
+    ],
+    exercises: [
+      { s: '一[yí]=一 下雨[xiàyǔ] 我[wǒ] 就[jiù] 在[zài] 家[jiā] 。', en: 'As soon as it rains, I stay home.' },
+      { s: '妈妈[māma] 一[yì]=一 回[huí] 家[jiā] 就[jiù] 做饭[zuòfàn] 。', en: 'As soon as Mom gets home, she cooks.' },
+      { s: '我[wǒ] 一[yí]=一 看[kàn] 书[shū] 就[jiù] 想[xiǎng] 睡觉[shuìjiào] 。', en: 'As soon as I start reading, I want to sleep.' },
+    ],
+    focus: ['就'], confusers: ['也', '都', '还'],
+    mistakes: [{ wrong: '我[wǒ] 一[yí]=一 到[dào] 家[jiā] ， 睡觉[shuìjiào] 。', right: '我[wǒ] 一[yí]=一 到[dào] 家[jiā] 就[jiù] 睡觉[shuìjiào] 。', why: '一 … needs 就 before the second action.' }],
+    related: ['yinwei'],
+  },
+  {
+    id: 'hai-mei', unit: 6, title: 'Not yet: 还没 … 呢', pattern: 'Subject 还没 Verb (呢)',
+    explain: [
+      '还没 (hái méi) + verb (+ 呢) = "not yet": 我还没吃饭呢 "I haven’t eaten yet".',
+      'Use 没, never 不, and no 了: the action hasn’t happened.',
+    ],
+    examples: [
+      { s: '我[wǒ] 还[hái] 没[méi] 吃[chī] 饭[fàn] 呢[ne] 。', en: 'I haven’t eaten yet.' },
+      { s: '电影[diànyǐng] 还[hái] 没[méi] 开始[kāishǐ] 呢[ne] 。', en: 'The movie hasn’t started yet.' },
+    ],
+    exercises: [
+      { s: '他[tā] 还[hái] 没[méi] 来[lái] 呢[ne] 。', en: 'He hasn’t come yet.' },
+      { s: '我[wǒ] 还[hái] 没[méi] 看[kàn] 那[nà] 本[běn] 书[shū] 呢[ne] 。', en: 'I haven’t read that book yet.' },
+      { s: '妹妹[mèimei] 还[hái] 没[méi] 睡觉[shuìjiào] 呢[ne] 。', en: 'My little sister hasn’t gone to sleep yet.' },
+    ],
+    focus: ['还'], confusers: ['很', '比', '在'],
+    mistakes: [{ wrong: '我[wǒ] 还[hái] 没[méi] 吃[chī] 饭[fàn] 了[le] 。', right: '我[wǒ] 还[hái] 没[méi] 吃[chī] 饭[fàn] 呢[ne] 。', why: '"Not yet" is 还没 … (呢). No 了: the action hasn’t happened.' }],
+    related: ['bu-mei', 'le'],
+  },
+  {
+    id: 'bie', unit: 6, title: 'Don’t: 别', pattern: '别 + Verb (+ 了)',
+    explain: [
+      '别 (bié) + verb = "don’t …": 你别等我 "don’t wait for me".',
+      'With 了 at the end it means "stop doing it": 别看手机了 "stop looking at your phone". 请别 … is more polite.',
+    ],
+    examples: [
+      { s: '别[bié] 看[kàn] 手机[shǒujī] 了[le] 。', en: 'Stop looking at your phone.' },
+      { s: '请[qǐng] 别[bié] 开车[kāichē] 。', en: 'Please don’t drive.' },
+    ],
+    exercises: [
+      { s: '别[bié] 喝[hē] 咖啡[kāfēi] 了[le] 。', en: 'Stop drinking coffee.' },
+      { s: '你[nǐ] 别[bié] 等[děng] 我[wǒ] 。', en: 'Don’t wait for me.' },
+      { s: '下雨[xiàyǔ] 了[le] ， 别[bié] 去[qù] 公园[gōngyuán] 。', en: 'It’s raining, don’t go to the park.' },
+    ],
+    focus: ['别'], confusers: ['很', '比', '的'],
+    mistakes: [{ wrong: '你[nǐ] 不[bù] 看[kàn] 手机[shǒujī] ！', right: '你[nǐ] 别[bié] 看[kàn] 手机[shǒujī] ！', why: '不 only states a fact ("you don’t look"). To tell someone not to, use 别.' }],
+    related: ['bu-mei'],
+  },
+  {
+    id: 'duration', unit: 6, title: 'For how long: Verb + 了 + time', pattern: 'Verb 了 + Duration (+ Object)',
+    explain: [
+      'How long something lasts goes after the verb: 我等了十分钟 "I waited ten minutes".',
+      'A point in time (十点) goes before the verb; a length of time (十分钟, 两个小时) goes after it. With an object: 我学了三个月中文.',
+    ],
+    examples: [
+      { s: '我[wǒ] 等[děng] 了[le] 十[shí] 分钟[fēnzhōng] 。', en: 'I waited ten minutes.' },
+      { s: '我[wǒ] 学[xué] 了[le] 三[sān] 个[ge]=个 月[yuè] 中文[Zhōngwén] 。', en: 'I studied Chinese for three months.' },
+    ],
+    exercises: [
+      { s: '他[tā] 工作[gōngzuò] 了[le] 八[bā] 个[ge]=个 小时[xiǎoshí] 。', en: 'He worked for eight hours.' },
+      { s: '我们[wǒmen] 走[zǒu] 了[le] 两[liǎng] 个[ge]=个 小时[xiǎoshí] 。', en: 'We walked for two hours.' },
+      { s: '我[wǒ] 在[zài] 北京[Běijīng] 住[zhù] 了[le] 一[yì]=一 年[nián] 。', en: 'I lived in Beijing for a year.' },
+    ],
+    focus: ['小时', '分钟', '年', '月'], confusers: ['点', '时候', '今天'],
+    mistakes: [{ wrong: '我[wǒ] 十[shí] 分钟[fēnzhōng] 等[děng] 了[le] 。', right: '我[wǒ] 等[děng] 了[le] 十[shí] 分钟[fēnzhōng] 。', why: 'How long goes after the verb. (A time point like 十点 goes before it: 我十点到.)' }],
+    related: ['time-order', 'le'],
   },
 ]
 

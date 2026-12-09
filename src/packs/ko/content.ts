@@ -201,6 +201,7 @@ export const GLOSSARY: Record<string, string> = {
   사천오백: '4,500', 원: 'won (Korean currency)', 또: 'again', 이번: 'this (time, week)', 주: 'week',
   그런데: 'but; by the way', 우리: 'we, our', 제: 'my (humble)',
   더: 'more', 되다: 'to be OK, allowed (돼요); to become', 적: 'time, occasion (in -(으)ㄴ 적이 있다 = have done)',
+  말다: 'to stop, not do (-지 마세요 = please don’t)',
   민수: 'Minsu (a name)',
   그리고: 'and, and then',
   만나서: 'on meeting (you)',
@@ -220,6 +221,7 @@ export const GRAMMAR_UNITS: GrammarUnit[] = [
   { n: 3, title: 'Wants and abilities', goal: 'Say what you want to do, can and can\u2019t do, what is happening now, and ask politely.' },
   { n: 4, title: 'Connecting ideas', goal: 'Link actions, give reasons and contrasts, talk about plans and suggest doing things together.' },
   { n: 5, title: 'More patterns', goal: 'Say what happens if…, compare two things, ask permission, talk about experiences, and order events.' },
+  { n: 6, title: 'Going further', goal: 'Tell people not to do things, say what you must and plan to do, promise, and do two things at once.' },
 ]
 
 /** A drill item with an explicit choice: `answer` is the token text to blank, `wrong` are raw wrong options.
@@ -919,6 +921,133 @@ export const GRAMMAR: GrammarPoint[] = [
       },
     ],
     related: ['jeok'],
+  },
+
+  // ---- Unit 6 ----
+  {
+    id: 'ji-maseyo', unit: 6, title: 'Please don’t: -지 마세요', pattern: 'stem + 지 마세요',
+    explain: [
+      'Stem + 지 마세요 = "please don’t …": 가지 마세요 "please don’t go".',
+      'It works the same on every verb: 먹지 마세요, 자지 마세요.',
+    ],
+    examples: [
+      { s: '여기서[yeogiseo]=여기 먹지[meokji]=먹다 마세요[maseyo]=말다 .', en: 'Please don’t eat here.' },
+      { s: '지금[jigeum] 가지[gaji]=가다 마세요[maseyo]=말다 .', en: 'Please don’t go now.' },
+    ],
+    exercises: [
+      px('도서관에서[doseogwaneseo]=도서관 커피를[keopireul]=커피 마시지[masiji]=마시다 마세요[maseyo]=말다 .', 'Please don’t drink coffee in the library.', '마시지', ['마셔[masyeo]=마시다', '마시고[masigo]=마시다']),
+      px('지금[jigeum] 자지[jaji]=자다 마세요[maseyo]=말다 .', 'Don’t go to sleep now.', '자지', ['자고[jago]=자다', '자요[jayo]=자다']),
+      px('김치를[gimchireul]=김치 많이[mani] 먹지[meokji]=먹다 마세요[maseyo]=말다 .', 'Don’t eat too much kimchi.', '먹지', ['먹고[meokgo]=먹다', '먹어[meogeo]=먹다']),
+    ],
+    focus: ['마세요'],
+    mistakes: [
+      {
+        wrong: '여기서[yeogiseo]=여기 안[an] 먹으세요[meogeuseyo]=먹다 .',
+        right: '여기서[yeogiseo]=여기 먹지[meokji]=먹다 마세요[maseyo]=말다 .',
+        why: 'To tell someone not to do something, use -지 마세요, not 안 + -(으)세요.',
+      },
+    ],
+    related: ['seyo', 'an'],
+  },
+  {
+    id: 'aya-dwaeyo', unit: 6, title: 'Must: -아/어야 돼요', pattern: 'stem + 아야/어야 돼요',
+    explain: [
+      'Take the polite form, swap 요 for 야, add 돼요 = "have to": 가요 → 가야 돼요, 먹어요 → 먹어야 돼요.',
+      '하다 verbs: 해야 돼요. 해야 해요 means the same.',
+    ],
+    examples: [
+      { s: '내일[naeil] 학교에[hakgyoe]=학교 가야[gaya]=가다 돼요[dwaeyo]=되다 .', en: 'I have to go to school tomorrow.' },
+      { s: '오늘[oneul] 공부해야[gongbuhaeya]=공부하다 돼요[dwaeyo]=되다 .', en: 'I have to study today.' },
+    ],
+    exercises: [
+      px('지금[jigeum] 집에[jibe]=집 가야[gaya]=가다 돼요[dwaeyo]=되다 .', 'I have to go home now.', '가야', ['가요[gayo]=가다', '가고[gago]=가다']),
+      px('물을[mureul]=물 많이[mani] 마셔야[masyeoya]=마시다 돼요[dwaeyo]=되다 .', 'You have to drink a lot of water.', '마셔야', ['마시야[masiya]=마시다', '마셔요[masyeoyo]=마시다']),
+      px('오늘[oneul] 일해야[ilhaeya]=일하다 돼요[dwaeyo]=되다 .', 'I have to work today.', '일해야', ['일하야[ilhaya]=일하다', '일해서[ilhaeseo]=일하다']),
+    ],
+    focus: ['～야'],
+    mistakes: [
+      {
+        wrong: '내일[naeil] 학교에[hakgyoe]=학교 가요야[gayoya]=가다 돼요[dwaeyo]=되다 .',
+        right: '내일[naeil] 학교에[hakgyoe]=학교 가야[gaya]=가다 돼요[dwaeyo]=되다 .',
+        why: '야 replaces 요: 가요 → 가야 돼요.',
+      },
+    ],
+    related: ['ado-dwaeyo'],
+  },
+  {
+    id: 'ryeogo', unit: 6, title: 'Planning to: -(으)려고 해요', pattern: 'stem + 려고/으려고 해요',
+    explain: [
+      'Stem + 려고 해요 (after a vowel) or 으려고 해요 (after a consonant) = "I’m planning to": 가려고 해요, 읽으려고 해요.',
+      'Stems ending in ㄹ just add 려고: 만들려고 해요.',
+    ],
+    examples: [
+      { s: '주말에[jumare]=주말 영화를[yeonghwareul]=영화 보려고[boryeogo]=보다 해요[haeyo]=하다 .', en: 'I’m planning to see a movie on the weekend.' },
+      { s: '내일[naeil] 김치를[gimchireul]=김치 만들려고[mandeullyeogo]=만들다 해요[haeyo]=하다 .', en: 'I’m going to make kimchi tomorrow.' },
+    ],
+    exercises: [
+      px('다음[daeum] 주에[jue]=주 서울에[seoure]=서울 가려고[garyeogo]=가다 해요[haeyo]=하다 .', 'I’m planning to go to Seoul next week.', '가려고', ['가으려고[gaeuryeogo]=가다', '가고[gago]=가다']),
+      px('오늘[oneul] 책을[chaegeul]=책 읽으려고[ilgeuryeogo]=읽다 해요[haeyo]=하다 .', 'I’m going to read a book today.', '읽으려고', ['읽려고[ingnyeogo]=읽다', '읽어서[ilgeoseo]=읽다']),
+      px('친구를[chingureul]=친구 만나려고[mannaryeogo]=만나다 해요[haeyo]=하다 .', 'I’m planning to meet a friend.', '만나려고', ['만나으려고[mannaeuryeogo]=만나다', '만나서[mannaseo]=만나다']),
+    ],
+    focus: ['～려고'],
+    mistakes: [
+      {
+        wrong: '책을[chaegeul]=책 읽려고[ingnyeogo]=읽다 해요[haeyo]=하다 .',
+        right: '책을[chaegeul]=책 읽으려고[ilgeuryeogo]=읽다 해요[haeyo]=하다 .',
+        why: '읽다 ends in a consonant, so it takes 으려고: 읽으려고.',
+      },
+    ],
+    related: ['geoyeyo'],
+  },
+  {
+    id: 'myeonseo', unit: 6, title: 'While: -(으)면서', pattern: 'stem + 면서/으면서',
+    explain: [
+      'Stem + 면서 (after a vowel) or 으면서 (after a consonant) = "while …": 커피를 마시면서 책을 읽어요.',
+      'One person does both actions at the same time.',
+    ],
+    examples: [
+      { s: '음악을[eumageul]=음악 들으면서[deureumyeonseo]=듣다 공부해요[gongbuhaeyo]=공부하다 .', en: 'I study while listening to music.' },
+      { s: '커피를[keopireul]=커피 마시면서[masimyeonseo]=마시다 책을[chaegeul]=책 읽어요[ilgeoyo]=읽다 .', en: 'I read while drinking coffee.' },
+    ],
+    exercises: [
+      px('영화를[yeonghwareul]=영화 보면서[bomyeonseo]=보다 밥을[babeul]=밥 먹어요[meogeoyo]=먹다 .', 'I eat while watching a movie.', '보면서', ['보으면서[boeumyeonseo]=보다', '봐면서[bwamyeonseo]=보다']),
+      px('엄마는[eommaneun]=엄마 노래하면서[noraehamyeonseo]=노래하다 일해요[ilhaeyo]=일하다 .', 'Mom sings while she works.', '노래하면서', ['노래하으면서[noraehaeumyeonseo]=노래하다', '노래해면서[noraehaemyeonseo]=노래하다']),
+      px('빵을[ppangeul]=빵 먹으면서[meogeumyeonseo]=먹다 커피를[keopireul]=커피 마셔요[masyeoyo]=마시다 .', 'I drink coffee while eating bread.', '먹으면서', ['먹면서[meongmyeonseo]=먹다', '먹어면서[meogeomyeonseo]=먹다']),
+    ],
+    focus: ['～면서'],
+    mistakes: [
+      {
+        wrong: '음악을[eumageul]=음악 듣으면서[deudeumyeonseo]=듣다 공부해요[gongbuhaeyo]=공부하다 .',
+        right: '음악을[eumageul]=음악 들으면서[deureumyeonseo]=듣다 공부해요[gongbuhaeyo]=공부하다 .',
+        why: '듣다 is irregular: its ㄷ becomes ㄹ before a vowel, so 들으면서 (like 들어요).',
+      },
+    ],
+    related: ['go'],
+  },
+  {
+    id: 'lgeyo', unit: 6, title: 'I’ll do it: -(으)ㄹ게요', pattern: 'stem + ㄹ게요/을게요',
+    explain: [
+      'Stem + ㄹ게요 (after a vowel) or 을게요 (after a consonant) = "I’ll … (for you, I promise)": 제가 할게요 "I’ll do it".',
+      'Only for your own actions, said with the listener in mind. For a neutral plan, -(으)ㄹ 거예요 fits better.',
+    ],
+    examples: [
+      { s: '제가[jega]=저 할게요[halgeyo]=하다 .', en: 'I’ll do it.' },
+      { s: '내일[naeil] 또[tto] 올게요[olgeyo]=오다 .', en: 'I’ll come again tomorrow.' },
+    ],
+    exercises: [
+      px('제가[jega]=저 커피를[keopireul]=커피 살게요[salgeyo]=사다 .', 'I’ll buy the coffee.', '살게요', ['사을게요[saeulgeyo]=사다', '사게요[sageyo]=사다']),
+      px('제가[jega]=저 빨리[ppalli] 올게요[olgeyo]=오다 .', 'I’ll come quickly.', '올게요', ['오을게요[oeulgeyo]=오다', '오게요[ogeyo]=오다']),
+      px('오늘은[oneureun]=오늘 제가[jega]=저 밥을[babeul]=밥 만들게요[mandeulgeyo]=만들다 .', 'Today I’ll make dinner.', '만들게요', ['만들을게요[mandeureulgeyo]=만들다', '만드을게요[mandeueulgeyo]=만들다']),
+    ],
+    focus: ['～게요'],
+    mistakes: [
+      {
+        wrong: '제가[jega]=저 김치를[gimchireul]=김치 먹게요[meokgeyo]=먹다 .',
+        right: '제가[jega]=저 김치를[gimchireul]=김치 먹을게요[meogeulgeyo]=먹다 .',
+        why: '먹다 ends in a consonant, so it takes 을게요: 먹을게요.',
+      },
+    ],
+    related: ['geoyeyo'],
   },
 ]
 

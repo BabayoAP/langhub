@@ -207,6 +207,7 @@ export const GLOSSARY: Record<string, string> = {
   どう: 'how', ひらがな: 'hiragana', よく: 'often; well', また: 'again',
   まで: 'until, as far as (particle)', より: 'than (particle)', 五時: "five o'clock",
   こと: 'thing, fact (～たことがある = have done)', もの: 'thing (an object)',
+  だ: 'is (plain form of です)', ほう: 'side, way (～たほうがいい = had better)', つもり: 'intention, plan',
 }
 
 export const GRAMMAR_UNITS: GrammarUnit[] = [
@@ -215,6 +216,7 @@ export const GRAMMAR_UNITS: GrammarUnit[] = [
   { n: 3, title: 'Describing and asking', goal: 'Describe things, say what you like and what exists, make requests and invitations.' },
   { n: 4, title: 'Connecting ideas', goal: 'Say what is happening now, what you want to do, and why.' },
   { n: 5, title: 'More patterns', goal: 'Say from when to when, compare two things, ask permission, talk about experiences, and order events.' },
+  { n: 6, title: 'Plain forms at work', goal: 'Tell people not to do things, say what you think, do two things at once, give advice, and talk about plans.' },
 ]
 
 export const GRAMMAR: GrammarPoint[] = [
@@ -742,6 +744,103 @@ export const GRAMMAR: GrammarPoint[] = [
     focus: ['前', '後'], confusers: ['中', '今', '右'],
     mistakes: [{ wrong: '寝[ね]た=寝る 前[まえ] に 本[ほん] を 読[よ]みます=読む 。', right: '寝[ね]る=寝る 前[まえ] に 本[ほん] を 読[よ]みます=読む 。', why: '前に always takes the dictionary form, even about the past: 寝る前に, never 寝た前に.' }],
     related: ['ta-koto'],
+  },
+
+  // ---- Unit 6 ----
+  {
+    id: 'naide', unit: 6, title: 'Please don’t: ～ないでください', pattern: 'Verb-ない で ください',
+    explain: [
+      'ない-form + でください = "please don’t …": ここで食べないでください.',
+      'Making the ない-form: る-verbs drop る (食べる → 食べない). う-verbs move the last sound to the あ-row: 飲む → 飲まない, 座る → 座らない, and う becomes わ (使う → 使わない). する → しない, 来る → こない.',
+    ],
+    examples: [
+      { s: 'ここ で 食[た]べないで=食べる ください 。', en: 'Please don’t eat here.' },
+      { s: '電話[でんわ] を 使[つか]わないで=使う ください 。', en: 'Please don’t use the phone.' },
+    ],
+    exercises: [
+      { s: 'ここ に 座[すわ]らないで=座る ください 。', en: 'Please don’t sit here.', pick: { at: 2, wrong: ['座[すわ]りないで=座る', '座[すわ]るないで=座る'] } },
+      { s: 'テレビ を 見[み]ないで=見る ください 。', en: 'Please don’t watch TV.', pick: { at: 2, wrong: ['見[み]らないで=見る', '見[み]るないで=見る'] } },
+      { s: '夜[よる] は 電話[でんわ] しないで=する ください 。', en: 'Please don’t call at night.', pick: { at: 3, wrong: ['すないで=する', 'さないで=する'] } },
+    ],
+    focus: ['～ないで'],
+    mistakes: [{ wrong: 'ここ で 食[た]べません=食べる ください 。', right: 'ここ で 食[た]べないで=食べる ください 。', why: 'ください needs ないで before it: 食べないでください. ません ends a sentence; it can’t make a request.' }],
+    related: ['te-kudasai'],
+  },
+  {
+    id: 'to-omoimasu', unit: 6, title: 'I think: ～と思います', pattern: 'Plain form と 思います',
+    explain: [
+      'Plain form + と思います = "I think …": 明日は雨だと思います "I think it will rain tomorrow".',
+      'Plain forms: verbs in dictionary form (来る), い-adjectives as they are (楽しい), nouns and な-adjectives + だ (雨だ, きれいだ).',
+    ],
+    examples: [
+      { s: '明日[あした] は 雨[あめ] だ と 思[おも]います=思う 。', en: 'I think it will rain tomorrow.' },
+      { s: 'この 本[ほん] は 高[たか]い と 思[おも]います=思う 。', en: 'I think this book is expensive.' },
+    ],
+    exercises: [
+      { s: '田中さん は 来[く]る=来る と 思[おも]います=思う 。', en: 'I think Mr. Tanaka will come.' },
+      { s: '日本語[にほんご] は 楽[たの]しい と 思[おも]います=思う 。', en: 'I think Japanese is fun.' },
+      { s: '京都[きょうと] は きれい だ と 思[おも]います=思う 。', en: 'I think Kyoto is beautiful.' },
+    ],
+    focus: ['と'], confusers: ['が', 'を', 'に'],
+    mistakes: [{ wrong: '明日[あした] は 雨[あめ] と 思[おも]います=思う 。', right: '明日[あした] は 雨[あめ] だ と 思[おも]います=思う 。', why: 'Nouns and な-adjectives need だ before と思います: 雨だと思います.' }],
+    related: ['to'],
+  },
+  {
+    id: 'nagara', unit: 6, title: 'While: ～ながら', pattern: 'Verb-stem ながら',
+    explain: [
+      'ます-stem + ながら = "while …": 音楽を聞きながら勉強します "I study while listening to music".',
+      'The main action comes last; ながら marks the side action. One person does both.',
+    ],
+    examples: [
+      { s: '音楽[おんがく] を 聞[き]きながら=聞く 勉強[べんきょう]します=勉強 。', en: 'I study while listening to music.' },
+      { s: 'コーヒー を 飲[の]みながら=飲む 本[ほん] を 読[よ]みます=読む 。', en: 'I read while drinking coffee.' },
+    ],
+    exercises: [
+      { s: 'テレビ を 見[み]ながら=見る ご飯[はん] を 食[た]べます=食べる 。', en: 'I eat while watching TV.', pick: { at: 2, wrong: ['見[み]るながら=見る', '見[み]てながら=見る'] } },
+      { s: '歩[ある]きながら=歩く 電話[でんわ] を します=する 。', en: 'I talk on the phone while walking.', pick: { at: 0, wrong: ['歩[ある]くながら=歩く', '歩[ある]いてながら=歩く'] } },
+      { s: '歌[うた] を 聞[き]きながら=聞く 走[はし]ります=走る 。', en: 'I run while listening to songs.', pick: { at: 2, wrong: ['聞[き]くながら=聞く', '聞[き]いてながら=聞く'] } },
+    ],
+    focus: ['～ながら'],
+    mistakes: [{ wrong: '音楽[おんがく] を 聞[き]くながら=聞く 勉強[べんきょう]します=勉強 。', right: '音楽[おんがく] を 聞[き]きながら=聞く 勉強[べんきょう]します=勉強 。', why: 'ながら attaches to the ます-stem: 聞きます → 聞きながら.' }],
+    related: ['te-imasu'],
+  },
+  {
+    id: 'hou-ga-ii', unit: 6, title: 'You should: ～たほうがいいです', pattern: 'Verb-た ほう が いい です',
+    explain: [
+      'た-form + ほうがいいです = "you’d better / you should": 早く寝たほうがいいです.',
+      '"You’d better not" uses the ない-form: 食べないほうがいいです.',
+    ],
+    examples: [
+      { s: '早[はや]く=早い 寝[ね]た=寝る ほう が いい です 。', en: 'You should go to bed early.' },
+      { s: '病院[びょういん] に 行[い]った=行く ほう が いい です よ 。', en: 'You should go to the hospital.' },
+    ],
+    exercises: [
+      { s: '水[みず] を 飲[の]んだ=飲む ほう が いい です 。', en: 'You should drink water.', pick: { at: 2, wrong: ['飲[の]みた=飲む', '飲[の]んで=飲む'] } },
+      { s: '傘[かさ] を 買[か]った=買う ほう が いい です 。', en: 'You should buy an umbrella.', pick: { at: 2, wrong: ['買[か]いた=買う', '買[か]って=買う'] } },
+      { s: 'ゆっくり 休[やす]んだ=休む ほう が いい です 。', en: 'You should get some proper rest.', pick: { at: 1, wrong: ['休[やす]みた=休む', '休[やす]んで=休む'] } },
+    ],
+    focus: ['ほう'],
+    mistakes: [{ wrong: '早[はや]く=早い 寝[ね]て=寝る ほう が いい です 。', right: '早[はや]く=早い 寝[ね]た=寝る ほう が いい です 。', why: 'ほうがいい takes the た-form: 寝る → 寝た.' }],
+    related: ['ta-koto'],
+  },
+  {
+    id: 'tsumori', unit: 6, title: 'Plans: ～つもりです', pattern: 'Verb (dictionary form) つもり です',
+    explain: [
+      'Dictionary form + つもりです = "I plan to, I intend to": 来年日本に行くつもりです.',
+      '"I don’t plan to" uses the ない-form: 行かないつもりです.',
+    ],
+    examples: [
+      { s: '来年[らいねん] 日本[にほん] に 行[い]く=行く つもり です 。', en: 'I plan to go to Japan next year.' },
+      { s: '明日[あした] は 家[いえ] で 休[やす]む=休む つもり です 。', en: 'Tomorrow I plan to rest at home.' },
+    ],
+    exercises: [
+      { s: '毎日[まいにち] 日本語[にほんご] を 勉強[べんきょう]する=勉強 つもり です 。', en: 'I plan to study Japanese every day.', pick: { at: 3, wrong: ['勉強[べんきょう]して=勉強', '勉強[べんきょう]します=勉強'] } },
+      { s: '夜[よる] すし を 作[つく]る=作る つもり です 。', en: 'I plan to make sushi tonight.', pick: { at: 3, wrong: ['作[つく]って=作る', '作[つく]ります=作る'] } },
+      { s: '来週[らいしゅう] 京都[きょうと] に 行[い]く=行く つもり です 。', en: 'I plan to go to Kyoto next week.', pick: { at: 3, wrong: ['行[い]って=行く', '行[い]きます=行く'] } },
+    ],
+    focus: ['つもり'],
+    mistakes: [{ wrong: '来年[らいねん] 日本[にほん] に 行[い]きます=行く つもり です 。', right: '来年[らいねん] 日本[にほん] に 行[い]く=行く つもり です 。', why: 'つもり follows the dictionary form: 行く, not 行きます.' }],
+    related: ['tai'],
   },
 ]
 

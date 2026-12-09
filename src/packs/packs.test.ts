@@ -3,6 +3,7 @@ import strokes from './ja/strokes.json'
 import { unknownTokens, vocabId } from '../core/lookup'
 import { lessonDrills } from '../core/grammar'
 import { parseSentence, parseToken } from '../core/tokens'
+import { accentKey, morae } from '../core/accent'
 import { PACKS, getPack } from '.'
 
 describe.each(PACKS.map((p) => [p.id, p] as const))('pack %s', (_id, pack) => {
@@ -84,5 +85,21 @@ describe('korean pack', () => {
     expect(ko.vocab.length).toBeGreaterThanOrEqual(80)
     expect(ko.grammar.length).toBeGreaterThanOrEqual(20)
     expect(ko.readings.length).toBeGreaterThanOrEqual(6)
+  })
+})
+
+describe('pitch accents', () => {
+  it('every accent key is a study word and most words have one', () => {
+    for (const pack of PACKS) {
+      if (!pack.accents) continue
+      const keys = new Set(pack.vocab.map((v) => { const t = parseToken(v.w); return accentKey(t.text, t.reading) }))
+      for (const [k, nums] of Object.entries(pack.accents)) {
+        expect(keys.has(k), k).toBe(true)
+        expect(nums.length).toBeGreaterThan(0)
+        const reading = k.split('|')[1]
+        for (const n of nums) expect(n).toBeLessThanOrEqual(morae(reading).length)
+      }
+      expect(Object.keys(pack.accents).length / pack.vocab.length).toBeGreaterThan(0.9)
+    }
   })
 })

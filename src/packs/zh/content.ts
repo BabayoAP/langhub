@@ -191,6 +191,9 @@ export const VOCAB: VocabItem[] = [
   { w: '到[dào]', m: 'to, until; to arrive' },
   { w: '点[diǎn]', m: "o'clock; a little" },
   { w: '岁[suì]', m: 'years old' },
+  { w: '回[huí]', m: 'to return, go back (回家 = go home)' },
+  { w: '生日[shēngrì]', m: 'birthday' },
+  { w: '唱[chàng]', m: 'to sing' },
 ]
 
 export const GLOSSARY: Record<string, string> = {
@@ -962,6 +965,28 @@ export const READINGS: Reading[] = [
       { s: '但是[dànshì] 我[wǒ] 每天[měitiān] 都[dōu] 学习[xuéxí] 。', en: 'But I study every day.' },
       { s: '如果[rúguǒ] 我[wǒ] 很[hěn] 忙[máng] ， 我[wǒ] 就[jiù] 在[zài] 地铁[dìtiě] 上[shang] 听[tīng] 中文[Zhōngwén] 。', en: "If I'm busy, I listen to Chinese on the subway." },
       { s: '现在[xiànzài] 我[wǒ] 能[néng] 看[kàn] 中文[Zhōngwén] 的[de] 小[xiǎo] 故事[gùshi] 了[le] 。', en: 'Now I can read short stories in Chinese.' },
+    ],
+  },
+  {
+    id: 'congzaodaowan', title: '从早到晚 · From morning to night', level: 'intermediate', grammar: ['cong-dao', 'de-shihou', 'de-complement', 'le-change', 'kuai-le'],
+    lines: [
+      { s: '我[wǒ] 从[cóng] 早上[zǎoshang] 八[bā] 点[diǎn] 到[dào] 晚上[wǎnshang] 六[liù] 点[diǎn] 工作[gōngzuò] 。', en: 'I work from eight in the morning to six in the evening.' },
+      { s: '工作[gōngzuò] 的[de] 时候[shíhou] ， 我[wǒ] 很[hěn] 忙[máng] 。', en: "When I'm working, I'm very busy." },
+      { s: '我[wǒ] 中文[Zhōngwén] 说[shuō] 得[de] 还[hái] 不[bù] 好[hǎo] 。', en: "My Chinese still isn't good." },
+      { s: '但是[dànshì] 我[wǒ] 每天[měitiān] 都[dōu] 学[xué] ， 现在[xiànzài] 我[wǒ] 会[huì] 说[shuō] 很[hěn] 多[duō] 了[le] 。', en: 'But I study every day, and now I can say a lot.' },
+      { s: '快[kuài] 六[liù] 点[diǎn] 了[le] 。', en: "It's almost six." },
+      { s: '我[wǒ] 要[yào] 回[huí] 家[jiā] 了[le] ！', en: "I'm going home now!" },
+    ],
+  },
+  {
+    id: 'meimeishengri', title: '妹妹的生日 · My sister’s birthday', level: 'intermediate', grammar: ['kuai-le', 'de-complement', 'de-shihou', 'le', 'measure'],
+    lines: [
+      { s: '明天[míngtiān] 是[shì] 我[wǒ] 妹妹[mèimei] 的[de] 生日[shēngrì] 。', en: "Tomorrow is my little sister's birthday." },
+      { s: '她[tā] 快[kuài] 十[shí] 岁[suì] 了[le] 。', en: "She's about to turn ten." },
+      { s: '她[tā] 唱歌[chànggē] 唱[chàng] 得[de] 很[hěn] 好[hǎo] 。', en: 'She sings really well.' },
+      { s: '我[wǒ] 小[xiǎo] 的[de] 时候[shíhou] 也[yě] 喜欢[xǐhuan] 唱歌[chànggē] 。', en: 'When I was little, I liked singing too.' },
+      { s: '我[wǒ] 给[gěi] 她[tā] 买[mǎi] 了[le] 一[yì]=一 本[běn] 书[shū] 。', en: 'I bought her a book.' },
+      { s: '我[wǒ] 觉得[juéde] 她[tā] 会[huì] 很[hěn] 高兴[gāoxìng] 。', en: "I think she'll be very happy." },
     ],
   },
 ]

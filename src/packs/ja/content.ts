@@ -186,6 +186,9 @@ export const VOCAB: VocabItem[] = [
   { w: '休[やす]む', m: 'to rest; to take a day off', pos: 'verb' },
   { w: '前[まえ]', m: 'before; front (～前に = before …)' },
   { w: '後[あと]', m: 'after, later (～後で = after …)' },
+  { w: '京都[きょうと]', m: 'Kyoto' },
+  { w: '去年[きょねん]', m: 'last year' },
+  { w: '日[ひ]', m: 'day (休みの日 = day off)' },
 ]
 
 export const GLOSSARY: Record<string, string> = {
@@ -851,6 +854,28 @@ export const READINGS: Reading[] = [
       { s: 'すし は 安[やす]くて=安い 、 とても おいしかった=おいしい です 。', en: 'The sushi was cheap and very good.' },
       { s: '夜[よる] は ホテル で ゆっくり 休[やす]みました=休む 。', en: 'At night I rested at the hotel.' },
       { s: 'また 行[い]きたい=行く です 。', en: 'I want to go again.' },
+    ],
+  },
+  {
+    id: 'ryokou', title: '旅行の話 · Talking about travel', level: 'intermediate', grammar: ['ta-koto', 'yori', 'kara-made', 'tai'],
+    lines: [
+      { who: 'A', s: '京都[きょうと] に 行[い]った=行く こと が あります=ある か 。', en: 'Have you ever been to Kyoto?' },
+      { who: 'B', s: 'はい 、 去年[きょねん] 行[い]きました=行く 。', en: 'Yes, I went last year.' },
+      { who: 'A', s: '京都[きょうと] は 東京[とうきょう] より 静[しず]か です か 。', en: 'Is Kyoto quieter than Tokyo?' },
+      { who: 'B', s: 'はい 、 東京[とうきょう] より 静[しず]か でした 。', en: 'Yes, it was quieter than Tokyo.' },
+      { who: 'B', s: '朝[あさ] から 夜[よる] まで お寺[てら] を 見[み]ました=見る 。', en: 'I looked at temples from morning to night.' },
+      { who: 'A', s: 'いい です ね 。 私[わたし] も 行[い]きたい=行く です 。', en: 'Sounds great. I want to go too.' },
+    ],
+  },
+  {
+    id: 'yasumi', title: '休みの日 · A day off', level: 'intermediate', grammar: ['mae-ato', 'de', 'no', 'ga-suki'],
+    lines: [
+      { s: '休[やす]み=休む の 日[ひ] は 九時[くじ] に 起[お]きます=起きる 。', en: 'On my day off I get up at nine.' },
+      { s: '朝[あさ]ご飯[はん] を 食[た]べた=食べる 後[あと] で 、 公園[こうえん] を 歩[ある]きます=歩く 。', en: 'After breakfast, I walk in the park.' },
+      { s: '昼[ひる] は 図書館[としょかん] で 本[ほん] を 読[よ]みます=読む 。', en: 'At noon I read books at the library.' },
+      { s: '図書館[としょかん] で は 静[しず]か に して=する ください 。', en: 'Please be quiet in the library.' },
+      { s: '夜[よる] は 寝[ね]る=寝る 前[まえ] に 日本語[にほんご] の 歌[うた] を 聞[き]きます=聞く 。', en: 'At night, before bed, I listen to Japanese songs.' },
+      { s: '休[やす]み=休む の 日[ひ] が 大好[だいす]き です 。', en: 'I love my days off.' },
     ],
   },
 ]

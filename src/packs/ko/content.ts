@@ -189,6 +189,11 @@ export const VOCAB: VocabItem[] = [
   { w: '노래하다[noraehada]', m: 'to sing' },
   { w: '전[jeon]', m: 'before (-기 전에 = before doing)' },
   { w: '후[hu]', m: 'after (-(으)ㄴ 후에 = after doing)' },
+  { w: '제주도[jejudo]', m: 'Jeju Island' },
+  { w: '작년[jangnyeon]', m: 'last year' },
+  { w: '따뜻하다[ttatteutada]', m: 'to be warm' },
+  { w: '도서관[doseogwan]', m: 'library' },
+  { w: '빌리다[billida]', m: 'to borrow' },
 ]
 
 export const GLOSSARY: Record<string, string> = {
@@ -1029,6 +1034,28 @@ export const READINGS: Reading[] = [
       { s: '동생은[dongsaengeun]=동생 꽃을[kkocheul]=꽃 살[sal]=사다 거예요[geoyeyo]=거 .', en: 'My younger sibling is going to buy flowers.' },
       { s: '우리[uri] 같이[gachi] 노래할까요[noraehalkkayo]=노래하다 ?', en: 'Shall we sing together?' },
       { s: '언니가[eonniga]=언니 정말[jeongmal] 좋아할[joahal]=좋아하다 거예요[geoyeyo]=거 .', en: 'My sister is really going to love it.' },
+    ],
+  },
+  {
+    id: 'yeohaeng', title: '여행 이야기 · Talking about travel', level: 'intermediate', grammar: ['jeok', 'boda', 'myeon', 'past'],
+    lines: [
+      { who: 'A', s: '제주도에[jejudoe]=제주도 간[gan]=가다 적이[jeogi]=적 있어요[isseoyo]=있다 ?', en: 'Have you ever been to Jeju Island?' },
+      { who: 'B', s: '네[ne] , 작년에[jangnyeone]=작년 갔어요[gasseoyo]=가다 .', en: 'Yes, I went last year.' },
+      { who: 'A', s: '제주도가[jejudoga]=제주도 서울보다[seoulboda]=서울 따뜻해요[ttatteutaeyo]=따뜻하다 ?', en: 'Is Jeju warmer than Seoul?' },
+      { who: 'B', s: '네[ne] , 서울보다[seoulboda]=서울 더[deo] 따뜻해요[ttatteutaeyo]=따뜻하다 .', en: "Yes, it's warmer than Seoul." },
+      { who: 'B', s: '시간이[sigani]=시간 있으면[isseumyeon]=있다 같이[gachi] 가요[gayo]=가다 !', en: "If you have time, let's go together!" },
+      { who: 'A', s: '좋아요[joayo]=좋다 ! 다음에[daeume]=다음 꼭[kkok] 가요[gayo]=가다 .', en: "Great! Let's definitely go next time." },
+    ],
+  },
+  {
+    id: 'doseogwan', title: '도서관에서 · At the library', level: 'intermediate', grammar: ['ado-dwaeyo', 'jeone-hue', 'seyo', 'an'],
+    lines: [
+      { who: 'A', s: '여기서[yeogiseo]=여기 공부해도[gongbuhaedo]=공부하다 돼요[dwaeyo]=되다 ?', en: 'May I study here?' },
+      { who: 'B', s: '네[ne] , 앉으세요[anjeuseyo]=앉다 .', en: 'Yes, have a seat.' },
+      { who: 'A', s: '커피를[keopireul]=커피 마셔도[masyeodo]=마시다 돼요[dwaeyo]=되다 ?', en: 'May I drink coffee?' },
+      { who: 'B', s: '아니요[aniyo] , 안[an] 돼요[dwaeyo]=되다 . 물은[mureun]=물 괜찮아요[gwaenchanayo]=괜찮다 .', en: "No, you can't. Water is fine." },
+      { who: 'A', s: '책을[chaegeul]=책 빌려도[billyeodo]=빌리다 돼요[dwaeyo]=되다 ?', en: 'May I borrow books?' },
+      { who: 'B', s: '네[ne] , 가기[gagi]=가다 전에[jeone]=전 여기에[yeogie]=여기 오세요[oseyo]=오다 .', en: 'Yes, come here before you leave.' },
     ],
   },
 ]

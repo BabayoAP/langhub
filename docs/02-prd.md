@@ -75,6 +75,9 @@ Chinese and Japanese had only 4 short stories each. +6 each (zh: 我的家, 你�
 ### Grammar unit 5 (2026-12-09)
 zh "Telling more": Verb + 得 complement, sentence-final 了 (change / not anymore), 快 … 了, …的时候, 从 … 到. ja "More patterns": から … まで, より, ～てもいいですか, ～たことがあります, 前に / 後で. Each with explanation, 2 examples, 3-4 exercises, a common mistake and recorded audio. Distractors were checked by hand so no "wrong" option is also grammatical (e.g. 東京に電車で行きます, 我们就到了 were dropped). New words: zh 时候, 从, 到, 点, 岁 (+得); ja 前, 後 (+まで, より, こと, もの). zh 25 points, ja 26. Korean got the same unit 5 the next run: -(으)면, 보다 (더), -아/어도 돼요?, -(으)ㄴ 적이 있어요, -기 전에 / -(으)ㄴ 후에 (ko 27 points; +전, 후 and glossary 더, 되다, 적). Claude-written, unchecked (D3).
 
+### Unit-5 stories (2026-12-09)
++2 intermediate stories per language built on the unit-5 grammar, so those points have "See it in a story" links: zh 从早到晚, 妹妹的生日; ja 旅行の話, 休みの日; ko 여행 이야기, 도서관에서. New words: zh 回, 生日, 唱; ja 京都, 去年, 日; ko 제주도, 작년, 따뜻하다, 도서관, 빌리다. 12 stories per language. Claude-written, unchecked (D3).
+
 ### Korean stories 2 (2026-12-08)
 Korean had 6 stories, all beginner. +4: 날씨 and 카페에서 (elementary), 서울 여행 and 생일 (intermediate), tagged with their grammar (past, -아서, 안, -지만, -(으)ㄹ 거예요, -세요/주세요, -(으)ㄹ까요, -고, -(으)ㄹ 수 있어요, -고 싶어요, 못, -고 있어요). +15 words (비, 케이크, 괜찮다, 서울, 시장, 떡볶이, 물어보다, 생일, 선물, 만들다, 꽃, 노래하다…), glossary entries, recorded audio. Each language now has 10 stories over three levels. Claude-written, unchecked (D3).
 

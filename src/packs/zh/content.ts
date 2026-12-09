@@ -751,7 +751,7 @@ export const GRAMMAR: GrammarPoint[] = [
 
 export const READINGS: Reading[] = [
   {
-    id: 'yitian', title: '我的一天 · My day', level: 'beginner',
+    id: 'yitian', title: '我的一天 · My day', level: 'beginner', grammar: ['shi', 'hen', 'bu-mei', 'time-order'],
     lines: [
       { s: '你好[nǐhǎo] ！ 我[wǒ] 叫[jiào] 小明[Xiǎomíng] 。', en: "Hello! I'm Xiao Ming." },
       { s: '我[wǒ] 是[shì] 学生[xuésheng] 。', en: 'I am a student.' },
@@ -762,7 +762,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'wojia', title: '我的家 · My family', level: 'beginner',
+    id: 'wojia', title: '我的家 · My family', level: 'beginner', grammar: ['you', 'ye-dou', 'measure', 'shi'],
     lines: [
       { s: '我[wǒ] 家[jiā] 有[yǒu] 四[sì] 个[gè] 人[rén] 。', en: 'There are four people in my family.' },
       { s: '爸爸[bàba] 是[shì] 医生[yīshēng] 。', en: 'My dad is a doctor.' },
@@ -773,7 +773,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'xihuan', title: '你喜欢什么 · What do you like?', level: 'beginner',
+    id: 'xihuan', title: '你喜欢什么 · What do you like?', level: 'beginner', grammar: ['ma', 'ne', 'ye-dou', 'ba'],
     lines: [
       { who: 'A', s: '你[nǐ] 喜欢[xǐhuan] 喝[hē] 咖啡[kāfēi] 吗[ma] ？', en: 'Do you like coffee?' },
       { who: 'B', s: '不[bù] 喜欢[xǐhuan] 。 我[wǒ] 喜欢[xǐhuan] 喝[hē] 茶[chá] 。 你[nǐ] 呢[ne] ？', en: "No. I like tea. And you?" },
@@ -784,7 +784,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'shangdian', title: '在商店 · At the shop', level: 'elementary',
+    id: 'shangdian', title: '在商店 · At the shop', level: 'elementary', grammar: ['xiang-yao', 'qwords', 'measure'],
     lines: [
       { who: 'A', s: '你好[nǐhǎo] ！ 你[nǐ] 想[xiǎng] 买[mǎi] 什么[shénme] ？', en: 'Hello! What would you like to buy?' },
       { who: 'B', s: '我[wǒ] 想[xiǎng] 买[mǎi] 苹果[píngguǒ] 。', en: "I'd like to buy apples." },
@@ -795,7 +795,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'zhoumo', title: '周末 · The weekend', level: 'elementary',
+    id: 'zhoumo', title: '周末 · The weekend', level: 'elementary', grammar: ['le', 'zai', 'hen'],
     lines: [
       { s: '昨天[zuótiān] 天气[tiānqì] 很[hěn] 好[hǎo] 。', en: 'The weather was nice yesterday.' },
       { s: '我[wǒ] 和[hé] 朋友[péngyou] 一起[yìqǐ] 去[qù] 了[le] 公园[gōngyuán] 。', en: 'My friend and I went to the park together.' },
@@ -805,7 +805,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'xiayu', title: '下雨了 · It’s raining', level: 'elementary',
+    id: 'xiayu', title: '下雨了 · It’s raining', level: 'elementary', grammar: ['yinwei', 'zhengzai', 'bu-mei', 'le'],
     lines: [
       { s: '今天[jīntiān] 下雨[xiàyǔ] 了[le] 。', en: "It's raining today." },
       { s: '因为[yīnwèi] 下雨[xiàyǔ] ， 所以[suǒyǐ] 我[wǒ] 没[méi] 去[qù] 公园[gōngyuán] 。', en: "Because it's raining, I didn't go to the park." },
@@ -817,7 +817,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'yiyuan', title: '去医院 · Seeing the doctor', level: 'elementary',
+    id: 'yiyuan', title: '去医院 · Seeing the doctor', level: 'elementary', grammar: ['le', 'hui-neng'],
     lines: [
       { s: '昨天[zuótiān] 我[wǒ] 头[tóu] 疼[téng] 。', en: 'Yesterday I had a headache.' },
       { s: '我[wǒ] 去[qù] 了[le] 医院[yīyuàn] 。', en: 'I went to the hospital.' },
@@ -828,7 +828,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'ditie', title: '坐地铁 · Taking the subway', level: 'intermediate',
+    id: 'ditie', title: '坐地铁 · Taking the subway', level: 'intermediate', grammar: ['zai', 'bi', 'time-order', 'you'],
     lines: [
       { s: '我[wǒ] 每天[měitiān] 坐[zuò] 地铁[dìtiě] 去[qù] 工作[gōngzuò] 。', en: 'I take the subway to work every day.' },
       { s: '地铁[dìtiě] 上[shang] 人[rén] 很[hěn] 多[duō] 。', en: 'There are a lot of people on the subway.' },
@@ -838,7 +838,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'beijing', title: '我去过北京 · I’ve been to Beijing', level: 'intermediate',
+    id: 'beijing', title: '我去过北京 · I’ve been to Beijing', level: 'intermediate', grammar: ['guo', 'bi', 'yinwei', 'hui-neng', 'le'],
     lines: [
       { s: '我[wǒ] 去[qù] 过[guo] 北京[Běijīng] 。', en: "I've been to Beijing." },
       { s: '北京[Běijīng] 很[hěn] 大[dà] ， 人[rén] 也[yě] 很[hěn] 多[duō] 。', en: 'Beijing is big, and there are lots of people.' },
@@ -849,7 +849,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'xuezhongwen', title: '学中文 · Learning Chinese', level: 'intermediate',
+    id: 'xuezhongwen', title: '学中文 · Learning Chinese', level: 'intermediate', grammar: ['le', 'bi', 'hui-neng', 'ye-dou'],
     lines: [
       { s: '我[wǒ] 已经[yǐjīng] 学[xué] 了[le] 三[sān] 个[ge]=个 月[yuè] 中文[Zhōngwén] 了[le] 。', en: "I've been learning Chinese for three months now." },
       { s: '我[wǒ] 觉得[juéde] 声调[shēngdiào] 很[hěn] 难[nán] 。', en: 'I find the tones hard.' },

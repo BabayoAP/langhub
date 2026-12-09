@@ -13,16 +13,25 @@ export function newWordsLeft(pack: LanguagePack, lang: LangProgress, settings: S
   return Math.max(0, Math.min(settings.newPerDay - used, unseen))
 }
 
-/** Unread story with the highest share of known words (most comprehensible input). */
+const LEVEL_RANK: Record<Reading['level'], number> = { beginner: 0, elementary: 1, intermediate: 2 }
+
+/** Unread story that is easiest to follow: lowest level, then fewest grammar points not yet
+ *  learned, then the highest share of known words (comprehensible input). Nothing is locked. */
 export function bestReading(pack: LanguagePack, lang: LangProgress): Reading | undefined {
-  const unread = pack.readings.filter((r) => !lang.readingsDone.includes(r.id))
+  const key = (r: Reading) => [
+    LEVEL_RANK[r.level],
+    (r.grammar ?? []).filter((id) => !lang.grammarCards?.[id]).length,
+    -coverage(pack, r.lines.map((l) => l.s), (id) => !!lang.cards[id]).ratio,
+  ]
   let best: Reading | undefined
-  let score = -1
-  for (const r of unread) {
-    const c = coverage(pack, r.lines.map((l) => l.s), (id) => !!lang.cards[id]).ratio
-    if (c > score) {
+  let bestKey: number[] = []
+  for (const r of pack.readings) {
+    if (lang.readingsDone.includes(r.id)) continue
+    const k = key(r)
+    const i = k.findIndex((v, j) => v !== bestKey[j])
+    if (!best || (i >= 0 && k[i] < bestKey[i])) {
       best = r
-      score = c
+      bestKey = k
     }
   }
   return best

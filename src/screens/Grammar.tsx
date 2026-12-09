@@ -4,7 +4,7 @@ import { useSession } from '../app/session'
 import { useApp } from '../app/store'
 import { shuffle } from '../core/exercises'
 import {
-  byUnit, checkTyped, dueGrammar, grammarStatus, learnedGrammar, lessonDrills, reviewDrills, scheduleGrammar,
+  byUnit, checkTyped, storiesFor, dueGrammar, grammarStatus, learnedGrammar, lessonDrills, reviewDrills, scheduleGrammar,
   type Drill, type GrammarStatus,
 } from '../core/grammar'
 import { checkDictation } from '../core/listening'
@@ -125,10 +125,7 @@ export function GrammarView({ id }: { id: string }) {
   const st = grammarStatus(g, lang)
   const unit = pack.grammarUnits?.find((u) => u.n === g.unit)
   const related = (g.related ?? []).map((r) => pack.grammar.find((x) => x.id === r)).filter((x): x is GrammarPoint => !!x)
-  const words = new Set((g.focus ?? []).filter((f) => !f.startsWith('～')))
-  const seenIn = words.size
-    ? pack.readings.filter((r) => r.lines.some((l) => parseSentence(l.s).some((t) => words.has(t.text) || words.has(t.lemma))))
-    : []
+  const seenIn = storiesFor(pack, g.id)
   return (
     <div>
       <PageTitle back="/grammar">
@@ -192,7 +189,10 @@ export function GrammarView({ id }: { id: string }) {
               <div className="mb-2 text-sm font-extrabold uppercase text-mute">See it in a story</div>
               <div className="flex flex-wrap gap-2">
                 {seenIn.map((r) => (
-                  <a key={r.id} lang={pack.locale} href={`#/read/${r.id}`} className="rounded-xl bg-gray-100 px-3 py-1 font-bold hover:bg-gray-200">{r.title}</a>
+                  <a key={r.id} lang={pack.locale} href={`#/read/${r.id}`} className="rounded-xl bg-gray-100 px-3 py-1 font-bold hover:bg-gray-200">
+                    {lang.readingsDone.includes(r.id) && <span className="text-brand-600">✓ </span>}
+                    {r.title}
+                  </a>
                 ))}
               </div>
             </div>

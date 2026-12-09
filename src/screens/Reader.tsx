@@ -8,6 +8,7 @@ import { newCard } from '../core/srs'
 import { parseSentence, sentenceText, type Token } from '../core/tokens'
 import type { Dictionary, Reading } from '../core/types'
 import { addCloze, hasCloze } from '../core/cloze'
+import { storyGrammar } from '../core/grammar'
 import { AccentReading, AudioButton, Empty, PageTitle, ReportButton, Sentence, VoiceNotice } from '../ui/kit'
 
 const COVER_COLOR = { good: 'bg-brand-100 text-brand-700', ok: 'bg-amber-100 text-amber-700', hard: 'bg-rose-100 text-rose-600' }
@@ -24,6 +25,8 @@ export function ReaderList() {
           const deckEmpty = !Object.keys(lang.cards).length
           const cov = coverage(pack, r.lines.map((l) => l.s), (id) => !!lang.cards[id])
           const lbl = coverageLabel(cov.ratio)
+          const gram = storyGrammar(pack, r)
+          const gramNew = gram.filter((g) => !lang.grammarCards?.[g.id]).length
           return (
             <a key={r.id} href={`#/read/${r.id}`} className="card flex flex-col gap-2 p-5 transition-transform hover:-translate-y-0.5">
               <div className="flex items-center justify-between">
@@ -32,7 +35,15 @@ export function ReaderList() {
               </div>
               <div lang={pack.locale} className="text-lg font-black">{r.title}</div>
               <div className="flex items-center justify-between text-sm font-bold text-mute">
-                <span>{r.lines.length} lines</span>
+                <span>
+                  {r.lines.length} lines
+                  {gram.length > 0 && (
+                    <span title={gram.map((g) => g.title).join(' · ')}>
+                      {' · '}
+                      {gramNew ? `${gramNew} new grammar point${gramNew > 1 ? 's' : ''}` : '✓ grammar learned'}
+                    </span>
+                  )}
+                </span>
                 {deckEmpty ? (
                   <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-extrabold">{cov.total} words</span>
                 ) : (
@@ -227,6 +238,7 @@ export function ReaderView({ id, story, mine }: { id: string; story?: Reading; m
         <span lang={pack.locale}>{r.title}</span>
       </PageTitle>
       <VoiceNotice />
+      <StoryGrammar r={r} />
       <div className="my-4 flex flex-wrap items-center gap-2">
         <AudioButton text={lineText} label="Read the whole story aloud" />
         <span className="font-bold text-mute">Listen to the whole story</span>
@@ -328,6 +340,30 @@ export function ReaderView({ id, story, mine }: { id: string; story?: Reading; m
           </div>
         </div>
       )}
+    </div>
+  )
+}
+
+/** The grammar points a story features, each linking to its lesson; learned ones are ticked. */
+function StoryGrammar({ r }: { r: Reading }) {
+  const { pack, lang } = useApp()
+  const points = storyGrammar(pack, r)
+  if (!points.length) return null
+  return (
+    <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+      <span className="font-extrabold uppercase text-mute">Grammar in this story</span>
+      {points.map((g) => {
+        const learned = !!lang.grammarCards?.[g.id]
+        return (
+          <a
+            key={g.id} href={`#/grammar/${g.id}`} lang={pack.locale}
+            title={learned ? 'Learned' : 'Not learned yet: open the lesson'}
+            className={`rounded-xl px-2.5 py-1 font-bold ${learned ? 'bg-brand-100 text-brand-700' : 'bg-gray-100 hover:bg-gray-200'}`}
+          >
+            {learned ? '✓ ' : ''}{g.title}
+          </a>
+        )
+      })}
     </div>
   )
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import strokes from './ja/strokes.json'
 import { unknownTokens, vocabId } from '../core/lookup'
-import { lessonDrills } from '../core/grammar'
+import { focusIndex, lessonDrills } from '../core/grammar'
 import { parseSentence, parseToken } from '../core/tokens'
 import { accentKey, morae } from '../core/accent'
 import { PACKS, getPack } from '.'
@@ -101,5 +101,21 @@ describe('pitch accents', () => {
       }
       expect(Object.keys(pack.accents).length / pack.vocab.length).toBeGreaterThan(0.9)
     }
+  })
+})
+
+describe('story grammar tags', () => {
+  it('point at real grammar whose key words appear in the story', () => {
+    const problems: string[] = []
+    for (const pack of PACKS)
+      for (const r of pack.readings) {
+        if (!r.grammar?.length) problems.push(`${pack.id}/${r.id}: no grammar tags`)
+        for (const id of r.grammar ?? []) {
+          const g = pack.grammar.find((x) => x.id === id)
+          if (!g) problems.push(`${pack.id}/${r.id}: unknown grammar ${id}`)
+          else if (g.focus?.length && !r.lines.some((l) => focusIndex(l.s, g.focus) >= 0)) problems.push(`${pack.id}/${r.id}: ${id} not in the story`)
+        }
+      }
+    expect(problems).toEqual([])
   })
 })

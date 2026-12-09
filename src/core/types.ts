@@ -102,6 +102,8 @@ export interface Reading {
   id: string
   title: string
   level: 'beginner' | 'elementary' | 'intermediate'
+  /** Grammar points the story features (ids), linked both ways in the UI. */
+  grammar?: string[]
   lines: { s: SentenceStr; en: string; who?: string }[]
 }
 

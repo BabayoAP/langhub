@@ -12,7 +12,7 @@ Sources for research-backed items: r/LearnJapanese threads and WaniKani forum (v
 - **Anki deck import/export (.apkg)**. · Popular request, but .apkg is SQLite in a zip: heavy. · Confident if the user has existing decks to bring over.
 - **Cloud sync + accounts** (Supabase). · Personal use works with export/import; only needed for multiple devices or selling. · Confident when a second device is in daily use.
 - **AI tutor / conversation practice.** · Cost per use, and accuracy for beginners. · Confident if it's ever sold; the Claude API fits this.
-- **Story-based units** (readings that unlock after their grammar point). · Ties F5 and F6 together, but locks content. · Test whether gating feels motivating or restrictive.
+- _(built 2026-12-08 without locking, branch `story-grammar`; see PRD)_ **Story-based units** (readings that unlock after their grammar point). · Ties F5 and F6 together, but locks content. · Test whether gating feels motivating or restrictive.
 
 Added by /away 2026-12-08:
 - **Study reminders** (PWA notification at a chosen time). · Reliable web push needs a server (or the app open); local-only scheduling is flaky on phones. · Confident if the app gets deployed and a push service is acceptable.

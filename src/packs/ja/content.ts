@@ -642,7 +642,7 @@ export const GRAMMAR: GrammarPoint[] = [
 
 export const READINGS: Reading[] = [
   {
-    id: 'jikoshoukai', title: '自己紹介 · Introducing myself', level: 'beginner',
+    id: 'jikoshoukai', title: '自己紹介 · Introducing myself', level: 'beginner', grammar: ['wa-desu', 'wo-masu', 'to', 'ga-suki'],
     lines: [
       { s: 'はじめまして 。', en: 'Nice to meet you.' },
       { s: '私[わたし] は アキ です 。', en: 'I am Aki.' },
@@ -653,7 +653,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'asa', title: '毎日の朝 · My mornings', level: 'beginner',
+    id: 'asa', title: '毎日の朝 · My mornings', level: 'beginner', grammar: ['wa-desu', 'wo-masu', 'ni-iku', 'de', 'no'],
     lines: [
       { s: '私[わたし] は 毎日[まいにち] 六時[ろくじ] に 起[お]きます=起きる 。', en: 'I get up at six every day.' },
       { s: '朝[あさ]ご飯[はん] を 食[た]べます=食べる 。', en: 'I eat breakfast.' },
@@ -663,7 +663,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'kazoku', title: '私の家族 · My family', level: 'beginner',
+    id: 'kazoku', title: '私の家族 · My family', level: 'beginner', grammar: ['wa-desu', 'no', 'mo', 'aru-iru'],
     lines: [
       { s: '私[わたし] の 家族[かぞく] は 四人[よにん] です 。', en: 'There are four people in my family.' },
       { s: '父[ちち] は 医者[いしゃ] です 。', en: 'My father is a doctor.' },
@@ -674,7 +674,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'ame', title: '雨の日 · A rainy day', level: 'beginner',
+    id: 'ame', title: '雨の日 · A rainy day', level: 'beginner', grammar: ['te-imasu', 'kara', 'de', 'i-adj', 'mashita'],
     lines: [
       { s: '今日[きょう] は 雨[あめ] が 降[ふ]って=降る います=いる 。', en: "It's raining today." },
       { s: '寒[さむ]い です 。', en: "It's cold." },
@@ -685,7 +685,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'shuumatsu', title: '週末 · The weekend', level: 'elementary',
+    id: 'shuumatsu', title: '週末 · The weekend', level: 'elementary', grammar: ['mashita', 'i-adj', 'to', 'de'],
     lines: [
       { s: '昨日[きのう] は 土曜日[どようび] でした 。', en: 'Yesterday was Saturday.' },
       { s: '天気[てんき] が とても よかった=いい です 。', en: 'The weather was very nice.' },
@@ -696,7 +696,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'kafe', title: 'カフェで · At the café', level: 'elementary',
+    id: 'kafe', title: 'カフェで · At the café', level: 'elementary', grammar: ['ka', 'mo'],
     lines: [
       { who: 'A', s: 'いらっしゃいませ 。', en: 'Welcome!' },
       { who: 'B', s: 'コーヒー を 一[ひと]つ ください 。', en: 'One coffee, please.' },
@@ -707,7 +707,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'yakusoku', title: '日曜日の約束 · Sunday plans', level: 'elementary',
+    id: 'yakusoku', title: '日曜日の約束 · Sunday plans', level: 'elementary', grammar: ['mashou', 'tai', 'de', 'ka'],
     lines: [
       { who: 'A', s: '日曜日[にちようび] に 一緒[いっしょ]に 映画[えいが] を 見[み]ません=見る か 。', en: 'Would you like to see a movie together on Sunday?' },
       { who: 'B', s: 'いい です ね 。 何[なに] を 見[み]たい=見る です か 。', en: 'Sounds good. What do you want to see?' },
@@ -718,7 +718,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'eki', title: '駅で · Asking the way', level: 'intermediate',
+    id: 'eki', title: '駅で · Asking the way', level: 'intermediate', grammar: ['te-kudasai', 'ka', 'kosoado', 'ni-iku'],
     lines: [
       { who: 'A', s: 'すみません 、 駅[えき] は どこ です か 。', en: 'Excuse me, where is the station?' },
       { who: 'B', s: '駅[えき] です か 。 この 道[みち] を まっすぐ 行[い]って=行く ください 。', en: 'The station? Go straight along this road.' },
@@ -729,7 +729,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'benkyou', title: '日本語の勉強 · Studying Japanese', level: 'intermediate',
+    id: 'benkyou', title: '日本語の勉強 · Studying Japanese', level: 'intermediate', grammar: ['te-imasu', 'kara', 'tai', 'i-adj', 'mo'],
     lines: [
       { s: '私[わたし] は 今年[ことし] から 日本語[にほんご] を 勉強[べんきょう]して=勉強 います=いる 。', en: "I've been studying Japanese since this year." },
       { s: 'ひらがな は 簡単[かんたん] でした が 、 漢字[かんじ] は 難[むずか]しい です 。', en: 'Hiragana was easy, but kanji is hard.' },
@@ -740,7 +740,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'toukyou', title: '東京の一日 · A day in Tokyo', level: 'intermediate',
+    id: 'toukyou', title: '東京の一日 · A day in Tokyo', level: 'intermediate', grammar: ['mashita', 'i-adj', 'na-adj', 'tai', 'de'],
     lines: [
       { s: '先週[せんしゅう] 東京[とうきょう] に 行[い]きました=行く 。', en: 'Last week I went to Tokyo.' },
       { s: '東京[とうきょう] は とても 大[おお]きくて=大きい 、 人[ひと] が 多[おお]かった=多い です 。', en: 'Tokyo was very big, and there were a lot of people.' },

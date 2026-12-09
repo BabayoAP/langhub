@@ -6,7 +6,12 @@ import { readFileSync, writeFileSync } from 'node:fs'
 const src = ['src/packs/ja/kana.ts', 'src/packs/ja/kanji.ts'].map((f) => readFileSync(f, 'utf8')).join('\n')
 const hira = [...new Set(src.match(/[ぁ-ん]/g))]
 const kata = hira.map((c) => String.fromCharCode(c.charCodeAt(0) + 0x60))
-const kanji = [...new Set(readFileSync('src/packs/ja/kanji.ts', 'utf8').match(/K\('(.)'/g).map((m) => m[3]))]
+// Every kanji in the kanji lessons and anywhere in the Japanese content (vocab, grammar, stories),
+// so stroke animations and handwriting lookup cover all of them.
+const kanji = [...new Set([
+  ...readFileSync('src/packs/ja/kanji.ts', 'utf8').match(/K\('(.)'/g).map((m) => m[3]),
+  ...(readFileSync('src/packs/ja/content.ts', 'utf8').match(/[\u4e00-\u9fff々]/g) ?? []),
+])]
 const chars = [...hira, ...kata, ...kanji]
 
 const out = {}

@@ -7,7 +7,7 @@ export interface NavItem { path: string; label: string; icon: string }
 export interface NavSection { title: string; items: NavItem[] }
 
 /** Sidebar layout: learn new things, practice what you know, look things up. */
-export function navSections(hasSounds: boolean, hasTones: boolean, hasLab = false): NavSection[] {
+export function navSections(hasSounds: boolean, hasTones: boolean, hasLab = false, hasDraw = false): NavSection[] {
   return [
     {
       title: 'Learn',
@@ -34,6 +34,7 @@ export function navSections(hasSounds: boolean, hasTones: boolean, hasLab = fals
       title: 'Library',
       items: [
         { path: '/words', label: 'My words', icon: '🗂️' },
+        ...(hasDraw ? [{ path: '/draw', label: 'Draw to look up', icon: '🖌️' }] : []),
         { path: '/stats', label: 'Stats', icon: '📊' },
         { path: '/method', label: 'How it works', icon: '💡' },
       ],
@@ -104,7 +105,7 @@ function Stats() {
 
 export function Shell({ route, children }: { route: string[]; children: ReactNode }) {
   const { pack, toast } = useApp()
-  const sections = navSections(!!pack.sounds, !!pack.tones, !!pack.builder)
+  const sections = navSections(!!pack.sounds, !!pack.tones, !!pack.builder, pack.strokes.type !== 'none')
   const current = '/' + (route[0] ?? '')
   return (
     <div className="min-h-screen pb-24 md:pb-8 md:pl-60">

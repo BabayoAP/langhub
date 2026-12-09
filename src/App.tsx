@@ -13,6 +13,7 @@ import { Settings } from './screens/Settings'
 import { Shadow } from './screens/Shadow'
 import { Learn, Review, Words } from './screens/Srs'
 import { Stats } from './screens/Stats'
+import { Draw } from './screens/Draw'
 import { Sounds, ToneDrill, Tones } from './screens/Tones'
 import { Shell } from './ui/Shell'
 import { ReminderTimer } from './app/reminder'
@@ -59,6 +60,7 @@ function Routes() {
     case 'sounds': page = <Sounds />; break
     case 'stats': page = <Stats />; break
     case 'words': page = <Words />; break
+    case 'draw': page = <Draw />; break
     case 'settings': page = <Settings />; break
     case 'method': page = <Method />; break
     case 'more': page = <More />; break

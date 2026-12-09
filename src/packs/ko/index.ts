@@ -9,6 +9,7 @@ export const ko: LanguagePack = {
   native: '한국어',
   badge: '한',
   locale: 'ko-KR',
+  spaced: true,
   beta: true,
   readingLabel: 'Romanization',
   scripts: HANGUL_SETS,

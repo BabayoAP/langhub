@@ -39,6 +39,7 @@ export function Word({ t, className = '', readings }: { t: Token | string; class
 
 /** A sentence; tokens are tappable when onTap is given. */
 export function Sentence({ s, onTap, active, className = '' }: { s: string; onTap?: (t: Token, i: number) => void; active?: string; className?: string }) {
+  const { pack } = useApp()
   const toks = parseSentence(s)
   const word = (t: Token, i: number) =>
     t.punct || !onTap ? (
@@ -57,11 +58,13 @@ export function Sentence({ s, onTap, active, className = '' }: { s: string; onTa
   toks.forEach((t, i) => (t.punct && groups.length ? groups[groups.length - 1].push(i) : groups.push([i])))
   return (
     <span className={`leading-[2.4] ${className}`}>
-      {groups.map((g) =>
-        g.length === 1 ? word(toks[g[0]], g[0]) : (
+      {groups.map((g, n) => {
+        const el = g.length === 1 ? word(toks[g[0]], g[0]) : (
           <span key={'g' + g[0]} className="whitespace-nowrap">{g.map((i) => word(toks[i], i))}</span>
-        ),
-      )}
+        )
+        // Spaced scripts (Korean) need a real space between words, so text wraps and copies correctly.
+        return pack.spaced && n ? [' ', el] : el
+      })}
     </span>
   )
 }

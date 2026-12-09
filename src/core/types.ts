@@ -194,6 +194,8 @@ export interface LanguagePack {
   badge: string
   /** BCP-47 tag for TTS and for the `lang` attribute (affects glyph shapes). */
   locale: string
+  /** Words are separated by spaces in writing (Korean). Display, speech and audio keys follow it. */
+  spaced?: boolean
   /** Locale for the variant script, e.g. "zh-TW". */
   altLocale?: string
   beta?: boolean

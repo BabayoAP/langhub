@@ -6,11 +6,10 @@ import { shadowLines } from '../core/listening'
 import { contourOf, pitchSupported } from '../core/pitchAudio'
 import { recordingSupported, startRecording, type Recording } from '../core/recorder'
 import { recordingUrl } from '../core/tts'
-import { parseSentence } from '../core/tokens'
+import { sentenceText } from '../core/tokens'
 import { Empty, Sentence } from '../ui/kit'
 import { Focus } from '../ui/Shell'
 
-const plain = (s: string) => parseSentence(s).map((t) => t.text).join('')
 
 type Curves = { model: number[]; mine: number[] }
 type Melody = { state: 'checking' } | { state: 'none'; why: string } | ({ state: 'done' } & Curves)
@@ -56,7 +55,7 @@ export function Shadow() {
 
   const line = lines[i]
   useEffect(() => {
-    if (line) say(plain(line.s))
+    if (line) say(sentenceText(line.s, undefined, pack.spaced))
     // Play once per line (say is recreated on every render).
   }, [line])
 
@@ -100,7 +99,7 @@ export function Shadow() {
     setMelody({ state: 'checking' })
     try {
       if (modelCurve.current?.line !== i) {
-        const curve = recordingUrl(plain(line.s), pack.locale).then((u) => (u ? contourOf(u) : null))
+        const curve = recordingUrl(sentenceText(line.s, undefined, pack.spaced), pack.locale).then((u) => (u ? contourOf(u) : null))
         modelCurve.current = { line: i, curve }
       }
       const [model, mine] = await Promise.all([modelCurve.current.curve, contourOf(blob)])
@@ -129,7 +128,7 @@ export function Shadow() {
         </div>
 
         <div className="card flex flex-col items-center gap-4 p-6 text-center">
-          <button className="btn btn-sky" onClick={() => say(plain(line.s))}>🔊 Hear it</button>
+          <button className="btn btn-sky" onClick={() => say(sentenceText(line.s, undefined, pack.spaced))}>🔊 Hear it</button>
           {showText ? (
             <div className="text-3xl" lang={textLocale}>
               <Sentence s={line.s} />
@@ -153,7 +152,7 @@ export function Shadow() {
             {url && (
               <>
                 <button className="btn btn-ghost" onClick={() => audio.current?.play()}>▶ Mine</button>
-                <button className="btn btn-ghost" onClick={() => say(plain(line.s))}>▶ Model</button>
+                <button className="btn btn-ghost" onClick={() => say(sentenceText(line.s, undefined, pack.spaced))}>▶ Model</button>
                 <audio ref={audio} src={url} />
               </>
             )}

@@ -3,7 +3,7 @@
 // Usage: node scripts/gen-audio.mjs [lang...]
 import { createServer } from 'vite'
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, writeFileSync, readdirSync } from 'node:fs'
+import { existsSync, mkdirSync, writeFileSync, readdirSync, unlinkSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -13,10 +13,11 @@ const only = process.argv.slice(2)
 
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
 const { PACKS } = await server.ssrLoadModule('/src/packs/index.ts')
-const { parseSentence } = await server.ssrLoadModule('/src/core/tokens.ts')
+const { sentenceText } = await server.ssrLoadModule('/src/core/tokens.ts')
 const { audioKey } = await server.ssrLoadModule('/src/core/audioKey.ts')
 
-const plain = (s) => parseSentence(s).map((t) => t.text).join('')
+// Must match what the player is asked to say (spaced packs keep spaces between words).
+const plain = (s, spaced) => sentenceText(s, undefined, spaced)
 
 function harvest(pack) {
   const out = new Set()
@@ -24,7 +25,7 @@ function harvest(pack) {
   const re = SCRIPT[pack.id]
   const add = (s) => {
     if (typeof s !== 'string' || s.length > 90) return
-    const p = plain(s).trim()
+    const p = plain(s, pack.spaced).trim()
     if (!p) return
     const letters = p.replace(/[\s.,!?;:'"()、。！？「」…—·・]/g, '')
     if (!letters) return
@@ -61,12 +62,18 @@ for (const pack of PACKS) {
     const file = join(dir, key + '.m4a')
     if (existsSync(file)) continue
     const aiff = join(tmpdir(), `lh-${pack.id}-${key}.aiff`)
-    execFileSync('say', ['-v', VOICES[pack.id], '-r', '150', '-o', aiff, '--', t])
+    // \`say\` occasionally hangs; give it 30 s and one retry.
+    const say = () => execFileSync('say', ['-v', VOICES[pack.id], '-r', '150', '-o', aiff, '--', t], { timeout: 30000 })
+    try { say() } catch { say() }
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', aiff, '-ac', '1', '-c:a', 'aac', '-b:a', '28k', file])
     execFileSync('rm', [aiff])
     made++
   }
-  console.log(' rendered', made)
+  // Drop clips no string uses any more (edited or removed content).
+  const keep = new Set(texts.map((t) => audioKey(t) + '.m4a'))
+  const stale = readdirSync(dir).filter((f) => f.endsWith('.m4a') && !keep.has(f))
+  for (const f of stale) unlinkSync(join(dir, f))
+  console.log(' rendered', made, '· removed', stale.length)
 }
 for (const id of Object.keys(VOICES)) {
   const dir = join('public/audio', id)

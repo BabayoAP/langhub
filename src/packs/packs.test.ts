@@ -82,7 +82,7 @@ describe('korean pack', () => {
   })
   it('has the planned size', () => {
     expect(ko.vocab.length).toBeGreaterThanOrEqual(80)
-    expect(ko.grammar.length).toBeGreaterThanOrEqual(6)
-    expect(ko.readings.length).toBeGreaterThanOrEqual(2)
+    expect(ko.grammar.length).toBeGreaterThanOrEqual(20)
+    expect(ko.readings.length).toBeGreaterThanOrEqual(6)
   })
 })

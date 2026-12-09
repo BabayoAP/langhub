@@ -5,7 +5,7 @@ import { useApp } from '../app/store'
 import { dictLookup, segmentText } from '../core/byotext'
 import { coverage, coverageLabel, deckIndex, lookup, type Entry } from '../core/lookup'
 import { newCard } from '../core/srs'
-import { parseSentence, type Token } from '../core/tokens'
+import { parseSentence, sentenceText, type Token } from '../core/tokens'
 import type { Dictionary, Reading } from '../core/types'
 import { addCloze, hasCloze } from '../core/cloze'
 import { AudioButton, Empty, PageTitle, ReportButton, Sentence, VoiceNotice } from '../ui/kit'
@@ -174,8 +174,8 @@ export function ReaderView({ id, story, mine }: { id: string; story?: Reading; m
   const [heard, setHeard] = useState<Record<number, boolean>>({})
   if (!r) return <Empty>Unknown story.</Empty>
   const done = lang.readingsDone.includes(r.id)
-  const plain = (s: string) => parseSentence(s).map((t) => t.text).join('')
-  const lineText = r.lines.map((l) => plain(l.s)).join('')
+  const plain = (s: string) => sentenceText(s, undefined, pack.spaced)
+  const lineText = r.lines.map((l) => plain(l.s)).join(pack.spaced ? ' ' : '')
 
   const tap = (line: number) => (tok: Token, at: number) => {
     let entry = lookup(pack, tok)

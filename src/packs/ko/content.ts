@@ -187,12 +187,15 @@ export const VOCAB: VocabItem[] = [
   { w: '만들다[mandeulda]', m: 'to make' },
   { w: '꽃[kkot]', m: 'flower' },
   { w: '노래하다[noraehada]', m: 'to sing' },
+  { w: '전[jeon]', m: 'before (-기 전에 = before doing)' },
+  { w: '후[hu]', m: 'after (-(으)ㄴ 후에 = after doing)' },
 ]
 
 export const GLOSSARY: Record<string, string> = {
   그래서: 'so, therefore', 어서: 'quickly (어서 오세요 = welcome)', 아이스: 'iced', 드리다: 'to give (humble form of 주다)',
   사천오백: '4,500', 원: 'won (Korean currency)', 또: 'again', 이번: 'this (time, week)', 주: 'week',
   그런데: 'but; by the way', 우리: 'we, our', 제: 'my (humble)',
+  더: 'more', 되다: 'to be OK, allowed (돼요); to become', 적: 'time, occasion (in -(으)ㄴ 적이 있다 = have done)',
   민수: 'Minsu (a name)',
   그리고: 'and, and then',
   만나서: 'on meeting (you)',
@@ -211,6 +214,7 @@ export const GRAMMAR_UNITS: GrammarUnit[] = [
   { n: 2, title: 'Doing things', goal: 'Say what you do and did, where, with whom, what there is, and what you don\u2019t do.' },
   { n: 3, title: 'Wants and abilities', goal: 'Say what you want to do, can and can\u2019t do, what is happening now, and ask politely.' },
   { n: 4, title: 'Connecting ideas', goal: 'Link actions, give reasons and contrasts, talk about plans and suggest doing things together.' },
+  { n: 5, title: 'More patterns', goal: 'Say what happens if…, compare two things, ask permission, talk about experiences, and order events.' },
 ]
 
 /** A drill item with an explicit choice: `answer` is the token text to blank, `wrong` are raw wrong options.
@@ -783,6 +787,133 @@ export const GRAMMAR: GrammarPoint[] = [
       },
     ],
     related: ['seyo', 'geoyeyo'],
+  },
+
+  // ---- Unit 5 ----
+  {
+    id: 'myeon', unit: 5, title: 'If / when: -(으)면', pattern: 'stem + 면/으면',
+    explain: [
+      'Drop 다 and add 면 after a vowel, 으면 after a consonant: 오다 → 오면, 먹다 → 먹으면. It means "if" or "when".',
+      'Stems ending in ㄹ just add 면: 살다 → 살면.',
+    ],
+    examples: [
+      { s: '비가[biga]=비 오면[omyeon]=오다 집에[jibe]=집 있어요[isseoyo]=있다 .', en: 'If it rains, I stay home.' },
+      { s: '시간이[sigani]=시간 있으면[isseumyeon]=있다 같이[gachi] 가요[gayo]=가다 .', en: 'If you have time, let’s go together.' },
+    ],
+    exercises: [
+      px('피곤하면[pigonhamyeon]=피곤하다 집에서[jibeseo]=집 쉬세요[swiseyo]=쉬다 .', 'If you’re tired, rest at home.', '피곤하면', ['피곤하고[pigonhago]=피곤하다', '피곤해서[pigonhaeseo]=피곤하다']),
+      px('돈이[doni]=돈 있으면[isseumyeon]=있다 가방을[gabangeul]=가방 사고[sago]=사다 싶어요[sipeoyo]=싶다 .', 'If I have money, I want to buy a bag.', '있으면', ['있면[itmyeon]=있다', '있으요[isseuyo]=있다']),
+      px('한국에[hanguge]=한국 가면[gamyeon]=가다 김치를[gimchireul]=김치 먹을[meogeul]=먹다 거예요[geoyeyo]=거 .', 'When I go to Korea, I will eat kimchi.', '가면', ['가으면[gaeumyeon]=가다', '가지만[gajiman]=가다']),
+    ],
+    focus: ['～면'],
+    mistakes: [
+      {
+        wrong: '책을[chaegeul]=책 읽면[ingmyeon]=읽다 한국어를[hangugeoreul]=한국어 배울[baeul]=배우다 수[su] 있어요[isseoyo]=있다 .',
+        right: '책을[chaegeul]=책 읽으면[ilgeumyeon]=읽다 한국어를[hangugeoreul]=한국어 배울[baeul]=배우다 수[su] 있어요[isseoyo]=있다 .',
+        why: '읽다 ends in a consonant, so it takes 으면: 읽으면. Plain 면 is for vowel stems (가면, 오면).',
+      },
+    ],
+    related: ['aseo'],
+  },
+  {
+    id: 'boda', unit: 5, title: 'Comparing: 보다 (더)', pattern: 'A이/가 B보다 (더) adjective',
+    explain: [
+      '보다 = "than". It attaches to the thing you compare against: 차보다 = "than tea".',
+      '더 ("more") is often added but not required: 오늘이 어제보다 (더) 추워요.',
+    ],
+    examples: [
+      { s: '커피가[keopiga]=커피 차보다[chaboda]=차 비싸요[bissayo]=비싸다 .', en: 'Coffee is more expensive than tea.' },
+      { s: '오늘이[oneuri]=오늘 어제보다[eojeboda]=어제 더[deo] 추워요[chuwoyo]=춥다 .', en: 'Today is colder than yesterday.' },
+    ],
+    exercises: [
+      px('한국어가[hangugeoga]=한국어 영어보다[yeongeoboda]=영어 어려워요[eoryeowoyo]=어렵다 .', 'Korean is harder than English.', '영어보다', ['영어하고[yeongeohago]=영어', '영어에서[yeongeoeseo]=영어']),
+      px('개가[gaega]=개 고양이보다[goyangiboda]=고양이 커요[keoyo]=크다 .', 'Dogs are bigger than cats.', '고양이보다', ['고양이하고[goyangihago]=고양이', '고양이를[goyangireul]=고양이']),
+      px('떡볶이가[tteokbokkiga]=떡볶이 김치보다[gimchiboda]=김치 더[deo] 매워요[maewoyo]=맵다 .', 'Tteokbokki is spicier than kimchi.', '김치보다', ['김치도[gimchido]=김치', '김치에[gimchie]=김치']),
+    ],
+    focus: ['～보다'],
+    mistakes: [
+      {
+        wrong: '커피보다[keopiboda]=커피 차가[chaga]=차 비싸요[bissayo]=비싸다 .',
+        right: '커피가[keopiga]=커피 차보다[chaboda]=차 비싸요[bissayo]=비싸다 .',
+        why: 'For "coffee is more expensive than tea", 보다 goes on tea. 커피보다 차가 비싸요 says the opposite: tea costs more.',
+      },
+    ],
+    related: ['jiman'],
+  },
+  {
+    id: 'ado-dwaeyo', unit: 5, title: 'Asking permission: -아/어도 돼요?', pattern: 'stem + 아도/어도 돼요?',
+    explain: [
+      'Take the polite form, swap 요 for 도, and add 돼요: 앉아요 → 앉아도 돼요? "May I sit?"',
+      'Yes: 네, 돼요 (or 네, 앉으세요). No: 안 돼요.',
+    ],
+    examples: [
+      { s: '여기[yeogi] 앉아도[anjado]=앉다 돼요[dwaeyo]=되다 ?', en: 'May I sit here?' },
+      { s: '물을[mureul]=물 마셔도[masyeodo]=마시다 돼요[dwaeyo]=되다 ?', en: 'May I drink some water?' },
+    ],
+    exercises: [
+      px('지금[jigeum] 집에[jibe]=집 가도[gado]=가다 돼요[dwaeyo]=되다 ?', 'May I go home now?', '가도', ['가서[gaseo]=가다', '가고[gago]=가다']),
+      px('음악을[eumageul]=음악 들어도[deureodo]=듣다 돼요[dwaeyo]=되다 ?', 'May I listen to music?', '들어도', ['듣어도[deudeodo]=듣다', '들어서[deureoseo]=듣다']),
+      px('여기서[yeogiseo]=여기 책을[chaegeul]=책 읽어도[ilgeodo]=읽다 돼요[dwaeyo]=되다 ?', 'May I read a book here?', '읽어도', ['읽어서[ilgeoseo]=읽다', '읽고[ilkko]=읽다']),
+    ],
+    focus: ['돼요'],
+    mistakes: [
+      {
+        wrong: '여기[yeogi] 앉아요도[anjayodo]=앉다 돼요[dwaeyo]=되다 ?',
+        right: '여기[yeogi] 앉아도[anjado]=앉다 돼요[dwaeyo]=되다 ?',
+        why: '도 replaces 요: 앉아요 → 앉아도. Don’t keep the 요.',
+      },
+    ],
+    related: ['seyo'],
+  },
+  {
+    id: 'jeok', unit: 5, title: 'Experiences: -(으)ㄴ 적이 있어요', pattern: 'stem + ㄴ/은 적이 있어요',
+    explain: [
+      'Past modifier ㄴ/은 + 적이 있어요 = "have done (before)": 가다 → 간 적이 있어요 "I have been".',
+      '"Never" = 적이 없어요. You will often hear it with 보다 "try": 가 본 적이 있어요.',
+    ],
+    examples: [
+      { s: '한국에[hanguge]=한국 간[gan]=가다 적이[jeogi]=적 있어요[isseoyo]=있다 .', en: 'I have been to Korea.' },
+      { s: '김치를[gimchireul]=김치 먹은[meogeun]=먹다 적이[jeogi]=적 없어요[eopseoyo]=없다 .', en: 'I have never eaten kimchi.' },
+    ],
+    exercises: [
+      px('한국[hanguk] 영화를[yeonghwareul]=영화 본[bon]=보다 적이[jeogi]=적 있어요[isseoyo]=있다 .', 'I have seen a Korean movie.', '본', ['보은[boeun]=보다', '볼[bol]=보다']),
+      px('서울에[seoure]=서울 간[gan]=가다 적이[jeogi]=적 있어요[isseoyo]=있다 ?', 'Have you been to Seoul?', '간', ['가은[gaeun]=가다', '갈[gal]=가다']),
+      px('떡볶이를[tteokbokkireul]=떡볶이 먹은[meogeun]=먹다 적이[jeogi]=적 없어요[eopseoyo]=없다 .', 'I have never eaten tteokbokki.', '먹은', ['먹는[meongneun]=먹다', '먹을[meogeul]=먹다']),
+    ],
+    focus: ['적'],
+    mistakes: [
+      {
+        wrong: '한국에[hanguge]=한국 가는[ganeun]=가다 적이[jeogi]=적 있어요[isseoyo]=있다 .',
+        right: '한국에[hanguge]=한국 간[gan]=가다 적이[jeogi]=적 있어요[isseoyo]=있다 .',
+        why: 'Experience needs the past modifier ㄴ/은 (간, 먹은), not the present 는.',
+      },
+    ],
+    related: ['past'],
+  },
+  {
+    id: 'jeone-hue', unit: 5, title: 'Before and after: -기 전에 / -(으)ㄴ 후에', pattern: 'stem + 기 전에 · stem + ㄴ/은 후에',
+    explain: [
+      'Stem + 기 전에 = "before doing": 자기 전에 "before going to sleep".',
+      'Past modifier ㄴ/은 + 후에 = "after doing": 먹은 후에 "after eating". After a noun, just 전에 / 후에.',
+    ],
+    examples: [
+      { s: '자기[jagi]=자다 전에[jeone]=전 책을[chaegeul]=책 읽어요[ilgeoyo]=읽다 .', en: 'I read before going to sleep.' },
+      { s: '밥을[babeul]=밥 먹은[meogeun]=먹다 후에[hue]=후 커피를[keopireul]=커피 마셔요[masyeoyo]=마시다 .', en: 'I drink coffee after eating.' },
+    ],
+    exercises: [
+      px('학교에[hakgyoe]=학교 가기[gagi]=가다 전에[jeone]=전 아침을[achimeul]=아침 먹어요[meogeoyo]=먹다 .', 'I eat breakfast before going to school.', '가기', ['간[gan]=가다', '가고[gago]=가다']),
+      px('영화를[yeonghwareul]=영화 본[bon]=보다 후에[hue]=후 친구를[chingureul]=친구 만났어요[mannasseoyo]=만나다 .', 'After the movie, I met a friend.', '본', ['보기[bogi]=보다', '보는[boneun]=보다']),
+      px('운동한[undonghan]=운동하다 후에[hue]=후 집에서[jibeseo]=집 쉬어요[swieoyo]=쉬다 .', 'After exercising, I rest at home.', '운동한', ['운동하기[undonghagi]=운동하다', '운동해요[undonghaeyo]=운동하다']),
+    ],
+    focus: ['전', '후'],
+    mistakes: [
+      {
+        wrong: '자는[janeun]=자다 전에[jeone]=전 책을[chaegeul]=책 읽어요[ilgeoyo]=읽다 .',
+        right: '자기[jagi]=자다 전에[jeone]=전 책을[chaegeul]=책 읽어요[ilgeoyo]=읽다 .',
+        why: '전에 takes 기 (자기 전에); 후에 takes ㄴ/은 (잔 후에).',
+      },
+    ],
+    related: ['jeok'],
   },
 ]
 

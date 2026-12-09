@@ -770,7 +770,7 @@ export const GRAMMAR: GrammarPoint[] = [
 
 export const READINGS: Reading[] = [
   {
-    id: 'jagisogae', title: '자기소개 · Introducing myself', level: 'beginner',
+    id: 'jagisogae', title: '자기소개 · Introducing myself', level: 'beginner', grammar: ['eun-neun', 'ieyo', 'eul-reul', 'yo-polite'],
     lines: [
       { s: '안녕하세요[annyeonghaseyo] .', en: 'Hello.' },
       { s: '저는[jeoneun]=저 민수예요[minsuyeyo]=민수 .', en: 'I am Minsu.' },
@@ -781,7 +781,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'achim', title: '아침 · My morning', level: 'beginner',
+    id: 'achim', title: '아침 · My morning', level: 'beginner', grammar: ['e', 'eseo', 'eul-reul', 'yo-polite'],
     lines: [
       { s: '저는[jeoneun]=저 아침에[achime]=아침 커피를[keopireul]=커피 마셔요[masyeoyo]=마시다 .', en: 'In the morning I drink coffee.' },
       { s: '그리고[geurigo] 빵을[ppangeul]=빵 먹어요[meogeoyo]=먹다 .', en: 'And I eat bread.' },
@@ -791,7 +791,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'sikdang', title: '식당에서 · At the restaurant', level: 'beginner',
+    id: 'sikdang', title: '식당에서 · At the restaurant', level: 'beginner', grammar: ['eul-reul', 'yo-polite'],
     lines: [
       { who: 'A', s: '오늘[oneul] 뭐[mwo] 먹어요[meogeoyo]=먹다 ?', en: 'What do you eat today?' },
       { who: 'B', s: '저는[jeoneun]=저 밥을[babeul]=밥 먹어요[meogeoyo]=먹다 .', en: 'I eat a meal (rice).' },
@@ -801,7 +801,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'jumal', title: '주말 · My weekend', level: 'beginner',
+    id: 'jumal', title: '주말 · My weekend', level: 'beginner', grammar: ['past', 'eseo', 'go', 'jiman'],
     lines: [
       { s: '주말에[jumare]=주말 친구를[chingureul]=친구 만났어요[mannasseoyo]=만나다 .', en: 'On the weekend I met a friend.' },
       { s: '같이[gachi] 공원에[gongwone]=공원 갔어요[gasseoyo]=가다 .', en: 'We went to the park together.' },
@@ -813,7 +813,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'yaksok', title: '약속 · Making plans', level: 'beginner',
+    id: 'yaksok', title: '약속 · Making plans', level: 'beginner', grammar: ['isseoyo', 'lkkayo', 'go-sipeoyo', 'do', 'go'],
     lines: [
       { who: 'A', s: '내일[naeil] 시간이[sigani]=시간 있어요[isseoyo]=있다 ?', en: 'Do you have time tomorrow?' },
       { who: 'B', s: '네[ne] , 있어요[isseoyo]=있다 .', en: 'Yes, I do.' },
@@ -825,7 +825,7 @@ export const READINGS: Reading[] = [
     ],
   },
   {
-    id: 'hangugeo', title: '한국어 공부 · Learning Korean', level: 'beginner',
+    id: 'hangugeo', title: '한국어 공부 · Learning Korean', level: 'beginner', grammar: ['go-isseoyo', 'jiman', 'su-isseoyo', 'aseo', 'mot', 'geoyeyo', 'go-sipeoyo'],
     lines: [
       { s: '저는[jeoneun]=저 한국어를[hangugeoreul]=한국어 배우고[baeugo]=배우다 있어요[isseoyo]=있다 .', en: 'I am learning Korean.' },
       { s: '한국어는[hangugeoneun]=한국어 어렵지만[eoryeopjiman]=어렵다 재미있어요[jaemiisseoyo]=재미있다 .', en: 'Korean is hard but fun.' },

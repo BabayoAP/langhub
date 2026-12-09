@@ -9,7 +9,7 @@ import { shuffle } from './exercises'
 import type { LangProgress, StoredCard } from './progress'
 import { isDue, newCard, review } from './srs'
 import { parseSentence, parseToken, type Token } from './tokens'
-import type { GrammarExercise, GrammarPoint, LanguagePack, SentenceStr, TokenStr } from './types'
+import type { GrammarExercise, GrammarPoint, LanguagePack, Reading, SentenceStr, TokenStr } from './types'
 
 export type DrillKind = 'choose' | 'build' | 'type' | 'fix' | 'dictate'
 
@@ -205,6 +205,17 @@ export function dueGrammar(pack: LanguagePack, lang: LangProgress, now = new Dat
 /** Points whose lesson is done, in course order. */
 export function learnedGrammar(pack: LanguagePack, lang: LangProgress): GrammarPoint[] {
   return pack.grammar.filter((g) => lang.grammarCards?.[g.id])
+}
+
+/** Grammar points a story features (its tags), in course order. */
+export function storyGrammar(pack: LanguagePack, r: Reading): GrammarPoint[] {
+  const ids = new Set(r.grammar ?? [])
+  return pack.grammar.filter((g) => ids.has(g.id))
+}
+
+/** Stories that feature a grammar point, easiest first (pack order). */
+export function storiesFor(pack: LanguagePack, id: string): Reading[] {
+  return pack.readings.filter((r) => r.grammar?.includes(id))
 }
 
 /** Next point to learn: first one without a schedule, in course order. */

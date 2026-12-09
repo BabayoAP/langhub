@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildToday, newWordsLeft } from './today'
+import { bestReading, buildToday, newWordsLeft } from './today'
 import { dayKey, emptyLang, initialProgress } from '../core/progress'
 import { newCard } from '../core/srs'
 import { getPack } from '../packs'
@@ -32,5 +32,20 @@ describe('today session', () => {
   })
   it('caps new words per day', () => {
     expect(newWordsLeft(getPack('ko'), emptyLang(), settings)).toBe(settings.newPerDay)
+  })
+})
+
+describe('bestReading', () => {
+  it('prefers the story whose grammar is already learned', () => {
+    const zh = getPack('zh')
+    const at = newCard(new Date('2026-01-01'))
+    // 我的家 (wojia) features you / ye-dou / measure / shi; learn exactly those.
+    const lang = { ...emptyLang(), grammarCards: { you: at, 'ye-dou': at, measure: at, shi: at } }
+    expect(bestReading(zh, lang)?.id).toBe('wojia')
+  })
+  it('skips stories already read', () => {
+    const zh = getPack('zh')
+    const lang = { ...emptyLang(), readingsDone: zh.readings.slice(0, -1).map((r) => r.id) }
+    expect(bestReading(zh, lang)?.id).toBe(zh.readings.at(-1)!.id)
   })
 })

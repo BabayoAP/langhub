@@ -177,6 +177,15 @@ export const VOCAB: VocabItem[] = [
   { w: '打电话[dǎdiànhuà]', m: 'to make a phone call' },
   { w: '开始[kāishǐ]', m: 'to begin' },
   { w: '已经[yǐjīng]', m: 'already' },
+  { w: '疼[téng]', m: 'to hurt, ache', ex: '我[wǒ] 头[tóu] 疼[téng] 。', exEn: 'My head hurts.' },
+  { w: '药[yào]', m: 'medicine' },
+  { w: '北京[Běijīng]', m: 'Beijing' },
+  { w: '好吃[hǎochī]', m: 'tasty (food)', ex: '这[zhè] 个[ge]=个 苹果[píngguǒ] 很[hěn] 好吃[hǎochī] 。', exEn: 'This apple is tasty.' },
+  { w: '交[jiāo]', m: 'to make (friends); to hand in' },
+  { w: '还[hái]', m: 'still; also, even more' },
+  { w: '声调[shēngdiào]', m: 'tone (of a syllable)' },
+  { w: '汉字[Hànzì]', m: 'Chinese character' },
+  { w: '故事[gùshi]', m: 'story' },
 ]
 
 export const GLOSSARY: Record<string, string> = {
@@ -194,7 +203,7 @@ export const TRAD: Record<string, string> = Object.fromEntries(
     '电電 妈媽 谢謝 见見 对對 个個 两兩 苹蘋 园園 铁鐵 车車 马馬 吗嗎 爱愛 没沒 来來 时時 间間 乐樂',
     '听聽 开開 门門 东東 边邊 认認 识識 汉漢 语語 视視 会會 样樣 长長 点點 动動 给給 让讓 从從',
     '远遠 进進 过過 还還 热熱 岁歲 鱼魚 鸡雞 读讀 写寫 问問 网網 卖賣 帮幫 准準 备備 节節 华華',
-    '医醫 觉覺 兴興 难難 旧舊 经經 头頭 红紅 绿綠 蓝藍',
+    '药藥 声聲 调調 医醫 觉覺 兴興 难難 旧舊 经經 头頭 红紅 绿綠 蓝藍',
     '为為 请請 几幾 饿餓 飞飛 菜菜 谢謝 对對 晚晚 黄黃 脑腦 机機 猫貓 啡啡 闹鬧 骂罵 汤湯 诗詩 亿億 无無 雾霧 烫燙 熊熊',
   ]
     .join(' ')
@@ -753,6 +762,28 @@ export const READINGS: Reading[] = [
     ],
   },
   {
+    id: 'wojia', title: '我的家 · My family', level: 'beginner',
+    lines: [
+      { s: '我[wǒ] 家[jiā] 有[yǒu] 四[sì] 个[gè] 人[rén] 。', en: 'There are four people in my family.' },
+      { s: '爸爸[bàba] 是[shì] 医生[yīshēng] 。', en: 'My dad is a doctor.' },
+      { s: '妈妈[māma] 是[shì] 老师[lǎoshī] 。', en: 'My mom is a teacher.' },
+      { s: '我[wǒ] 有[yǒu] 一[yí]=一 个[ge]=个 妹妹[mèimei] 。', en: 'I have a younger sister.' },
+      { s: '她[tā] 也[yě] 是[shì] 学生[xuésheng] 。', en: 'She is a student too.' },
+      { s: '我们[wǒmen] 都[dōu] 喜欢[xǐhuan] 猫[māo] ， 但是[dànshì] 我们[wǒmen] 没有[méiyǒu] 猫[māo] 。', en: "We all like cats, but we don't have one." },
+    ],
+  },
+  {
+    id: 'xihuan', title: '你喜欢什么 · What do you like?', level: 'beginner',
+    lines: [
+      { who: 'A', s: '你[nǐ] 喜欢[xǐhuan] 喝[hē] 咖啡[kāfēi] 吗[ma] ？', en: 'Do you like coffee?' },
+      { who: 'B', s: '不[bù] 喜欢[xǐhuan] 。 我[wǒ] 喜欢[xǐhuan] 喝[hē] 茶[chá] 。 你[nǐ] 呢[ne] ？', en: "No. I like tea. And you?" },
+      { who: 'A', s: '我[wǒ] 也[yě] 喜欢[xǐhuan] 喝[hē] 茶[chá] 。', en: 'I like tea too.' },
+      { who: 'B', s: '你[nǐ] 喜欢[xǐhuan] 看[kàn] 电影[diànyǐng] 吗[ma] ？', en: 'Do you like watching movies?' },
+      { who: 'A', s: '很[hěn] 喜欢[xǐhuan] ！ 我们[wǒmen] 明天[míngtiān] 一起[yìqǐ] 去[qù] 看[kàn] 电影[diànyǐng] 吧[ba] 。', en: "I love them! Let's go see a movie together tomorrow." },
+      { who: 'B', s: '好的[hǎode] ！', en: 'OK!' },
+    ],
+  },
+  {
     id: 'shangdian', title: '在商店 · At the shop', level: 'elementary',
     lines: [
       { who: 'A', s: '你好[nǐhǎo] ！ 你[nǐ] 想[xiǎng] 买[mǎi] 什么[shénme] ？', en: 'Hello! What would you like to buy?' },
@@ -774,6 +805,29 @@ export const READINGS: Reading[] = [
     ],
   },
   {
+    id: 'xiayu', title: '下雨了 · It’s raining', level: 'elementary',
+    lines: [
+      { s: '今天[jīntiān] 下雨[xiàyǔ] 了[le] 。', en: "It's raining today." },
+      { s: '因为[yīnwèi] 下雨[xiàyǔ] ， 所以[suǒyǐ] 我[wǒ] 没[méi] 去[qù] 公园[gōngyuán] 。', en: "Because it's raining, I didn't go to the park." },
+      { s: '我[wǒ] 在[zài] 家[jiā] 做饭[zuòfàn] 。', en: 'I cook at home.' },
+      { s: '妈妈[māma] 正在[zhèngzài] 看[kàn] 书[shū] 。', en: 'Mom is reading a book.' },
+      { s: '弟弟[dìdi] 在[zài] 玩[wán] 手机[shǒujī] 。', en: 'My little brother is playing on his phone.' },
+      { s: '晚上[wǎnshang] 我们[wǒmen] 一起[yìqǐ] 吃[chī] 饭[fàn] 。', en: 'In the evening we eat together.' },
+      { s: '我[wǒ] 觉得[juéde] 在[zài] 家[jiā] 也[yě] 很[hěn] 好[hǎo] 。', en: 'I think staying home is nice too.' },
+    ],
+  },
+  {
+    id: 'yiyuan', title: '去医院 · Seeing the doctor', level: 'elementary',
+    lines: [
+      { s: '昨天[zuótiān] 我[wǒ] 头[tóu] 疼[téng] 。', en: 'Yesterday I had a headache.' },
+      { s: '我[wǒ] 去[qù] 了[le] 医院[yīyuàn] 。', en: 'I went to the hospital.' },
+      { s: '医生[yīshēng] 说[shuō] 我[wǒ] 要[yào] 多[duō] 睡觉[shuìjiào] 。', en: 'The doctor said I need to sleep more.' },
+      { s: '他[tā] 给[gěi] 了[le] 我[wǒ] 药[yào] 。', en: 'He gave me some medicine.' },
+      { s: '今天[jīntiān] 我[wǒ] 已经[yǐjīng] 好[hǎo] 了[le] 。', en: "Today I'm already better." },
+      { s: '现在[xiànzài] 我[wǒ] 能[néng] 去[qù] 工作[gōngzuò] 了[le] 。', en: 'Now I can go to work.' },
+    ],
+  },
+  {
     id: 'ditie', title: '坐地铁 · Taking the subway', level: 'intermediate',
     lines: [
       { s: '我[wǒ] 每天[měitiān] 坐[zuò] 地铁[dìtiě] 去[qù] 工作[gōngzuò] 。', en: 'I take the subway to work every day.' },
@@ -781,6 +835,28 @@ export const READINGS: Reading[] = [
       { s: '我[wǒ] 常常[chángcháng] 在[zài] 地铁[dìtiě] 上[shang] 看[kàn] 书[shū] 。', en: 'I often read on the subway.' },
       { s: '如果[rúguǒ] 没有[méiyǒu] 座位[zuòwèi] ， 我[wǒ] 就[jiù] 听[tīng] 音乐[yīnyuè] 。', en: "If there's no seat, I listen to music." },
       { s: '坐[zuò] 地铁[dìtiě] 比[bǐ] 开车[kāichē] 快[kuài] 。', en: 'Taking the subway is faster than driving.' },
+    ],
+  },
+  {
+    id: 'beijing', title: '我去过北京 · I’ve been to Beijing', level: 'intermediate',
+    lines: [
+      { s: '我[wǒ] 去[qù] 过[guo] 北京[Běijīng] 。', en: "I've been to Beijing." },
+      { s: '北京[Běijīng] 很[hěn] 大[dà] ， 人[rén] 也[yě] 很[hěn] 多[duō] 。', en: 'Beijing is big, and there are lots of people.' },
+      { s: '我[wǒ] 觉得[juéde] 坐[zuò] 火车[huǒchē] 比[bǐ] 坐[zuò] 飞机[fēijī] 便宜[piányi] 。', en: 'I think the train is cheaper than flying.' },
+      { s: '北京[Běijīng] 的[de] 饭[fàn] 很[hěn] 好吃[hǎochī] 。', en: 'The food in Beijing is delicious.' },
+      { s: '因为[yīnwèi] 我[wǒ] 会[huì] 说[shuō] 中文[Zhōngwén] ， 所以[suǒyǐ] 我[wǒ] 在[zài] 北京[Běijīng] 交[jiāo] 了[le] 很[hěn] 多[duō] 朋友[péngyou] 。', en: 'Because I speak Chinese, I made a lot of friends in Beijing.' },
+      { s: '我[wǒ] 还[hái] 想[xiǎng] 去[qù] ！', en: 'I want to go again!' },
+    ],
+  },
+  {
+    id: 'xuezhongwen', title: '学中文 · Learning Chinese', level: 'intermediate',
+    lines: [
+      { s: '我[wǒ] 已经[yǐjīng] 学[xué] 了[le] 三[sān] 个[ge]=个 月[yuè] 中文[Zhōngwén] 了[le] 。', en: "I've been learning Chinese for three months now." },
+      { s: '我[wǒ] 觉得[juéde] 声调[shēngdiào] 很[hěn] 难[nán] 。', en: 'I find the tones hard.' },
+      { s: '汉字[Hànzì] 比[bǐ] 声调[shēngdiào] 更[gèng] 难[nán] 。', en: 'Characters are even harder than tones.' },
+      { s: '但是[dànshì] 我[wǒ] 每天[měitiān] 都[dōu] 学习[xuéxí] 。', en: 'But I study every day.' },
+      { s: '如果[rúguǒ] 我[wǒ] 很[hěn] 忙[máng] ， 我[wǒ] 就[jiù] 在[zài] 地铁[dìtiě] 上[shang] 听[tīng] 中文[Zhōngwén] 。', en: "If I'm busy, I listen to Chinese on the subway." },
+      { s: '现在[xiànzài] 我[wǒ] 能[néng] 看[kàn] 中文[Zhōngwén] 的[de] 小[xiǎo] 故事[gùshi] 了[le] 。', en: 'Now I can read short stories in Chinese.' },
     ],
   },
 ]

@@ -72,6 +72,9 @@ Korean grammar 8 → 22 points in 4 units, to match zh/ja: 도 (unit 1); past -�
 ### Story pass (2026-12-08, branch `stories-2`)
 Chinese and Japanese had only 4 short stories each. +6 each (zh: 我的家, 你喜欢什么？, 下雨了, 去医院, 我去过北京, 学中文; ja: 私の家族, 雨の日, カフェで, 日曜日の約束, 日本語の勉強, 東京の一日), 2 per level, each built on the existing grammar points (有/也/都/呢/吧/了/正在/因为…所以/过/比/如果…就; ～ています/から/～ませんか/～ましょう/～たい/past adjectives). New words they needed: zh +9 (疼, 药, 北京, 好吃, 交, 还, 声调, 汉字, 故事), ja +14 (日曜日, 家族, ケーキ, 大丈夫, 漢字, 単語, 覚える, 来年, 先週, 東京, お寺, 昼, ホテル, 休む) plus glossary entries; ja accents refreshed (180/181). Recorded audio rendered for every new line. Claude-written, unchecked by a native speaker (see D3).
 
+### Korean stories 2 (2026-12-08)
+Korean had 6 stories, all beginner. +4: 날씨 and 카페에서 (elementary), 서울 여행 and 생일 (intermediate), tagged with their grammar (past, -아서, 안, -지만, -(으)ㄹ 거예요, -세요/주세요, -(으)ㄹ까요, -고, -(으)ㄹ 수 있어요, -고 싶어요, 못, -고 있어요). +15 words (비, 케이크, 괜찮다, 서울, 시장, 떡볶이, 물어보다, 생일, 선물, 만들다, 꽃, 노래하다…), glossary entries, recorded audio. Each language now has 10 stories over three levels. Claude-written, unchecked (D3).
+
 ### Story ↔ grammar links (2026-12-08, branch `story-grammar`)
 The backlog's "story-based units" without the lock (gating was the uncertain part). Every story (26) is tagged with the 2–7 grammar points it features, hand-picked: matching on key words was too noisy (が as subject read as "likes", 在 as both "at" and "-ing"). A test checks each tag's key word really appears in its story. Story page: "Grammar in this story" chips, ✓ when learned, each opening its lesson. Story list: "N new grammar points" per card. Grammar page: "See it in a story" now lists only tagged stories (was every story containing the particle). Today session picks the next story by lowest level, then fewest unlearned grammar points, then most known words.
 

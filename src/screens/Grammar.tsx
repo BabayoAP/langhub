@@ -8,13 +8,13 @@ import {
   type Drill, type GrammarStatus,
 } from '../core/grammar'
 import { checkDictation } from '../core/listening'
-import { parseSentence, parseToken, type Token } from '../core/tokens'
+import { parseSentence, parseToken, sentenceText, type Token } from '../core/tokens'
 import { speak } from '../core/tts'
 import type { GrammarPoint } from '../core/types'
 import { AudioButton, CheckBar, Empty, PageTitle, ProgressBar, Sentence, VoiceNotice, Word, ReportButton } from '../ui/kit'
 import { Focus } from '../ui/Shell'
 
-const plain = (s: string) => parseSentence(s).map((t) => t.text).join('')
+const plain = (s: string, spaced?: boolean) => sentenceText(s, undefined, spaced)
 const PUNCT_RE = /[\s。、，！？.,!?]/g
 const noPunct = (s: string) => parseSentence(s).filter((t) => !t.punct).map((t) => t.text).join('')
 
@@ -150,7 +150,7 @@ export function GrammarView({ id }: { id: string }) {
       <div className="mb-5 flex flex-col gap-3">
         {g.examples.map((e, k) => (
           <div key={k} className="card flex items-center gap-3 p-4">
-            <AudioButton size="sm" text={plain(e.s)} />
+            <AudioButton size="sm" text={plain(e.s, pack.spaced)} />
             <div className="flex-1">
               <div className="text-xl"><Sentence s={e.s} /></div>
               <div className="font-semibold text-mute">{e.en}</div>
@@ -237,7 +237,7 @@ function LessonRun({ g }: { g: GrammarPoint }) {
           </div>
           {g.examples.slice(0, 2).map((e, k) => (
             <div key={k} className="mb-2 flex items-center gap-3 rounded-2xl bg-gray-50 p-3">
-              <AudioButton size="sm" text={plain(e.s)} />
+              <AudioButton size="sm" text={plain(e.s, pack.spaced)} />
               <div>
                 <div className="text-xl"><Sentence s={e.s} /></div>
                 <div className="text-sm font-semibold text-mute">{e.en}</div>
@@ -391,7 +391,7 @@ function DrillView({ d, onAnswer, hint }: { d: Drill; onAnswer: (right: boolean)
   const { say, pack, p } = useApp()
   const toks = parseSentence(d.s)
   const hidden = !!d.listen && state === 'idle'
-  const play = (slow = false) => speak(plain(d.s), pack.locale, p.settings.speechRate * (slow ? 0.7 : 1))
+  const play = (slow = false) => speak(plain(d.s, pack.spaced), pack.locale, p.settings.speechRate * (slow ? 0.7 : 1))
   useEffect(() => {
     if (d.listen) play()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
@@ -422,7 +422,7 @@ function DrillView({ d, onAnswer, hint }: { d: Drill; onAnswer: (right: boolean)
       ok = ans === noPunct(d.s) || (d.ok ?? []).some((o) => o.replace(PUNCT_RE, '') === ans)
     }
     setState(ok ? 'right' : 'wrong')
-    if (!d.listen) say(plain(d.s))
+    if (!d.listen) say(plain(d.s, pack.spaced))
   }
 
   const filled = d.kind === 'choose' && choice !== null ? parseToken(d.options![choice]) : null

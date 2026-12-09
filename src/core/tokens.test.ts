@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseSentence, parseToken, variantText } from './tokens'
+import { parseSentence, parseToken, sentenceText, variantText } from './tokens'
 
 describe('parseToken', () => {
   it('applies ruby to the trailing non-kana run', () => {
@@ -28,5 +28,13 @@ describe('parseToken', () => {
   })
   it('maps variants by character', () => {
     expect(variantText(parseToken('说话[shuōhuà]'), { 说: '說', 话: '話' })).toBe('說話')
+  })
+})
+
+describe('joinTokens', () => {
+  it('joins unspaced scripts directly and spaced ones with single spaces, none before punctuation', () => {
+    expect(sentenceText('我[wǒ] 是[shì] 学生[xuéshēng] 。')).toBe('我是学生。')
+    expect(sentenceText('저는[jeoneun]=저 학생이에요[haksaengieyo]=학생 .', undefined, true)).toBe('저는 학생이에요.')
+    expect(sentenceText('네[ne] , 좋아요[joayo]=좋다 !', undefined, true)).toBe('네, 좋아요!')
   })
 })

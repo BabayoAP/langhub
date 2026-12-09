@@ -67,9 +67,15 @@ export function parseSentence(s: SentenceStr): Token[] {
   return s.split(' ').filter(Boolean).map(parseToken)
 }
 
+/** Join tokens into plain text. Spaced languages (Korean) put a space between words, never before punctuation. */
+export function joinTokens(toks: Token[], spaced = false, text: (t: Token) => string = (t) => t.text): string {
+  if (!spaced) return toks.map(text).join('')
+  return toks.reduce((out, t, i) => out + (i && !t.punct ? ' ' : '') + text(t), '')
+}
+
 /** Plain text of a sentence, optionally in the variant form. */
-export function sentenceText(s: SentenceStr, variant?: (t: Token) => string): string {
-  return parseSentence(s).map((t) => (variant ? variant(t) : t.text)).join('')
+export function sentenceText(s: SentenceStr, variant?: (t: Token) => string, spaced = false): string {
+  return joinTokens(parseSentence(s), spaced, variant)
 }
 
 /** Variant (e.g. Traditional) surface of a token. */

@@ -67,7 +67,7 @@ Vocabulary +62 words in zh and +66 in ja (family, colors, numbers 4-9, body, adj
 Korean +50 words (family, colors, native numbers 4-10, body, places, adjectives, verbs), bringing ko to 135. Same caveat (D3).
 
 ### Korean content pass (2026-12-08, branch `ko-content`)
-Korean grammar 8 → 22 points in 4 units, to match zh/ja: 도 (unit 1); past -았/었어요, 안, 하고 (unit 2); new unit 3 "Wants and abilities" (-고 싶어요, -(으)ㄹ 수 있어요, 못, -고 있어요, -(으)세요/주세요); new unit 4 "Connecting ideas" (-고, -지만, -아서/어서, -(으)ㄹ 거예요, -(으)ㄹ까요?). Each has ≥4 drills and a common-mistake card. +15 words, 3 new stories (주말, 약속, 한국어 공부), so ko has 6. Recorded audio re-rendered for the new lines. Claude-written, unchecked by a native speaker (see D3).
+Korean grammar 8 → 22 points in 4 units, to match zh/ja: 도 (unit 1); past -았/었어요, 안, 하고 (unit 2); new unit 3 "Wants and abilities" (-고 싶어요, -(으)ㄹ 수 있어요, 못, -고 있어요, -(으)세요/주세요); new unit 4 "Connecting ideas" (-고, -지만, -아서/어서, -(으)ㄹ 거예요, -(으)ㄹ까요?). Each has ≥4 drills and a common-mistake card. +15 words, 3 new stories (주말, 약속, 한국어 공부), so ko has 6. Also fixed: Korean was shown and spoken without spaces between words (tokens were joined like Chinese/Japanese). Packs now have a `spaced` flag (ko) used by display, speech, cloze cards and the audio keys; the ko clips were re-rendered with spaces and the generator now prunes unused clips and retries a hung `say`. Claude-written, unchecked by a native speaker (see D3).
 
 ### Nice-to-have
 - Handwriting input check for characters (draw and get graded), beyond the stroke-order quiz

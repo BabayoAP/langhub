@@ -1,17 +1,13 @@
 import type { LanguagePack } from '../../core/types'
+import { KO_INFO } from './info'
 import { GLOSSARY, GRAMMAR, GRAMMAR_UNITS, READINGS, SOUNDS, VOCAB } from './content'
 import { BUILDER, SOUND_SHIFTS } from './blocks'
 import { HANGUL_SETS } from './hangul'
 import { KO_NUMBERS } from './numbers'
 
 export const ko: LanguagePack = {
-  id: 'ko',
-  name: 'Korean',
-  native: '한국어',
-  badge: '한',
-  locale: 'ko-KR',
+  ...KO_INFO,
   spaced: true,
-  beta: true,
   readingLabel: 'Romanization',
   scripts: HANGUL_SETS,
   strokes: { type: 'none' },
@@ -28,5 +24,4 @@ export const ko: LanguagePack = {
     normalize: (s) => s.trim().toLowerCase().replace(/\s+/g, ''),
   },
   readings: READINGS,
-  credits: ['Romanization: Revised Romanization of Korean (National Institute of Korean Language), of the pronounced form.'],
 }

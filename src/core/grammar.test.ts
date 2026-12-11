@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getPack } from '../packs'
+import { getPack } from '../packs/all'
 import { checkTyped, chooseOptions, dueGrammar, focusIndex, grammarStatus, lessonDrills, reviewDrills, scheduleGrammar } from './grammar'
 import { emptyLang } from './progress'
 import { parseToken } from './tokens'

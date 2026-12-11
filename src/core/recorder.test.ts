@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { pickMime, recordingSupported } from './recorder'
 import { shadowLines } from './listening'
-import { getPack } from '../packs'
+import { getPack } from '../packs/all'
 import { emptyLang } from './progress'
 
 describe('shadowing', () => {

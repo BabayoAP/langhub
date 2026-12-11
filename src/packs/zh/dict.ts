@@ -1,5 +1,6 @@
 // CC-CEDICT for pasted texts (F11). Data: public/dict/zh.tsv (npm run fetch:dict).
 import type { DictEntry, Dictionary, DictionarySource } from '../../core/types'
+import { ZH_DICT_CREDIT } from './info'
 
 const MARKS: Record<string, string[]> = {
   a: ['ā', 'á', 'ǎ', 'à'], e: ['ē', 'é', 'ě', 'è'], i: ['ī', 'í', 'ǐ', 'ì'],
@@ -72,5 +73,5 @@ export const zhDictionary: DictionarySource = {
         throw e
       })),
   token: (surface, e) => (/^[a-zA-Z]/.test(e.reading) && /[^\x20-\x7e]/.test(surface) ? `${surface}[${e.reading}]` : surface),
-  credit: 'Dictionary for your own texts: CC-CEDICT (MDBG), CC BY-SA 4.0.',
+  credit: ZH_DICT_CREDIT,
 }

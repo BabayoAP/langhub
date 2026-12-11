@@ -6,7 +6,7 @@ import type { NumberReading, NumberSystem } from './types'
 
 type Rng = () => number
 
-export type NumberKind = 'small' | 'mid' | 'big' | 'price' | 'time' | 'date'
+export type NumberKind = 'small' | 'mid' | 'big' | 'price' | 'time' | 'date' | 'counter'
 export type NumberMode = 'listen' | 'read'
 
 export const NUMBER_KINDS: { kind: NumberKind; title: string; sub: string; icon: string }[] = [
@@ -16,14 +16,21 @@ export const NUMBER_KINDS: { kind: NumberKind; title: string; sub: string; icon:
   { kind: 'price', title: 'Prices', sub: 'At the shop', icon: '💴' },
   { kind: 'time', title: 'Clock times', sub: 'Hours and minutes', icon: '🕖' },
   { kind: 'date', title: 'Dates', sub: 'Month and day', icon: '📅' },
+  { kind: 'counter', title: 'Counting things', sub: 'Counters and measure words', icon: '🍎' },
 ]
+
+/** The kinds a pack can drill (counting things needs counters). */
+export function kindsFor(sys: NumberSystem) {
+  return NUMBER_KINDS.filter((k) => k.kind !== 'counter' || !!sys.counters?.length)
+}
 
 export const MAX_COUNT = 99_999_999
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const DAYS_IN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 
-/** A figure. Prices are in the main unit (12.5 = ¥12.50); time is [hour, minute]; date is [month, day]. */
-export type NumberValue = number | [number, number]
+/** A figure. Prices are in the main unit (12.5 = ¥12.50); time is [hour, minute]; date is [month, day];
+ *  counting things is [counter index, count, index of the counter whose example is counted]. */
+export type NumberValue = number | [number, number] | [number, number, number]
 
 export interface NumberItem {
   kind: NumberKind
@@ -68,6 +75,15 @@ export function makeItem(sys: NumberSystem, kind: NumberKind, value: NumberValue
     const [mo, d] = value as [number, number]
     return { kind, value, reading: sys.date(mo, d), figure: `${MONTHS[mo - 1]} ${d}`, typed: `${mo}/${d}` }
   }
+  if (kind === 'counter') {
+    const [ci, n, ni = ci] = value as [number, number, number?]
+    const c = sys.counters![ci]
+    const noun = sys.counters![ni]
+    return {
+      kind, value, reading: ni === ci ? c.say(n) : c.say(n, noun.id),
+      figure: `${n} ${noun.en[n === 1 ? 0 : 1]} ${noun.icon}`, typed: String(n),
+    }
+  }
   const n = value as number
   if (kind === 'price') {
     const typed = sys.currency.decimals ? String(Math.round(n * 10) / 10) : String(n)
@@ -85,6 +101,11 @@ export function randomValue(sys: NumberSystem, kind: NumberKind, rng: Rng = Math
     case 'date': {
       const mo = ri(1, 12, rng)
       return [mo, ri(1, DAYS_IN[mo - 1], rng)]
+    }
+    case 'counter': {
+      const ci = ri(0, sys.counters!.length - 1, rng)
+      const max = sys.counters![ci].max
+      return [ci, max > 10 && rng() < 0.6 ? ri(11, max, rng) : ri(1, Math.min(10, max), rng), ci]
     }
     case 'price':
       if (sys.currency.decimals) {
@@ -107,6 +128,12 @@ function validValue(sys: NumberSystem, kind: NumberKind, v: NumberValue): boolea
     const [mo, d] = v as [number, number]
     return mo >= 1 && mo <= 12 && d >= 1 && d <= DAYS_IN[mo - 1]
   }
+  if (kind === 'counter') {
+    const [ci, n, ni = ci] = v as [number, number, number?]
+    const c = sys.counters?.[ci]
+    const noun = sys.counters?.[ni]
+    return !!c && !!noun && Number.isInteger(n) && n >= 1 && n <= c.max && n <= noun.max
+  }
   const n = v as number
   if (kind === 'price') {
     const scale = 10 ** sys.currency.decimals
@@ -116,7 +143,13 @@ function validValue(sys: NumberSystem, kind: NumberKind, v: NumberValue): boolea
 }
 
 /** Figures easy to mix up with `v`: digits swapped or changed, a place too many or too few. */
-export function nearValues(kind: NumberKind, v: NumberValue, decimals = 0): NumberValue[] {
+export function nearValues(kind: NumberKind, v: NumberValue, decimals = 0, counters = 0): NumberValue[] {
+  if (kind === 'counter') {
+    // The same thing and count with another counter (the usual mistake), or the right counter one off.
+    const [ci, n, ni = ci] = v as [number, number, number?]
+    const others: NumberValue[] = Array.from({ length: counters }, (_, k) => [k, n, ni] as [number, number, number]).filter(([k]) => k !== ci)
+    return [...others, [ci, n + 1, ni], [ci, n - 1, ni], [ci, n + 10, ni], [ci, n - 10, ni]]
+  }
   if (kind === 'time') {
     const [h, m] = v as [number, number]
     return [[h, (m + 30) % 60], [h % 12 + 1, m], [h, (m + 5) % 60], [h, (m + 55) % 60], [(h + 10) % 12 + 1, m], [h, (m + 15) % 60]]
@@ -169,7 +202,10 @@ export function numberRounds(sys: NumberSystem, kind: NumberKind, count = 10, rn
       seen.add(k)
       picks.push(x)
     }
-    shuffle(nearValues(kind, value, sys.currency.decimals), rng).forEach(add)
+    const near = nearValues(kind, value, sys.currency.decimals, sys.counters?.length ?? 0)
+    // Counting things: mostly the wrong counter, so the counter (not just the number) has to be known.
+    const order = kind === 'counter' ? [...shuffle(near.slice(0, -4), rng).slice(0, 2), ...shuffle(near.slice(-4), rng)] : shuffle(near, rng)
+    order.forEach(add)
     for (let k = 0; picks.length < 4 && k < 50; k++) add(randomValue(sys, kind, rng))
     const options = shuffle(picks, rng).map((x) => makeItem(sys, kind, x))
     rounds.push({ item, options, answer: options.findIndex((o) => same(o.value, value)) })
@@ -203,13 +239,15 @@ export function checkTyped(item: NumberItem, input: string): boolean {
     return false
   }
   const nums = numbersIn(input)
-  return nums.length === 1 && Math.abs(nums[0] - (item.value as number)) < 1e-6
+  const want = item.kind === 'counter' ? (item.value as number[])[1] : (item.value as number)
+  return nums.length === 1 && Math.abs(nums[0] - want) < 1e-6
 }
 
 export function typingHint(kind: NumberKind, sys: NumberSystem): string {
   switch (kind) {
     case 'time': return 'Type the time, like 7:30.'
     case 'date': return 'Type month/day, like 5/12.'
+    case 'counter': return 'How many? Type the number.'
     case 'price': return sys.currency.decimals ? `Type the amount in ${sys.currency.name}, like 12.5.` : `Type the amount in ${sys.currency.name}, like 3500.`
     default: return 'Type the number in digits.'
   }

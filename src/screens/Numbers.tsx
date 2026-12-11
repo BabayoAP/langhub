@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { go } from '../app/router'
 import { useSession } from '../app/session'
 import { useApp } from '../app/store'
-import { checkTyped, NUMBER_KINDS, numberRounds, spoken, typingHint, type NumberItem, type NumberKind, type NumberMode } from '../core/numbers'
+import { checkTyped, kindsFor, NUMBER_KINDS, numberRounds, spoken, typingHint, type NumberItem, type NumberKind, type NumberMode } from '../core/numbers'
 import { AudioButton, CheckBar, Empty, PageTitle, VoiceNotice, Word } from '../ui/kit'
 import { Focus } from '../ui/Shell'
 
@@ -18,7 +18,7 @@ export function Numbers() {
       <PageTitle sub="Prices, times, dates and big numbers go by fast. Catch them by ear, then say them yourself.">Numbers</PageTitle>
       <VoiceNotice />
       <div className="my-4 grid gap-3 sm:grid-cols-2">
-        {NUMBER_KINDS.map((k) => (
+        {kindsFor(sys).map((k) => (
           <div key={k.kind} className="card flex flex-col gap-3 p-4">
             <div className="flex items-center gap-3">
               <span className="text-3xl">{k.icon}</span>
@@ -39,6 +39,14 @@ export function Numbers() {
         <ul className="list-disc space-y-1 pl-5" lang={pack.locale}>
           {sys.tips.map((t) => <li key={t}>{t}</li>)}
         </ul>
+        {sys.counterTips && (
+          <>
+            <div className="mb-1 mt-3 font-black">🍎 Counting things</div>
+            <ul className="list-disc space-y-1 pl-5" lang={pack.locale}>
+              {sys.counterTips.map((t) => <li key={t}>{t}</li>)}
+            </ul>
+          </>
+        )}
       </div>
     </div>
   )
@@ -53,7 +61,7 @@ export function NumberDrill({ kind, mode }: { kind: string; mode: string }) {
   const { pack, say, gainXp } = useApp()
   const { finish, stop } = useSession()
   const sys = pack.numbers
-  const ok = !!sys && isKind(kind) && (mode === 'listen' || mode === 'read')
+  const ok = !!sys && isKind(kind) && kindsFor(sys).some((k) => k.kind === kind) && (mode === 'listen' || mode === 'read')
   const [rounds] = useState(() => (ok ? numberRounds(sys!, kind as NumberKind, 10) : []))
   const [i, setI] = useState(0)
   const [typed, setTyped] = useState('')
@@ -119,7 +127,7 @@ export function NumberDrill({ kind, mode }: { kind: string; mode: string }) {
               disabled={state !== 'idle'}
               onChange={(e) => setTyped(e.target.value)}
               className="w-full rounded-2xl border-2 border-line bg-surface px-4 py-3 text-center text-3xl font-black outline-none focus:border-sky-300"
-              placeholder={kind === 'time' ? '7:30' : kind === 'date' ? '5/12' : 'Digits'}
+              placeholder={kind === 'time' ? '7:30' : kind === 'date' ? '5/12' : kind === 'counter' ? 'How many?' : 'Digits'}
               autoComplete="off"
               aria-label="Your answer"
             />

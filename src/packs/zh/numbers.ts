@@ -50,6 +50,34 @@ const measured = (n: number): Chunk[] => (n === 2 ? [['两', 'liǎng']] : count(
 
 const r = (chunks: Chunk[]): NumberReading => ({ t: tok(chunks) })
 
+// Measure words, each with a noun that takes only that one in standard Mandarin (个 is left out as a
+// wrong option: many speakers use it loosely).
+const MEASURES: { id: string; m: Chunk; noun: Chunk; what: string; en: [string, string]; icon: string }[] = [
+  { id: 'ge', m: ['个', 'gè'], noun: ['苹果', 'píngguǒ'], what: 'the general one, and people', en: ['apple', 'apples'], icon: '🍎' },
+  { id: 'ben', m: ['本', 'běn'], noun: ['书', 'shū'], what: 'books', en: ['book', 'books'], icon: '📚' },
+  { id: 'zhang', m: ['张', 'zhāng'], noun: ['票', 'piào'], what: 'flat things', en: ['ticket', 'tickets'], icon: '🎫' },
+  { id: 'zhi', m: ['只', 'zhī'], noun: ['猫', 'māo'], what: 'many animals', en: ['cat', 'cats'], icon: '🐈' },
+  { id: 'bei', m: ['杯', 'bēi'], noun: ['咖啡', 'kāfēi'], what: 'cups and glasses', en: ['cup of coffee', 'cups of coffee'], icon: '☕' },
+  { id: 'jian', m: ['件', 'jiàn'], noun: ['衣服', 'yīfu'], what: 'clothes and matters', en: ['piece of clothing', 'pieces of clothing'], icon: '👕' },
+  { id: 'liang', m: ['辆', 'liàng'], noun: ['车', 'chē'], what: 'vehicles', en: ['car', 'cars'], icon: '🚗' },
+  { id: 'ping', m: ['瓶', 'píng'], noun: ['啤酒', 'píjiǔ'], what: 'bottles', en: ['bottle of beer', 'bottles of beer'], icon: '🍺' },
+  { id: 'tiao', m: ['条', 'tiáo'], noun: ['裤子', 'kùzi'], what: 'long, bending things', en: ['pair of trousers', 'pairs of trousers'], icon: '👖' },
+]
+/** Traditional forms of the characters these phrases use (只 → 隻 only as a measure word, so not in the global map). */
+const TRAD_MEASURE: Record<string, string> = {
+  个: '個', 书: '書', 张: '張', 只: '隻', 件: '件', 辆: '輛', 车: '車', 条: '條', 裤: '褲', 苹: '蘋', 猫: '貓', 两: '兩', 万: '萬',
+}
+const COUNTERS = MEASURES.map((c) => ({
+  id: c.id, what: c.what, en: c.en, icon: c.icon, max: 10,
+  say: (n: number, noun?: string): NumberReading => {
+    const chunks = [...measured(n), c.m, (MEASURES.find((x) => x.id === noun) ?? c).noun]
+    const t = tok(chunks)
+    const text = chunks.map(([ch]) => ch).join('')
+    const alt = [...text].map((ch) => TRAD_MEASURE[ch] ?? ch).join('')
+    return { t: `${t}{${alt}}` }
+  },
+}))
+
 export const ZH_NUMBERS: NumberSystem = {
   count: (n) => r(count(n)),
   currency: { symbol: '¥', decimals: 1, name: 'yuan' },
@@ -68,6 +96,13 @@ export const ZH_NUMBERS: NumberSystem = {
     return r(chunks)
   },
   date: (mo, d) => r([...count(mo), ['月', 'yuè'], ...count(d), ['号', 'hào']]),
+  counters: COUNTERS,
+  counterTips: [
+    'A number needs a measure word before the noun: 三本书, never 三书.',
+    'The measure word goes with the kind of thing: 本 books, 张 flat things, 只 animals, 辆 vehicles, 条 long bendy things.',
+    '个 is the general one, but with a noun that has its own measure word, use that one.',
+    '2 is 两 here too: 两杯咖啡.',
+  ],
   tips: [
     'Big numbers group by 万 (10,000): 35,000 is 三万五千, "three 万 five thousand".',
     '零 fills a gap: 1,005 is 一千零五, 20,500 is 两万零五百.',

@@ -56,6 +56,34 @@ const DAYS = [
 /** 1-31 in kanji, as written in dates: 十四, 二十. */
 const kanji = (n: number) => under10k(n, false).map(([k]) => k).join('')
 
+/** Counters, 1-10, as said. Sound changes (いっぽん, さんぼん, ろっぽん …) differ per counter, so they are listed. */
+const COUNTER_TABLE: { id: string; k: string; what: string; en: [string, string]; icon: string; r: string[] }[] = [
+  { id: 'tsu', k: 'つ', what: 'things in general', en: ['apple', 'apples'], icon: '🍎',
+    r: ['ひとつ', 'ふたつ', 'みっつ', 'よっつ', 'いつつ', 'むっつ', 'ななつ', 'やっつ', 'ここのつ', 'とお'] },
+  { id: 'nin', k: '人', what: 'people', en: ['person', 'people'], icon: '🧑',
+    r: ['ひとり', 'ふたり', 'さんにん', 'よにん', 'ごにん', 'ろくにん', 'しちにん', 'はちにん', 'きゅうにん', 'じゅうにん'] },
+  { id: 'hon', k: '本', what: 'long, thin things', en: ['pen', 'pens'], icon: '🖊️',
+    r: ['いっぽん', 'にほん', 'さんぼん', 'よんほん', 'ごほん', 'ろっぽん', 'ななほん', 'はっぽん', 'きゅうほん', 'じゅっぽん'] },
+  { id: 'mai', k: '枚', what: 'flat things', en: ['ticket', 'tickets'], icon: '🎫',
+    r: ['いちまい', 'にまい', 'さんまい', 'よんまい', 'ごまい', 'ろくまい', 'ななまい', 'はちまい', 'きゅうまい', 'じゅうまい'] },
+  { id: 'hiki', k: '匹', what: 'small animals', en: ['cat', 'cats'], icon: '🐈',
+    r: ['いっぴき', 'にひき', 'さんびき', 'よんひき', 'ごひき', 'ろっぴき', 'ななひき', 'はっぴき', 'きゅうひき', 'じゅっぴき'] },
+  { id: 'satsu', k: '冊', what: 'books', en: ['book', 'books'], icon: '📚',
+    r: ['いっさつ', 'にさつ', 'さんさつ', 'よんさつ', 'ごさつ', 'ろくさつ', 'ななさつ', 'はっさつ', 'きゅうさつ', 'じゅっさつ'] },
+  { id: 'hai', k: '杯', what: 'cups and glasses', en: ['cup of coffee', 'cups of coffee'], icon: '☕',
+    r: ['いっぱい', 'にはい', 'さんばい', 'よんはい', 'ごはい', 'ろっぱい', 'ななはい', 'はっぱい', 'きゅうはい', 'じゅっぱい'] },
+  { id: 'sai', k: '歳', what: 'age', en: ['year old', 'years old'], icon: '🎂',
+    r: ['いっさい', 'にさい', 'さんさい', 'よんさい', 'ごさい', 'ろくさい', 'ななさい', 'はっさい', 'きゅうさい', 'じゅっさい'] },
+]
+
+/** 一つ … 九つ, but 10 is plain 十 (とお). */
+const counterKanji = (n: number, k: string) => (k === 'つ' && n === 10 ? '十' : kanji(n) + k)
+
+const COUNTERS = COUNTER_TABLE.map((c) => ({
+  id: c.id, what: c.what, en: c.en, icon: c.icon, max: 10,
+  say: (n: number) => reading([[counterKanji(n, c.k), c.r[n - 1]]]),
+}))
+
 export const JA_NUMBERS: NumberSystem = {
   count: (n) => reading(count(n)),
   currency: { symbol: '¥', decimals: 0, name: 'yen' },
@@ -72,6 +100,13 @@ export const JA_NUMBERS: NumberSystem = {
     return reading(chunks)
   },
   date: (mo, d) => reading([[kanji(mo) + '月', MONTHS[mo]], [kanji(d) + '日', DAYS[d]]]),
+  counters: COUNTERS,
+  counterTips: [
+    'Things are counted with a counter that fits their shape or kind: 本 for long things, 枚 for flat ones, 匹 for small animals.',
+    'Up to 10 things, the native ひとつ, ふたつ, みっつ … works for almost anything.',
+    'People: ひとり, ふたり, then さんにん, よにん.',
+    'Sound changes come back: いっぽん, さんぼん, ろっぽん, はっぽん; いっぴき, さんびき; いっさい, はっさい.',
+  ],
   tips: [
     'Counting uses よん, なな and きゅう for 4, 7 and 9.',
     'Sound changes: さんびゃく, ろっぴゃく, はっぴゃく; さんぜん, はっせん.',

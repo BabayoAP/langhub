@@ -34,6 +34,21 @@ describe('Chinese numbers', () => {
   })
 })
 
+describe('Chinese measure words', () => {
+  const c = (id: string) => zh.counters!.find((x) => x.id === id)!
+  it('number, measure word, noun; 两 for 2; Traditional given whole', () => {
+    expect(text(c('ben').say(3))).toBe('三本书')
+    expect(text(c('bei').say(2))).toBe('两杯咖啡')
+    expect(text(c('zhi').say(10))).toBe('十只猫')
+    expect(parseToken(c('zhi').say(2).t).alt).toBe('兩隻貓')
+    expect(parseToken(c('liang').say(1).t).alt).toBe('一輛車')
+  })
+  it('a measure word with another noun (a wrong option)', () => {
+    expect(text(c('ben').say(3, 'zhi'))).toBe('三本猫')
+    expect(parseToken(c('ge').say(2, 'zhi').t).alt).toBe('兩個貓')
+  })
+})
+
 describe('Japanese numbers', () => {
   const say = (r: NumberReading) => r.say
   it.each([
@@ -67,6 +82,30 @@ describe('Japanese numbers', () => {
   it('has a reading for every minute step and day', () => {
     for (let m = 0; m < 60; m += 5) expect(ja.time(3, m).say).toMatch(/^さんじ/)
     for (let d = 1; d <= 31; d++) expect(ja.date(1, d).say).toMatch(/^いちがつ.+/)
+  })
+})
+
+describe('Japanese counters', () => {
+  const c = (id: string) => ja.counters!.find((x) => x.id === id)!
+  it.each([
+    ['hon', 1, 'いっぽん'], ['hon', 3, 'さんぼん'], ['hon', 6, 'ろっぽん'], ['hiki', 3, 'さんびき'], ['hai', 8, 'はっぱい'],
+    ['nin', 1, 'ひとり'], ['nin', 4, 'よにん'], ['tsu', 10, 'とお'], ['sai', 8, 'はっさい'], ['satsu', 10, 'じゅっさつ'],
+  ])('%s %i is %s', (id, n, want) => expect(c(id as string).say(n as number).say).toBe(want))
+  it('writes 十 alone for とお', () => expect(text(c('tsu').say(10))).toBe('十'))
+  it('every counter has 10 readings', () => {
+    for (const k of ja.counters!) for (let n = 1; n <= 10; n++) expect(k.say(n).say).toBeTruthy()
+  })
+})
+
+describe('Korean counters', () => {
+  const c = (id: string) => ko.counters!.find((x) => x.id === id)!
+  it.each([
+    ['gae', 3, '사과 세 개'], ['myeong', 1, '사람 한 명'], ['mari', 2, '고양이 두 마리'], ['jan', 4, '커피 네 잔'],
+    ['sal', 20, '스무 살'], ['sal', 21, '스물한 살'], ['sal', 35, '서른다섯 살'], ['sal', 99, '아흔아홉 살'], ['gwon', 10, '책 열 권'],
+  ])('%s %i is %s', (id, n, want) => expect(text(c(id as string).say(n as number))).toBe(want))
+  it('a counter with another noun (a wrong option)', () => {
+    expect(text(c('gae').say(3, 'mari'))).toBe('고양이 세 개')
+    expect(text(c('myeong').say(25, 'sal'))).toBe('스물다섯 명')
   })
 })
 

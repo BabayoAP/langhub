@@ -187,6 +187,28 @@ export interface SoundShift {
   rule: string
 }
 
+/** How a figure is said: a token string with readings per chunk, e.g. "三百[さんびゃく]円[えん]".
+ *  Korean has no reading; the Hangul already spells the sound. */
+export interface NumberReading {
+  t: TokenStr
+  /** The spoken form, when the token's script doesn't show it (Japanese kana). Used for speech and for the "how is it said?" options. */
+  say?: string
+}
+
+/** Numbers as they are said (F17): counting, prices, clock times, dates. */
+export interface NumberSystem {
+  /** A whole number, 1 to 99,999,999. */
+  count: (n: number) => NumberReading
+  /** A price in the main unit; `decimals` 1 allows one decimal place (Chinese 毛). */
+  price: (amount: number) => NumberReading
+  currency: { symbol: string; decimals: 0 | 1; name: string }
+  /** A clock time, hour 1-12, minutes a multiple of 5. */
+  time: (hour: number, minute: number) => NumberReading
+  date: (month: number, day: number) => NumberReading
+  /** The tricky bits, one line each, shown on the Numbers page. */
+  tips: string[]
+}
+
 export interface LanguagePack {
   id: string
   /** Name in English and in the language. */
@@ -215,6 +237,7 @@ export interface LanguagePack {
   tones?: ToneSystem
   builder?: BlockBuilder
   soundShifts?: SoundShift[]
+  numbers?: NumberSystem
   vocab: VocabItem[]
   /** Words that appear in readings but aren't study cards (particles etc.). */
   glossary?: Record<string, string>

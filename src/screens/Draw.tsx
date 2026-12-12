@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useApp } from '../app/store'
 import { loadRefs } from '../app/strokeRefs'
 import { candidates, recognize, type Candidate } from '../core/handwriting'
@@ -6,6 +6,7 @@ import { deckIndex } from '../core/lookup'
 import type { Pt } from '../core/strokeMatch'
 import { parseToken } from '../core/tokens'
 import { AccentReading, AudioButton, Empty, PageTitle, Word } from '../ui/kit'
+import { DrawPad } from '../ui/DrawPad'
 
 const SIZE = 280
 const HAN = /[぀-ヿ㐀-鿿々]/
@@ -23,9 +24,7 @@ export function Draw() {
   const [cands, setCands] = useState<Candidate[] | null>(null)
   const [progress, setProgress] = useState('')
   const [strokes, setStrokes] = useState<Pt[][]>([])
-  const [cur, setCur] = useState<Pt[] | null>(null)
   const [picked, setPicked] = useState<string | null>(null)
-  const svg = useRef<SVGSVGElement>(null)
 
   useEffect(() => {
     let live = true
@@ -41,13 +40,8 @@ export function Draw() {
 
   if (pack.strokes.type === 'none') return <Empty>Handwriting lookup is for Chinese characters and Japanese kana/kanji.</Empty>
 
-  const at = (e: React.PointerEvent): Pt => {
-    const r = svg.current!.getBoundingClientRect()
-    return [((e.clientX - r.left) / r.width) * SIZE, ((e.clientY - r.top) / r.height) * SIZE]
-  }
   const words = picked ? [...deck.values()].filter((v) => parseToken(v.w).text.includes(picked)).slice(0, 12) : []
   const item = picked ? pack.scripts.flatMap((s) => s.items).find((i) => i.char === picked) : undefined
-  const line = (p: Pt[]) => p.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ')
 
   return (
     <div>
@@ -55,27 +49,7 @@ export function Draw() {
         Draw to look up
       </PageTitle>
       <div className="flex flex-col items-start gap-5 md:flex-row">
-        <div className="flex flex-col items-center gap-3">
-          <svg
-            ref={svg} viewBox={`0 0 ${SIZE} ${SIZE}`} width={SIZE} height={SIZE}
-            className="touch-none rounded-2xl border-2 border-line bg-surface"
-            onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setCur([at(e)]) }}
-            onPointerMove={(e) => cur && setCur([...cur, at(e)])}
-            onPointerUp={() => { if (cur && cur.length > 1) setStrokes([...strokes, cur]); else if (cur) setStrokes([...strokes, [cur[0], [cur[0][0] + 1, cur[0][1] + 1]]]); setCur(null) }}
-            aria-label="Drawing area"
-          >
-            <line x1={SIZE / 2} y1="0" x2={SIZE / 2} y2={SIZE} className="stroke-gray-200" strokeDasharray="6 6" />
-            <line x1="0" y1={SIZE / 2} x2={SIZE} y2={SIZE / 2} className="stroke-gray-200" strokeDasharray="6 6" />
-            {[...strokes, ...(cur ? [cur] : [])].map((s, i) => (
-              <path key={i} d={line(s)} fill="none" stroke="currentColor" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
-            ))}
-          </svg>
-          <div className="flex gap-2">
-            <button className="btn btn-ghost" onClick={() => setStrokes(strokes.slice(0, -1))} disabled={!strokes.length}>↶ Undo</button>
-            <button className="btn btn-ghost" onClick={() => setStrokes([])} disabled={!strokes.length}>Clear</button>
-          </div>
-          <div className="text-sm font-bold text-mute">{strokes.length} stroke{strokes.length === 1 ? '' : 's'}</div>
-        </div>
+        <DrawPad strokes={strokes} onChange={setStrokes} size={SIZE} />
 
         <div className="flex-1">
           {!cands ? (

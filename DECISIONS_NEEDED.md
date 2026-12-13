@@ -15,6 +15,12 @@ _Write your answer under each entry, then run /away again (or ask Claude). Answe
 **What I did meanwhile:** nothing; the rest of the backlog (Anki, reminders, handwriting) is built and live.
 **Your answer:**
 
+### D9 · Keep the new Numbers practice? · when you get to it
+**Context:** You said "keep building" with the approved backlog done and only D3/D8 open. I took the default: one self-contained feature that needs no decision from you. **Numbers** (Practice → Numbers, F17 in the PRD): prices, clock times, dates and big numbers for Chinese, Japanese and Korean, heard (type the figure) or read (pick how it's said). Readings come from rules (零, 两, さんびゃく, よじ, ついたち, 유월 …), not hand-written lists. It is on branch `numbers`, not merged.
+**Options:** (a) keep it: merge `numbers` into main (b) drop it (c) change something (say what)
+**What I did meanwhile:** nothing else; main is unchanged.
+**Your answer:**
+
 ## Resolved
 
 ### D1 · Merge the MVP into main and deploy? · important

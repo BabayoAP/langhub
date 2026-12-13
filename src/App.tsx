@@ -14,6 +14,7 @@ import { Shadow } from './screens/Shadow'
 import { Learn, Review, Words } from './screens/Srs'
 import { Stats } from './screens/Stats'
 import { Draw } from './screens/Draw'
+import { NumberDrill, Numbers } from './screens/Numbers'
 import { Sounds, ToneDrill, Tones } from './screens/Tones'
 import { Shell } from './ui/Shell'
 import { ReminderTimer } from './app/reminder'
@@ -46,6 +47,7 @@ function Routes() {
   if (a === 'shadow') return <Shadow key={pack.id} />
   if (a === 'grammar' && b === 'review') return <GrammarReview key={pack.id + (c ?? '')} mixed={c === 'mixed'} />
   if (a === 'grammar' && b && c === 'practice') return <GrammarPractice key={pack.id + b} id={b} />
+  if (a === 'numbers' && b && c) return <NumberDrill key={pack.id + b + c} kind={b} mode={c} />
   if (a === 'tones' && (b === 'single' || b === 'pairs')) return <ToneDrill key={b} mode={b} />
 
   let page
@@ -58,6 +60,7 @@ function Routes() {
       break
     case 'tones': page = <Tones />; break
     case 'sounds': page = <Sounds />; break
+    case 'numbers': page = <Numbers />; break
     case 'stats': page = <Stats />; break
     case 'words': page = <Words />; break
     case 'draw': page = <Draw />; break

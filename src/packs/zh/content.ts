@@ -212,7 +212,7 @@ export const GLOSSARY: Record<string, string> = {
 /** Simplified → Traditional for characters used in this pack's content. */
 export const TRAD: Record<string, string> = Object.fromEntries(
   [
-    '们們 说說 话話 这這 么麼 谁誰 儿兒 学學 师師 国國 书書 饭飯 钱錢 习習 欢歡 买買 现現 气氣 贵貴',
+    '万萬 块塊 号號 们們 说說 话話 这這 么麼 谁誰 儿兒 学學 师師 国國 书書 饭飯 钱錢 习習 欢歡 买買 现現 气氣 贵貴',
     '电電 妈媽 谢謝 见見 对對 个個 两兩 苹蘋 园園 铁鐵 车車 马馬 吗嗎 爱愛 没沒 来來 时時 间間 乐樂',
     '听聽 开開 门門 东東 边邊 认認 识識 汉漢 语語 视視 会會 样樣 长長 点點 动動 给給 让讓 从從',
     '远遠 进進 过過 还還 热熱 岁歲 鱼魚 鸡雞 读讀 写寫 问問 网網 卖賣 帮幫 准準 备備 节節 华華',

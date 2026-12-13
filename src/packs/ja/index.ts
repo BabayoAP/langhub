@@ -5,6 +5,7 @@ import { jaDictionary } from './dict'
 import { GLOSSARY, GRAMMAR, GRAMMAR_UNITS, READINGS, VOCAB } from './content'
 import { kanaGrid, kanaRows } from './kana'
 import { KANJI } from './kanji'
+import { JA_NUMBERS } from './numbers'
 
 const kanaSet = (kind: 'hiragana' | 'katakana') => {
   const rows = kanaRows(kind)
@@ -42,6 +43,7 @@ export const ja: LanguagePack = {
     },
   ],
   strokes: { type: 'svg', load: () => import('./strokes.json').then((m) => m.default as Record<string, string[]>) },
+  numbers: JA_NUMBERS,
   vocab: VOCAB,
   glossary: GLOSSARY,
   grammar: GRAMMAR,

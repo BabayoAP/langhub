@@ -2,6 +2,7 @@ import type { LanguagePack } from '../../core/types'
 import { GLOSSARY, GRAMMAR, GRAMMAR_UNITS, READINGS, SOUNDS, VOCAB } from './content'
 import { BUILDER, SOUND_SHIFTS } from './blocks'
 import { HANGUL_SETS } from './hangul'
+import { KO_NUMBERS } from './numbers'
 
 export const ko: LanguagePack = {
   id: 'ko',
@@ -17,6 +18,7 @@ export const ko: LanguagePack = {
   sounds: SOUNDS,
   builder: BUILDER,
   soundShifts: SOUND_SHIFTS,
+  numbers: KO_NUMBERS,
   vocab: VOCAB,
   glossary: GLOSSARY,
   grammar: GRAMMAR,

@@ -2,6 +2,7 @@ import type { LanguagePack } from '../../core/types'
 import { zhDictionary } from './dict'
 import { GLOSSARY, GRAMMAR, GRAMMAR_UNITS, READINGS, SOUNDS, TONES, TRAD, VOCAB } from './content'
 import { HANZI } from './hanzi'
+import { ZH_NUMBERS } from './numbers'
 
 export const zh: LanguagePack = {
   id: 'zh',
@@ -23,6 +24,7 @@ export const zh: LanguagePack = {
   strokes: { type: 'hanzi-writer' },
   sounds: SOUNDS,
   tones: TONES,
+  numbers: ZH_NUMBERS,
   vocab: VOCAB,
   glossary: GLOSSARY,
   grammar: GRAMMAR,

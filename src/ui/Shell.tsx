@@ -27,6 +27,7 @@ export function navSections(hasSounds: boolean, hasTones: boolean, hasLab = fals
         { path: '/shadow', label: 'Shadowing', icon: '🎙️' },
         ...(hasTones ? [{ path: '/tones', label: 'Tones', icon: '🎵' }] : []),
         ...(hasNumbers ? [{ path: '/numbers', label: 'Numbers', icon: '🔢' }] : []),
+        ...(hasDraw ? [{ path: '/write', label: 'Write from memory', icon: '✏️' }] : []),
         ...(hasSounds ? [{ path: '/sounds', label: 'Sounds', icon: '🔤' }] : []),
         ...(hasLab ? [{ path: '/blocks', label: 'Syllable builder', icon: '🧱' }, { path: '/shifts', label: 'Sound changes', icon: '🔊' }] : []),
       ],

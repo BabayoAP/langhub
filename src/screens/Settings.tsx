@@ -64,6 +64,9 @@ export function Settings() {
             className="w-20 rounded-xl border-2 border-line px-3 py-2 font-bold"
           />
         </Row>
+        <Row label="Recall cards" hint="Once you know a word by sight, a second card shows its meaning and you type the word. Producing a word is harder than recognizing it, and practicing it is what makes it come to mind when you speak.">
+          <Toggle on={p.settings.recallCards} set={(v) => set('recallCards', v)} />
+        </Row>
         <Row label="Appearance" hint="Dark mode is easier on the eyes at night. Auto follows your device.">
           <div className="flex gap-2">
             {(['system', 'light', 'dark'] as const).map((t) => (

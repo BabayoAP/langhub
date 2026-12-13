@@ -32,6 +32,8 @@ export interface LangProgress {
   reviewLog: Record<string, { n: number; ok: number }>
   /** Sentence (cloze) cards (F14), keyed by id; scheduled like word cards. */
   cloze: Record<string, ClozeCard>
+  /** Recall cards (F8), keyed by vocab id: meaning → type the word. Added when a word card graduates. */
+  recall: Record<string, StoredCard>
   /** Mistakes the learner flagged in the content (F16). */
   reports: Report[]
   /** Texts the learner pasted in (F11), already split into words. */
@@ -90,6 +92,8 @@ export interface Settings {
   reminderTime: string | null
   /** Also show a browser notification at that time while LangHub is open. */
   reminderNotify: boolean
+  /** Add a recall card (meaning → type the word) when a word card graduates. */
+  recallCards: boolean
 }
 
 export type ThemePref = 'system' | 'light' | 'dark'
@@ -112,13 +116,13 @@ export interface Progress {
 export const MAX_FREEZES = 2
 
 export function emptyLang(): LangProgress {
-  return { cards: {}, chars: {}, grammar: {}, grammarCards: {}, readingsDone: [], newByDay: {}, reviewsByDay: {}, reviewLog: {}, cloze: {}, reports: [], texts: [], myWords: [] }
+  return { cards: {}, chars: {}, grammar: {}, grammarCards: {}, readingsDone: [], newByDay: {}, reviewsByDay: {}, reviewLog: {}, cloze: {}, recall: {}, reports: [], texts: [], myWords: [] }
 }
 
 export function initialProgress(activeLang = 'zh'): Progress {
   return {
     version: 1,
-    settings: { activeLang, dailyGoal: 50, showReadings: true, useVariant: false, newPerDay: 8, speechRate: 0.85, reviewCap: 100, lightDay: null, theme: 'system', showAccent: true, reminderTime: null, reminderNotify: false },
+    settings: { activeLang, dailyGoal: 50, showReadings: true, useVariant: false, newPerDay: 8, speechRate: 0.85, reviewCap: 100, lightDay: null, theme: 'system', showAccent: true, reminderTime: null, reminderNotify: false, recallCards: true },
     langs: {},
     xpByDay: {},
     streak: { count: 0, best: 0, lastDay: null, freezes: 1 },

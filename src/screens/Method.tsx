@@ -77,7 +77,7 @@ const PRINCIPLES: Principle[] = [
     icon: '✍️',
     title: 'Produce, don’t just recognize',
     why: 'Having to say or write something makes you notice gaps that reading alone hides.',
-    how: 'Grammar lessons go from choosing (recognition) to building and typing the answer yourself (production).',
+    how: 'Grammar lessons go from choosing (recognition) to building and typing the answer yourself (production). Once you know a word by sight, a recall card shows its meaning and you type the word.',
     source: { label: 'Swain, the Output Hypothesis (1985)', url: 'https://en.wikipedia.org/wiki/Comprehensible_output' },
   },
   {

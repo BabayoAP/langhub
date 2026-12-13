@@ -1,6 +1,6 @@
 import type { LanguagePack } from '../../core/types'
 import { ZH_INFO } from './info'
-import { zhDictionary } from './dict'
+import { markSyllable, zhDictionary } from './dict'
 import { ZH_TONE_CHANGES } from './toneChanges'
 import { GLOSSARY, GRAMMAR, GRAMMAR_UNITS, READINGS, SOUNDS, TONES, TRAD, VOCAB } from './content'
 import { HANZI } from './hanzi'
@@ -34,6 +34,9 @@ export const zh: LanguagePack = {
     // Strip tone marks and tone numbers; ü can be typed as u or v.
     normalize: (s) =>
       s.trim().toLowerCase().replace(/ü/g, 'u').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[0-9\s'’]/g, '').replace(/v/g, 'u'),
+    // Tone numbers become marks ("xue2sheng" → "xuésheng"), so typed and expected tones compare.
+    toned: (s) =>
+      s.trim().toLowerCase().replace(/[\s'’]/g, '').replace(/[a-züv:]+?[1-5]/g, markSyllable).replace(/v/g, 'ü').normalize('NFC'),
   },
   readings: READINGS,
   dictionary: zhDictionary,

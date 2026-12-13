@@ -7,6 +7,7 @@ import { speak } from '../core/tts'
 import type { TokenStr } from '../core/types'
 import { MIXED, verbRounds, verbsFor, type VerbRound } from '../core/verbs'
 import { CheckBar, Empty, PageTitle, Word } from '../ui/kit'
+import { DrillEnd } from '../ui/DrillEnd'
 import { Focus } from '../ui/Shell'
 
 const ROUNDS = 10
@@ -57,44 +58,34 @@ export function VerbDrill({ formId }: { formId: string }) {
 
   if (!r) {
     return (
-      <Focus progress={1} onClose={close}>
-        <div className="pop flex flex-col items-center gap-3 pt-8 text-center">
-          <div className="text-7xl">🏃</div>
-          <h1 className="text-3xl font-black">{score}/{rounds.length} right</h1>
-          <p className="font-bold text-mute">+10 XP · {score >= 9 ? 'You have this form.' : score >= 7 ? 'Nearly there.' : 'Another round will make the rule stick.'}</p>
-          {missed.length > 0 && (
-            <div className="card mt-4 w-full p-4 text-left">
-              <div className="mb-2 font-black">Look at these again</div>
-              <div className="flex flex-col gap-3">
-                {missed.map((m, k) => (
-                  <div key={k}>
-                    <div className="flex flex-wrap items-baseline gap-2 font-bold">
-                      <Word t={m.verb.w} /> → <button onClick={() => play(m.answer)} className="text-sky-700">🔊 <Word t={m.answer} /></button>
-                      <span className="text-sm text-mute">{m.form.name}</span>
-                    </div>
-                    <div className="text-sm font-semibold text-mute">{sys.explain(m.verb, m.form.id)}</div>
-                  </div>
-                ))}
+      <DrillEnd
+        emoji="🏃"
+        score={score}
+        total={rounds.length}
+        praise={['You have this form.', 'Nearly there.', 'Another round will make the rule stick.']}
+        againTitle="Look at these again"
+        onClose={close}
+        onAgain={() => {
+          setRounds(verbRounds(sys, formId, ROUNDS))
+          setRound(round + 1)
+          setI(0)
+          setScore(0)
+          setMissed([])
+        }}
+        onContinue={() => finish('/verbs')}
+      >
+        <div className="flex flex-col gap-3">
+          {missed.map((m, k) => (
+            <div key={k}>
+              <div className="flex flex-wrap items-baseline gap-2 font-bold">
+                <Word t={m.verb.w} /> → <button onClick={() => play(m.answer)} className="text-sky-700">🔊 <Word t={m.answer} /></button>
+                <span className="text-sm text-mute">{m.form.name}</span>
               </div>
+              <div className="text-sm font-semibold text-mute">{sys.explain(m.verb, m.form.id)}</div>
             </div>
-          )}
-          <div className="mt-6 flex gap-3">
-            <button
-              className="btn btn-sky min-w-36"
-              onClick={() => {
-                setRounds(verbRounds(sys, formId, ROUNDS))
-                setRound(round + 1)
-                setI(0)
-                setScore(0)
-                setMissed([])
-              }}
-            >
-              Another round
-            </button>
-            <button className="btn btn-primary min-w-36" onClick={() => finish('/verbs')}>Continue</button>
-          </div>
+          ))}
         </div>
-      </Focus>
+      </DrillEnd>
     )
   }
 

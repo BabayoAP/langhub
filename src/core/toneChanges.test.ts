@@ -1,11 +1,8 @@
 import { describe, expect, it } from 'vitest'
+import { seeded } from './__fixtures__/rng'
 import { ZH_TONE_CHANGES } from '../packs/zh/toneChanges'
 import { toneChangeRounds } from './toneChanges'
 
-function seeded(seed: number) {
-  let s = seed
-  return () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296)
-}
 
 describe('Chinese tone changes', () => {
   it('says every word by rule', () => {

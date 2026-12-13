@@ -1,17 +1,10 @@
 import { describe, expect, it } from 'vitest'
+import { seeded } from './__fixtures__/rng'
 import { PACKS } from '../packs/all'
 import { contrastRounds, readingOf, speechFor } from './contrasts'
 import { parseToken } from './tokens'
 import type { SoundContrast } from './types'
 
-/** Seeded generator so round tests are repeatable. */
-function seeded(seed: number) {
-  let s = seed >>> 0
-  return () => {
-    s = (Math.imul(s, 1664525) + 1013904223) >>> 0
-    return s / 2 ** 32
-  }
-}
 
 function edits(a: string, b: string): number {
   const A = [...a]

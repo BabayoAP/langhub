@@ -1,6 +1,7 @@
 // F22 Verb forms: see a verb and a target form, pick the right form from the right one and the
 // mistakes learners make. The pack works the forms out by rule (VerbFormSystem), so every option
 // in a round is generated, not written by hand.
+import { deal, shuffle } from './exercises'
 import { parseToken } from './tokens'
 import type { TokenStr, VerbEntry, VerbForm, VerbFormSystem } from './types'
 
@@ -12,15 +13,6 @@ export interface VerbRound {
   answer: TokenStr
   /** The answer and up to three wrong forms, shuffled. */
   options: TokenStr[]
-}
-
-function shuffle<T>(xs: T[], rng: () => number): T[] {
-  const a = [...xs]
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
 }
 
 const textOf = (w: TokenStr) => parseToken(w).text
@@ -62,19 +54,9 @@ export function optionsFor(sys: VerbFormSystem, v: VerbEntry, form: VerbForm, rn
  * Mixed picks a random form that applies to each verb.
  */
 export function verbRounds(sys: VerbFormSystem, formId: string, n: number, rng: () => number = Math.random): VerbRound[] {
-  const verbs = verbsFor(sys, formId)
-  const out: VerbRound[] = []
-  let deck: VerbEntry[] = []
-  while (out.length < n && verbs.length) {
-    if (!deck.length) {
-      deck = shuffle(verbs, rng)
-      const last = out[out.length - 1]?.verb
-      if (deck.length > 1 && deck[0] === last) deck.push(deck.shift()!)
-    }
-    const verb = deck.shift()!
+  return deal(verbsFor(sys, formId), n, rng).map((verb) => {
     const forms = formId === MIXED ? formsFor(sys, verb) : sys.forms.filter((f) => f.id === formId)
     const form = forms[Math.floor(rng() * forms.length)]
-    out.push({ verb, form, answer: sys.conjugate(verb, form.id), options: optionsFor(sys, verb, form, rng) })
-  }
-  return out
+    return { verb, form, answer: sys.conjugate(verb, form.id), options: optionsFor(sys, verb, form, rng) }
+  })
 }

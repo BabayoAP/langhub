@@ -67,3 +67,12 @@ Learner complaints confirmed (r/LearnJapanese threads, WaniKani forum, Clozemast
 | [WaniKani/WanaKana](https://github.com/WaniKani/WanaKana) | yes | MIT | permissive | 2026-06-29 | active | 948 stars |  |
 
 Sources: App Store listings (LingQ, Chinese Guru, ChineseSkill, Toku Reader), tofugu.com Tenjin Reader entry, r/LearnJapanese threads (via reddit mirrors), community.wanikani.com, clozemaster.com and migaku.com blogs (vendor blogs, weigh accordingly).
+
+## Repo audit, 2026-12-13
+_After F17-F23. Checked: size, dependencies, unused files, duplicate code, recorded audio, docs._
+- **Size.** 28 MB tracked: recorded audio 16 MB (2,275 clips), dictionaries 11 MB (needed for pasted texts), code 1.3 MB. Neither big folder is precached by the offline worker (`build/offline.ts`), so visitors only download what they use. Git history 20 MB packed. Nothing to remove.
+- **Recorded audio.** 0 orphan clips (every file is still spoken somewhere). 416 strings have no clip yet (zh 59, ja 190, ko 167): the words added by F21-F23. Run `node scripts/gen-audio.mjs` on a Mac to record them; until then the device voice reads them.
+- **Dependencies.** All 8 runtime dependencies are used; `npm audit` finds 0 vulnerabilities.
+- **Duplicate code removed.** Hear the difference, Verb forms and Tone changes each had their own copy of shuffle, of the "every item before repeats" round picker and of the end screen. Now one `deal()` in `src/core/exercises.ts` (tested), one `DrillEnd` in `src/ui/DrillEnd.tsx`, and one seeded random for tests in `src/core/__fixtures__/rng.ts`. Net -70 lines.
+- **Checks.** 285 tests pass, typecheck and build clean, lint at the same 12 style warnings as before (none new).
+- **Docs.** README said Korean was a preview and audio was text-to-speech only; STATUS.md stopped at 2026-12-07. Both updated. AWAY_REPORT.md is a dated report from 2026-12-08 and is left as a record.

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { answerOf, buildLesson, distractors, nextLessonItems } from './exercises'
+import { answerOf, buildLesson, deal, distractors, nextLessonItems } from './exercises'
+import { seeded } from './__fixtures__/rng'
 import type { ScriptSet } from './types'
 
 const set: ScriptSet = {
@@ -27,5 +28,20 @@ describe('exercises', () => {
   })
   it('picks unlearned items first', () => {
     expect(nextLessonItems(set, { a: 1, i: 1 }, 2).map((c) => c.id)).toEqual(['u', 'ji1'])
+  })
+})
+
+describe('deal', () => {
+  it('gives every item before repeats and never the same twice in a row', () => {
+    const items = ['a', 'b', 'c', 'd', 'e']
+    for (let seed = 1; seed < 30; seed++) {
+      const out = deal(items, 23, seeded(seed))
+      expect(out).toHaveLength(23)
+      expect(new Set(out.slice(0, 5)).size).toBe(5)
+      expect(new Set(out.slice(5, 10)).size).toBe(5)
+      for (let i = 1; i < out.length; i++) expect(out[i]).not.toBe(out[i - 1])
+    }
+    expect(deal([], 5)).toEqual([])
+    expect(deal(['x'], 3)).toEqual(['x', 'x', 'x'])
   })
 })

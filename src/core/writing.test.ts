@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { seeded } from './__fixtures__/rng'
 import strokes from '../packs/ja/strokes.json'
 import { getPack } from '../packs/all'
 import { candidates } from './handwriting'
@@ -13,10 +14,6 @@ const refsOf = (chars: string[]) => Object.fromEntries(chars.filter((c) => paths
 const kanji = refsOf(set('kanji').items.map((i) => i.char))
 const kata = refsOf(set('katakana').items.map((i) => i.char))
 
-function seeded(seed = 7) {
-  let s = seed
-  return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646
-}
 /** A hand-drawn copy: each stroke shifted and stretched a little, scaled and moved as a whole. */
 function sloppy(ref: Pt[][], rng: () => number, amount = 0.05): Pt[][] {
   const sc = 2 + rng() * 0.5

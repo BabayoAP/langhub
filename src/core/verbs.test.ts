@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { seeded } from './__fixtures__/rng'
 import { JA_VERB_CLASS, JA_VERB_FORMS } from '../packs/ja/verbs'
 import { VOCAB as JA_VOCAB } from '../packs/ja/content'
 import { KO_NOT_DRILLED, KO_VERB_CLASS, KO_VERB_FORMS } from '../packs/ko/verbs'
@@ -16,11 +17,6 @@ function table(sys: VerbFormSystem, forms: string[]): Record<string, string[]> {
   return out
 }
 
-/** A seeded random so the round tests are repeatable. */
-function seeded(seed: number) {
-  let s = seed
-  return () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296)
-}
 
 describe('Japanese verb forms', () => {
   it('every verb in the course has a class', () => {

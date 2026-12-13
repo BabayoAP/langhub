@@ -1,13 +1,10 @@
 import { describe, expect, it } from 'vitest'
+import { seeded } from './__fixtures__/rng'
 import { JA_NUMBERS } from '../packs/ja/numbers'
 import { KO_NUMBERS } from '../packs/ko/numbers'
 import { ZH_NUMBERS } from '../packs/zh/numbers'
 import { checkTyped, makeItem, NUMBER_KINDS, numberRounds, randomValue, spoken } from './numbers'
 
-function seeded(seed = 7) {
-  let s = seed
-  return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646
-}
 
 const systems = { zh: ZH_NUMBERS, ja: JA_NUMBERS, ko: KO_NUMBERS }
 

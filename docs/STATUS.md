@@ -1,8 +1,7 @@
 # STATUS: langhub
 
-- Stage 0: braindump saved (2026-12-07). Intake questions asked.
-- Stage 1: brief written, gate PASS 5/6.
-- Stage 2: PRD v1 drafted. **Current gate: GATE 1 (PRD review)**
-- GATE 1: approved by user 2026-12-07 (all assumptions accepted as written). Stage 3 audit in progress.
-- Stage 3: audit written (Gate 2 not triggered).
-- Stage 4: Build Acceleration appended. Verdict: Build. Braindump DONE 2026-12-07; build continues in C:\Users\Bobo\langhub (away run).
+- 2026-12-07: braindump, brief (gate PASS 5/6), PRD approved, resource audit. Verdict: build.
+- 2026-12-08: MVP (F1-F7), M2 (F9-F12) and M3 (F13-F16) built and merged; live on GitHub Pages.
+- 2026-12-12/13: F17-F23 built and merged (Numbers, Counting things, Faster first load, Write from memory, Hear the difference, Verb forms, Tone changes).
+- 2026-12-13: repo audit, see the last section of docs/03-audit.md.
+- Open decisions: D3 (native-speaker check), D8 (cloud sync backend). See DECISIONS_NEEDED.md.

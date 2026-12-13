@@ -9,6 +9,20 @@ export function shuffle<T>(arr: readonly T[], rnd = Math.random): T[] {
   return a
 }
 
+/** n picks from items: every item comes up before any repeats, never the same one twice in a row. */
+export function deal<T>(items: readonly T[], n: number, rnd = Math.random): T[] {
+  const out: T[] = []
+  let deck: T[] = []
+  while (out.length < n && items.length) {
+    if (!deck.length) {
+      deck = shuffle(items, rnd)
+      if (deck.length > 1 && deck[0] === out[out.length - 1]) deck.push(deck.shift()!)
+    }
+    out.push(deck.shift()!)
+  }
+  return out
+}
+
 /** Pick `n` distractors whose `key` differs from the answer's and from each other. */
 export function distractors<T>(answer: T, pool: readonly T[], key: (t: T) => string, n = 3, rnd = Math.random): T[] {
   const seen = new Set([key(answer)])

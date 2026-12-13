@@ -5,6 +5,7 @@ import { useApp } from '../app/store'
 import { contrastRounds, speechFor, type ContrastWord } from '../core/contrasts'
 import { speak } from '../core/tts'
 import { CheckBar, Empty, PageTitle, VoiceNotice, Word } from '../ui/kit'
+import { DrillEnd } from '../ui/DrillEnd'
 import { Focus } from '../ui/Shell'
 
 const ROUNDS = 10
@@ -94,44 +95,34 @@ export function HearDrill({ setId }: { setId: string }) {
   if (!r) {
     const groups = [...new Set(missed)].map((g) => set.groups[g])
     return (
-      <Focus progress={1} onClose={close}>
-        <div className="pop flex flex-col items-center gap-3 pt-8 text-center">
-          <div className="text-7xl">👂</div>
-          <h1 className="text-3xl font-black">{score}/{rounds.length} right</h1>
-          <p className="font-bold text-mute">+10 XP · {score >= 9 ? 'Your ear has this one.' : score >= 7 ? 'Nearly there.' : 'These take a lot of listening. Another round helps.'}</p>
-          {groups.length > 0 && (
-            <div className="card mt-4 w-full p-4 text-left">
-              <div className="mb-2 font-black">Listen to these again</div>
-              <div className="flex flex-col gap-2">
-                {groups.map((g, k) => (
-                  <div key={k} className="flex flex-wrap items-center gap-2">
-                    {g.map((x) => (
-                      <button key={x.w} onClick={() => play(x)} className="rounded-xl border-2 border-line px-3 py-1 font-bold hover:border-sky-300">
-                        🔊 <Word t={x.w} readings /> <span className="text-sm text-mute">{x.m}</span>
-                      </button>
-                    ))}
-                  </div>
-                ))}
-              </div>
+      <DrillEnd
+        emoji="👂"
+        score={score}
+        total={rounds.length}
+        praise={['Your ear has this one.', 'Nearly there.', 'These take a lot of listening. Another round helps.']}
+        againTitle="Listen to these again"
+        onClose={close}
+        onAgain={() => {
+          setRounds(contrastRounds(set, ROUNDS))
+          setRound(round + 1)
+          setI(0)
+          setScore(0)
+          setMissed([])
+        }}
+        onContinue={() => finish('/hear')}
+      >
+        <div className="flex flex-col gap-2">
+          {groups.map((g, k) => (
+            <div key={k} className="flex flex-wrap items-center gap-2">
+              {g.map((x) => (
+                <button key={x.w} onClick={() => play(x)} className="rounded-xl border-2 border-line px-3 py-1 font-bold hover:border-sky-300">
+                  🔊 <Word t={x.w} readings /> <span className="text-sm text-mute">{x.m}</span>
+                </button>
+              ))}
             </div>
-          )}
-          <div className="mt-6 flex gap-3">
-            <button
-              className="btn btn-sky min-w-36"
-              onClick={() => {
-                setRounds(contrastRounds(set, ROUNDS))
-                setRound(round + 1)
-                setI(0)
-                setScore(0)
-                setMissed([])
-              }}
-            >
-              Another round
-            </button>
-            <button className="btn btn-primary min-w-36" onClick={() => finish('/hear')}>Continue</button>
-          </div>
+          ))}
         </div>
-      </Focus>
+      </DrillEnd>
     )
   }
 

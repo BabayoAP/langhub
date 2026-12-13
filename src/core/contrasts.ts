@@ -1,4 +1,5 @@
 // F21 Hear the difference: hear one word of a group that differs by one sound, pick which it was.
+import { deal, shuffle } from './exercises'
 import { parseToken } from './tokens'
 import type { ContrastSystem, SoundContrast, TokenStr } from './types'
 
@@ -23,32 +24,13 @@ export function speechFor(w: TokenStr, sys: Pick<ContrastSystem, 'speakReading'>
   return sys.speakReading ? readingOf(w) : parseToken(w).text
 }
 
-function shuffle<T>(xs: T[], rng: () => number): T[] {
-  const a = [...xs]
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
-}
-
 /**
  * n rounds over a set: every group comes up before any repeats, never the same group twice in a row,
  * and which word is played is random, so the answer can't be guessed from the group or the position.
  */
 export function contrastRounds(set: SoundContrast, n: number, rng: () => number = Math.random): ContrastRound[] {
-  const out: ContrastRound[] = []
-  const ids = set.groups.map((_, i) => i)
-  let deck: number[] = []
-  while (out.length < n && ids.length) {
-    if (!deck.length) {
-      deck = shuffle(ids, rng)
-      const last = out[out.length - 1]?.group
-      if (deck.length > 1 && deck[0] === last) deck.push(deck.shift()!)
-    }
-    const group = deck.shift()!
+  return deal(set.groups.map((_, i) => i), n, rng).map((group) => {
     const options = shuffle(set.groups[group], rng)
-    out.push({ group, options, answer: Math.floor(rng() * options.length) })
-  }
-  return out
+    return { group, options, answer: Math.floor(rng() * options.length) }
+  })
 }

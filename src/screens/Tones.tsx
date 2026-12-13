@@ -7,6 +7,7 @@ import { toneChangeRounds } from '../core/toneChanges'
 import { parseToken } from '../core/tokens'
 import type { ToneSystem } from '../core/types'
 import { AudioButton, CheckBar, Empty, PageTitle, VoiceNotice } from '../ui/kit'
+import { DrillEnd } from '../ui/DrillEnd'
 import { Focus } from '../ui/Shell'
 
 const TONE_COLORS: Record<number, string> = { 1: '#ef4444', 2: '#f59e0b', 3: '#10b981', 4: '#3b82f6', 0: '#9ca3af' }
@@ -239,44 +240,34 @@ export function ToneChangeDrill() {
 
   if (!r) {
     return (
-      <Focus progress={1} onClose={close}>
-        <div className="pop flex flex-col items-center gap-3 pt-8 text-center">
-          <div className="text-7xl">🔁</div>
-          <h1 className="text-3xl font-black">{score}/{rounds.length} right</h1>
-          <p className="font-bold text-mute">+10 XP · {score >= 9 ? 'You have these rules.' : score >= 7 ? 'Nearly there.' : 'Another round will make the rules stick.'}</p>
-          {missed.length > 0 && (
-            <div className="card mt-4 w-full p-4 text-left">
-              <div className="mb-2 font-black">Look at these again</div>
-              <div className="flex flex-col gap-3">
-                {missed.map((m, k) => (
-                  <div key={k}>
-                    <button onClick={() => say(m.item.w)} className="flex flex-wrap items-baseline gap-2 font-bold">
-                      🔊 <span lang={pack.locale}>{m.item.w}</span> <span className="text-sky-700">{m.item.said}</span>
-                      <span className="text-sm text-mute">{m.item.m}</span>
-                    </button>
-                    <div className="text-sm font-semibold text-mute">{m.item.why}</div>
-                  </div>
-                ))}
-              </div>
+      <DrillEnd
+        emoji="🔁"
+        score={score}
+        total={rounds.length}
+        praise={['You have these rules.', 'Nearly there.', 'Another round will make the rules stick.']}
+        againTitle="Look at these again"
+        onClose={close}
+        onAgain={() => {
+          setRounds(toneChangeRounds(sys, CHANGE_ROUNDS))
+          setRound(round + 1)
+          setI(0)
+          setScore(0)
+          setMissed([])
+        }}
+        onContinue={() => finish('/tones')}
+      >
+        <div className="flex flex-col gap-3">
+          {missed.map((m, k) => (
+            <div key={k}>
+              <button onClick={() => say(m.item.w)} className="flex flex-wrap items-baseline gap-2 font-bold">
+                🔊 <span lang={pack.locale}>{m.item.w}</span> <span className="text-sky-700">{m.item.said}</span>
+                <span className="text-sm text-mute">{m.item.m}</span>
+              </button>
+              <div className="text-sm font-semibold text-mute">{m.item.why}</div>
             </div>
-          )}
-          <div className="mt-6 flex gap-3">
-            <button
-              className="btn btn-sky min-w-36"
-              onClick={() => {
-                setRounds(toneChangeRounds(sys, CHANGE_ROUNDS))
-                setRound(round + 1)
-                setI(0)
-                setScore(0)
-                setMissed([])
-              }}
-            >
-              Another round
-            </button>
-            <button className="btn btn-primary min-w-36" onClick={() => finish('/tones')}>Continue</button>
-          </div>
+          ))}
         </div>
-      </Focus>
+      </DrillEnd>
     )
   }
 

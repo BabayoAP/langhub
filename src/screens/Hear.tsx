@@ -19,7 +19,7 @@ export function Hear() {
     <div>
       <PageTitle sub="Some sounds are easy to miss when they're new to your ear. Hear one word, pick which of the pair it was.">Hear the difference</PageTitle>
       <VoiceNotice />
-      <div className="my-4 grid gap-3 sm:grid-cols-2">
+      <div className="my-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {sys.sets.map((set) => (
           <button key={set.id} className="card flex flex-col gap-2 p-4 text-left hover:border-sky-300" onClick={() => go(`/hear/${set.id}`)}>
             <span className="text-lg font-black">{set.name}</span>

@@ -21,7 +21,7 @@ export function ReaderList() {
   return (
     <div>
       <PageTitle sub="Short stories at your level. Tap any word for its reading and meaning, then save it to your deck. The % shows how many of a story's words are already in your deck: 95%+ reads comfortably.">Read</PageTitle>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {pack.readings.map((r) => {
           const done = lang.readingsDone.includes(r.id)
           const deckEmpty = !Object.keys(lang.cards).length
@@ -83,7 +83,7 @@ function MyTexts() {
       ) : !lang.texts.length ? (
         <Empty>No texts yet.</Empty>
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {lang.texts.map((t) => {
             const cov = coverage(pack, t.lines, (id) => !!lang.cards[id])
             const saved = new Set(t.lines.flatMap((l) => parseSentence(l).map((x) => x.lemma)).filter((w) => deck.has(w) && lang.cards[w]))
@@ -235,7 +235,7 @@ export function ReaderView({ id, story, mine }: { id: string; story?: Reading; m
   }
 
   return (
-    <div className="pb-48">
+    <div className="max-w-4xl pb-48">
       <PageTitle back="/read">
         <span lang={pack.locale}>{r.title}</span>
       </PageTitle>

@@ -1,5 +1,6 @@
 import { toHiragana, toRomaji } from 'wanakana'
 import type { LanguagePack } from '../../core/types'
+import { JA_PATH } from './path'
 import { JA_INFO } from './info'
 import accents from './accents.json'
 import { jaDictionary } from './dict'
@@ -31,6 +32,7 @@ const kanaSet = (kind: 'hiragana' | 'katakana') => {
 export const ja: LanguagePack = {
   ...JA_INFO,
   readingLabel: 'Furigana',
+  path: JA_PATH,
   romanize: (r) => toRomaji(r),
   scripts: [
     kanaSet('hiragana'),

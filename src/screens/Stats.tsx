@@ -49,6 +49,7 @@ export function Stats() {
               <div className="text-sm font-semibold text-mute">{mat.mature} mature · {mat.young} young · {mat.learning} learning · {mat.fresh} new</div>
             </div>
           </div>
+          <div className="grid gap-5 lg:grid-cols-2">
           <section className="card p-4">
             <h2 className="mb-3 font-black">Due in the next 7 days</h2>
             <Bars values={fc} labels={fc.map((_, i) => dayLabel(i))} />
@@ -58,6 +59,7 @@ export function Stats() {
             <h2 className="mb-3 font-black">Reviews, last 14 days</h2>
             <Bars values={recent.map((r) => r.n)} labels={recent.map((r) => r.day.slice(8))} />
           </section>
+          </div>
         </>
       )}
     </div>

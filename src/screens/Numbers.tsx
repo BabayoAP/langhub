@@ -17,7 +17,7 @@ export function Numbers() {
     <div>
       <PageTitle sub="Prices, times, dates and big numbers go by fast. Catch them by ear, then say them yourself.">Numbers</PageTitle>
       <VoiceNotice />
-      <div className="my-4 grid gap-3 sm:grid-cols-2">
+      <div className="my-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {kindsFor(sys).map((k) => (
           <div key={k.kind} className="card flex flex-col gap-3 p-4">
             <div className="flex items-center gap-3">

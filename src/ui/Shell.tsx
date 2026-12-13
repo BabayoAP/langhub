@@ -145,7 +145,7 @@ export function Shell({ route, children }: { route: string[]; children: ReactNod
       </aside>
 
       <header className="sticky top-0 z-10 border-b-2 border-line bg-surface/90 backdrop-blur">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-2.5">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5 md:px-8">
           <LangSwitcher />
           <div className="flex items-center gap-3">
             <Stats />
@@ -154,7 +154,7 @@ export function Shell({ route, children }: { route: string[]; children: ReactNod
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 py-6">{children}</main>
+      <main className="mx-auto max-w-6xl px-4 py-6 md:px-8 md:py-8">{children}</main>
 
       <nav className="fixed inset-x-0 bottom-0 z-10 flex justify-around border-t-2 border-line bg-surface py-1.5 md:hidden">
         {MOBILE_NAV.map((it) => (

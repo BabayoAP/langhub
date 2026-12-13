@@ -1,4 +1,5 @@
 import type { LanguagePack } from '../../core/types'
+import { KO_PATH } from './path'
 import { KO_INFO } from './info'
 import { GLOSSARY, GRAMMAR, GRAMMAR_UNITS, READINGS, SOUNDS, VOCAB } from './content'
 import { BUILDER, SOUND_SHIFTS } from './blocks'
@@ -11,6 +12,7 @@ export const ko: LanguagePack = {
   ...KO_INFO,
   spaced: true,
   readingLabel: 'Romanization',
+  path: KO_PATH,
   scripts: HANGUL_SETS,
   strokes: { type: 'none' },
   sounds: SOUNDS,

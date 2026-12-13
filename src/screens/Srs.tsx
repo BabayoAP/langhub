@@ -334,7 +334,7 @@ export function Words() {
     return !s || t.text.includes(s) || t.reading.toLowerCase().includes(s) || v.m.toLowerCase().includes(s)
   })
   return (
-    <div>
+    <div className="max-w-4xl">
       <PageTitle back="/" sub={`${Object.keys(lang.cards).length} words in your deck${lang.myWords.length ? `, ${lang.myWords.length} saved from your own texts` : ''}`}>Words</PageTitle>
       <input
         value={q}

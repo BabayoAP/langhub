@@ -88,70 +88,75 @@ export function Dashboard() {
         <Tile href="#/grammar" icon="🧩" value={grammarDue ? grammarDue : `${grammarDone}/${pack.grammar.length}`} label={grammarDue ? 'patterns due' : 'patterns'} accent={grammarDue ? 'text-rose-500' : ''} />
       </section>
 
-      <section className="card p-5">
-        <h2 className="mb-3 font-black">Scripts</h2>
-        <div className="flex flex-col gap-3">
-          {pack.scripts.map((s) => {
-            const m = setMastery(s, lang.chars)
-            const seen = s.items.filter((c) => lang.chars[c.id]).length
-            return (
-              <a key={s.id} href={`#/script/${s.id}`} className="flex items-center gap-4 rounded-2xl p-2 hover:bg-gray-50">
-                <span lang={pack.locale} className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-2xl font-black text-brand-600">
-                  {s.badge}
-                </span>
-                <div className="flex-1">
-                  <div className="flex justify-between font-extrabold">
-                    <span>{s.name}</span>
-                    <span className="text-sm text-mute">{seen}/{s.items.length}</span>
-                  </div>
-                  <ProgressBar value={m} className="mt-1 h-3" />
-                </div>
-              </a>
-            )
-          })}
-        </div>
-      </section>
-
-      {unit && (
-        <a href="#/grammar" className="card block p-5 transition-transform hover:-translate-y-0.5">
-          <div className="text-xs font-extrabold uppercase tracking-wide text-brand-600">Grammar · Unit {unit.n}</div>
-          <div className="text-lg font-black">{unit.title}</div>
-          <p className="text-sm font-semibold text-mute">{unit.goal}</p>
-          <div className="mt-3 flex gap-1.5">
-            {unit.points.map((g) => (
-              <span key={g.id} title={g.title} className={`h-3 flex-1 rounded-full ${lang.grammarCards[g.id] ? 'bg-brand-500' : 'bg-gray-200'}`} />
-            ))}
-          </div>
-        </a>
-      )}
-
-      <section className="grid gap-3 sm:grid-cols-2">
-        <Module href="#/read" icon="📖" title="Read" text={`${lang.readingsDone.length}/${pack.readings.length} stories read. Tap any word to look it up and save it.`} />
-        <Module href="#/listen" icon="🎧" title="Listening" text="Hear a sentence, then arrange or type it. Text and translation appear only after you check." />
-        {pack.tones && <Module href="#/tones" icon="🎵" title="Tone trainer" text="Hear it, pick the tone. Singles and pairs." />}
-        {pack.sounds && <Module href="#/sounds" icon="🔤" title={pack.sounds.title} text={pack.sounds.description} />}
-        <Module href="#/method" icon="💡" title="How LangHub teaches" text="The research behind the daily session, and what we left out on purpose." />
-      </section>
-
-      <section className="card p-5">
-        <h2 className="mb-3 font-black">This week</h2>
-        <div className="flex h-28 items-end justify-between gap-2">
-          {week.map((d) => {
-            const xp = p.xpByDay[d] ?? 0
-            const label = new Date(d + 'T00:00:00').toLocaleDateString(undefined, { weekday: 'narrow' })
-            return (
-              <div key={d} className="flex flex-1 flex-col items-center gap-1">
-                <div className="text-[10px] font-extrabold text-mute">{xp || ''}</div>
-                <div
-                  className={`w-full rounded-lg ${xp >= goal ? 'bg-brand-500' : xp ? 'bg-brand-200' : 'bg-gray-100'}`}
-                  style={{ height: `${Math.max(6, (xp / maxXp) * 80)}px` }}
-                />
-                <div className={`text-xs font-extrabold ${d === dayKey() ? 'text-ink' : 'text-mute'}`}>{label}</div>
+      <div className="grid items-start gap-5 lg:grid-cols-3">
+        <div className="flex flex-col gap-5 lg:col-span-2">
+          {unit && (
+            <a href="#/grammar" className="card block p-5 transition-transform hover:-translate-y-0.5">
+              <div className="text-xs font-extrabold uppercase tracking-wide text-brand-600">Grammar · Unit {unit.n}</div>
+              <div className="text-lg font-black">{unit.title}</div>
+              <p className="text-sm font-semibold text-mute">{unit.goal}</p>
+              <div className="mt-3 flex gap-1.5">
+                {unit.points.map((g) => (
+                  <span key={g.id} title={g.title} className={`h-3 flex-1 rounded-full ${lang.grammarCards[g.id] ? 'bg-brand-500' : 'bg-gray-200'}`} />
+                ))}
               </div>
-            )
-          })}
+            </a>
+          )}
+
+          <section className="grid gap-3 sm:grid-cols-2">
+            <Module href="#/read" icon="📖" title="Read" text={`${lang.readingsDone.length}/${pack.readings.length} stories read. Tap any word to look it up and save it.`} />
+            <Module href="#/listen" icon="🎧" title="Listening" text="Hear a sentence, then arrange or type it. Text and translation appear only after you check." />
+            {pack.tones && <Module href="#/tones" icon="🎵" title="Tone trainer" text="Hear it, pick the tone. Singles and pairs." />}
+            {pack.sounds && <Module href="#/sounds" icon="🔤" title={pack.sounds.title} text={pack.sounds.description} />}
+            <Module href="#/method" icon="💡" title="How it works" text="How to use LangHub, the order to learn in, and the research behind it." />
+          </section>
         </div>
-      </section>
+        <div className="flex flex-col gap-5">
+          <section className="card p-5">
+            <h2 className="mb-3 font-black">Scripts</h2>
+            <div className="flex flex-col gap-3">
+              {pack.scripts.map((s) => {
+                const m = setMastery(s, lang.chars)
+                const seen = s.items.filter((c) => lang.chars[c.id]).length
+                return (
+                  <a key={s.id} href={`#/script/${s.id}`} className="flex items-center gap-4 rounded-2xl p-2 hover:bg-gray-50">
+                    <span lang={pack.locale} className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-2xl font-black text-brand-600">
+                      {s.badge}
+                    </span>
+                    <div className="flex-1">
+                      <div className="flex justify-between font-extrabold">
+                        <span>{s.name}</span>
+                        <span className="text-sm text-mute">{seen}/{s.items.length}</span>
+                      </div>
+                      <ProgressBar value={m} className="mt-1 h-3" />
+                    </div>
+                  </a>
+                )
+              })}
+            </div>
+          </section>
+
+          <section className="card p-5">
+            <h2 className="mb-3 font-black">This week</h2>
+            <div className="flex h-28 items-end justify-between gap-2">
+              {week.map((d) => {
+                const xp = p.xpByDay[d] ?? 0
+                const label = new Date(d + 'T00:00:00').toLocaleDateString(undefined, { weekday: 'narrow' })
+                return (
+                  <div key={d} className="flex flex-1 flex-col items-center gap-1">
+                    <div className="text-[10px] font-extrabold text-mute">{xp || ''}</div>
+                    <div
+                      className={`w-full rounded-lg ${xp >= goal ? 'bg-brand-500' : xp ? 'bg-brand-200' : 'bg-gray-100'}`}
+                      style={{ height: `${Math.max(6, (xp / maxXp) * 80)}px` }}
+                    />
+                    <div className={`text-xs font-extrabold ${d === dayKey() ? 'text-ink' : 'text-mute'}`}>{label}</div>
+                  </div>
+                )
+              })}
+            </div>
+          </section>
+        </div>
+      </div>
     </div>
   )
 }

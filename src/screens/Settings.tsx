@@ -35,7 +35,7 @@ export function Settings() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex max-w-3xl flex-col gap-4">
       <PageTitle>Settings</PageTitle>
 
       <Section title="Daily goal">

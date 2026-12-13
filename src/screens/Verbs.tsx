@@ -20,7 +20,7 @@ export function Verbs() {
   return (
     <div>
       <PageTitle sub="See a verb, pick the form asked for. The wrong choices are the mistakes learners really make, so each one teaches the rule.">Verb forms</PageTitle>
-      <div className="my-4 grid gap-3 sm:grid-cols-2">
+      <div className="my-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {sys.forms.map((f) => (
           <button key={f.id} className="card flex flex-col gap-2 p-4 text-left hover:border-sky-300" onClick={() => go(`/verbs/${f.id}`)}>
             <span className="text-lg font-black">{f.name}</span>

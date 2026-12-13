@@ -191,7 +191,7 @@ export function PageTitle({ children, sub, back }: { children: ReactNode; sub?: 
         </a>
       )}
       <h1 className="text-3xl font-black">{children}</h1>
-      {sub && <p className="mt-1 font-semibold text-mute">{sub}</p>}
+      {sub && <p className="mt-1 max-w-3xl font-semibold text-mute">{sub}</p>}
     </div>
   )
 }

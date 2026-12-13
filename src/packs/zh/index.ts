@@ -1,4 +1,5 @@
 import type { LanguagePack } from '../../core/types'
+import { ZH_PATH } from './path'
 import { ZH_INFO } from './info'
 import { markSyllable, zhDictionary } from './dict'
 import { ZH_TONE_CHANGES } from './toneChanges'
@@ -11,6 +12,7 @@ export const zh: LanguagePack = {
   ...ZH_INFO,
   altLocale: 'zh-TW',
   readingLabel: 'Pinyin',
+  path: ZH_PATH,
   variants: ['Simplified', 'Traditional'],
   variantMap: { ...TRAD, ...Object.fromEntries(HANZI.filter((h) => h.alt).map((h) => [h.char, h.alt!])) },
   scripts: [

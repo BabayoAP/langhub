@@ -7,6 +7,20 @@ import { accentKey, morae } from '../core/accent'
 import { PACKS, getPack } from './all'
 
 describe.each(PACKS.map((p) => [p.id, p] as const))('pack %s', (_id, pack) => {
+  it('learning path links only to pages and script sets this pack has', () => {
+    const has: Record<string, boolean> = {
+      '/sounds': !!pack.sounds, '/tones': !!pack.tones, '/hear': !!pack.contrasts, '/verbs': !!pack.verbForms,
+      '/numbers': !!pack.numbers, '/write': pack.strokes.type !== 'none', '/blocks': !!pack.builder, '/shifts': !!pack.soundShifts,
+      '/learn': true, '/grammar': true, '/review': true, '/read': true, '/listen': true, '/shadow': true,
+    }
+    const sets = new Set(pack.scripts.map((s) => s.id))
+    expect(pack.path?.length).toBeGreaterThan(3)
+    const bad = (pack.path ?? []).flatMap((st) => [
+      ...st.where.filter(([, r]) => (r.startsWith('/script/') ? !sets.has(r.slice(8)) : !has[r])).map(([, r]) => r),
+      ...(st.scripts ?? []).filter((id) => !sets.has(id)),
+    ])
+    expect(bad).toEqual([])
+  })
   it('has unique script item ids and vocab ids', () => {
     for (const s of pack.scripts) expect(new Set(s.items.map((c) => c.id)).size).toBe(s.items.length)
     const ids = pack.vocab.map(vocabId)

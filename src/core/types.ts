@@ -298,6 +298,19 @@ export interface ContrastSystem {
 /** The part of a pack the language switcher needs; loads with the app, while the pack loads when used. */
 export type PackInfo = Pick<LanguagePack, 'id' | 'name' | 'native' | 'badge' | 'locale' | 'beta' | 'credits'>
 
+/** One stage of the suggested learning order for a language (How it works page). */
+export interface PathStage {
+  title: string
+  /** What to learn at this stage and why it comes here. */
+  what: string
+  /** Where it lives in LangHub: [label, route]. */
+  where: [string, string][]
+  /** When it is fine to lean on the next stage. */
+  next: string
+  /** Script set ids whose mastery bars are shown for this stage. */
+  scripts?: string[]
+}
+
 export interface LanguagePack {
   id: string
   /** Name in English and in the language. */
@@ -352,4 +365,6 @@ export interface LanguagePack {
   /** Dictionary for pasted texts; languages without one can't import texts yet. */
   dictionary?: DictionarySource
   credits?: string[]
+  /** Suggested order to learn things in, shown on How it works. */
+  path?: PathStage[]
 }

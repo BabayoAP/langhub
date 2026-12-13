@@ -77,7 +77,7 @@ function Grid({ set, onPick }: { set: ScriptSet; onPick: (c: CharItem) => void }
       </div>
     )
   return (
-    <div lang={pack.locale} className="grid grid-cols-4 gap-2 sm:grid-cols-6">
+    <div lang={pack.locale} className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
       {set.items.map(cell)}
     </div>
   )

@@ -90,7 +90,7 @@ export function GrammarList() {
                 </div>
                 <span className="shrink-0 text-sm font-extrabold text-mute">{done}/{u.points.length}</span>
               </div>
-              <div className="flex flex-col gap-2">
+              <div className="grid gap-2 lg:grid-cols-2">
                 {pts.map((g) => {
                   const st = grammarStatus(g, lang)
                   const k = pack.grammar.indexOf(g)
@@ -127,7 +127,7 @@ export function GrammarView({ id }: { id: string }) {
   const related = (g.related ?? []).map((r) => pack.grammar.find((x) => x.id === r)).filter((x): x is GrammarPoint => !!x)
   const seenIn = storiesFor(pack, g.id)
   return (
-    <div>
+    <div className="max-w-4xl">
       <PageTitle back="/grammar">
         <span lang={pack.locale}>{g.title}</span>
       </PageTitle>

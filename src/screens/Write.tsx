@@ -21,7 +21,7 @@ export function Write() {
       <PageTitle sub="Reading a character isn't the same as writing it. See its sound and meaning, write it, and the app checks your drawing.">
         Write from memory
       </PageTitle>
-      <div className="my-4 grid gap-3 sm:grid-cols-2">
+      <div className="my-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {pack.scripts.map((s) => {
           const learned = s.items.filter((it) => lang.chars[it.id]).length
           return (

@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { useApp } from '../app/store'
 import { visibleStreak, dayKey } from '../core/progress'
-import { PACKS } from '../packs'
+import { loadPack, PACK_INFO } from '../packs'
 
 export interface NavItem { path: string; label: string; icon: string }
 export interface NavSection { title: string; items: NavItem[] }
@@ -68,12 +68,14 @@ export function LangSwitcher() {
       </button>
       {open && (
         <div className="pop absolute left-0 z-30 mt-2 w-56 rounded-2xl border-2 border-line bg-surface p-2 shadow-lg">
-          {PACKS.map((pk) => (
+          {PACK_INFO.map((pk) => (
             <button
               key={pk.id}
               onClick={() => {
-                setProgress((p) => ({ ...p, settings: { ...p.settings, activeLang: pk.id } }))
                 setOpen(false)
+                // Load the pack first so the switch doesn't flash a loading screen (a failed load shows its message).
+                const go = () => setProgress((p) => ({ ...p, settings: { ...p.settings, activeLang: pk.id } }))
+                loadPack(pk.id).then(go, go)
               }}
               className={`flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left font-bold hover:bg-gray-50 ${pk.id === pack.id ? 'bg-brand-50 text-brand-700' : ''}`}
             >

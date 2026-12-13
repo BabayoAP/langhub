@@ -1,5 +1,6 @@
 // JMdict (common words) for pasted texts (F11). Data: public/dict/ja.tsv (npm run fetch:dict).
 import type { DictEntry, Dictionary, DictionarySource } from '../../core/types'
+import { JA_DICT_CREDIT } from './info'
 
 // ---- deinflection ----------------------------------------------------------------
 // [inflected ending, dictionary ending, parts of speech that inflect this way]. Rules chain
@@ -166,5 +167,5 @@ export const jaDictionary: DictionarySource = {
       })),
   deinflect,
   token: jaToken,
-  credit: 'Dictionary for your own texts: JMdict (EDRDG), CC BY-SA 4.0, via jmdict-simplified.',
+  credit: JA_DICT_CREDIT,
 }

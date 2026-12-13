@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { useApp } from '../app/store'
 import type { Settings as S } from '../core/progress'
 import { exportJson, importJson } from '../core/storage'
-import { PACKS } from '../packs'
+import { PACK_INFO } from '../packs'
 import { removeReport, reportsText } from '../core/report'
 import { AudioButton, PageTitle, Sentence } from '../ui/kit'
 import { deckToAnki, importNotes, parseAnkiText, type AnkiNote } from '../core/anki'
@@ -158,7 +158,7 @@ export function Settings() {
           Works offline after the first visit. To install it as an app, use your browser's "Install" or "Add to Home Screen". Chinese stroke animations need a connection the first time each character is shown.
         </p>
         <ul className="mt-2 list-disc pl-5 text-sm font-semibold text-mute">
-          {PACKS.flatMap((pk) => pk.credits ?? []).map((c) => (
+          {PACK_INFO.flatMap((pk) => pk.credits ?? []).map((c) => (
             <li key={c}>{c}</li>
           ))}
         </ul>

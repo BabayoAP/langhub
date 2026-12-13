@@ -227,6 +227,9 @@ export interface NumberSystem {
   counterTips?: string[]
 }
 
+/** The part of a pack the language switcher needs; loads with the app, while the pack loads when used. */
+export type PackInfo = Pick<LanguagePack, 'id' | 'name' | 'native' | 'badge' | 'locale' | 'beta' | 'credits'>
+
 export interface LanguagePack {
   id: string
   /** Name in English and in the language. */

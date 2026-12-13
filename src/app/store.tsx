@@ -5,7 +5,8 @@ import { parseToken, variantText, type Token } from '../core/tokens'
 import type { LanguagePack } from '../core/types'
 import { resolveTheme, THEME_COLOR } from '../core/theme'
 import { speak } from '../core/tts'
-import { getPack } from '../packs'
+import { loadedPack, loadPack, packId } from '../packs'
+import { LoadFailed, Loading } from '../ui/Loading'
 
 interface AppState {
   p: Progress
@@ -44,7 +45,22 @@ export function AppProvider({ children, storage = localStorageAdapter }: { child
     return () => mq?.removeEventListener?.('change', apply)
   }, [themePref])
 
-  const pack = getPack(p.settings.activeLang)
+  // The pack loads when its language is first used (F19); main.tsx loads the starting one before the first render.
+  const active = packId(p.settings.activeLang)
+  const pack = loadedPack(active)
+  const [, setLoads] = useState(0)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    if (loadedPack(active)) return
+    let live = true
+    loadPack(active).then(
+      () => live && setLoads((n) => n + 1),
+      () => live && setFailed(true),
+    )
+    return () => {
+      live = false
+    }
+  }, [active])
   const setProgress = useCallback((fn: (p: Progress) => Progress) => setP(fn), [])
   const updateLang = useCallback((fn: (l: LangProgress) => LangProgress) => setP((q) => withLang(q, q.settings.activeLang, fn)), [])
   const gainXp = useCallback((n: number) => {
@@ -62,9 +78,9 @@ export function AppProvider({ children, storage = localStorageAdapter }: { child
     return () => clearTimeout(t)
   }, [toast])
 
-  const useVariant = p.settings.useVariant && !!pack.variants
-  const value = useMemo<AppState>(
-    () => ({
+  const useVariant = p.settings.useVariant && !!pack?.variants
+  const value = useMemo<AppState | null>(
+    () => pack ? ({
       p,
       pack,
       lang: langOf(p, pack.id),
@@ -79,9 +95,10 @@ export function AppProvider({ children, storage = localStorageAdapter }: { child
       textLocale: useVariant && pack.altLocale ? pack.altLocale : pack.locale,
       say: (text) => speak(text, pack.locale, p.settings.speechRate),
       toast,
-    }),
+    }) : null,
     [p, pack, setProgress, updateLang, gainXp, useVariant, toast],
   )
+  if (!value) return failed ? <LoadFailed /> : <Loading />
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
 

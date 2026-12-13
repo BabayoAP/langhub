@@ -6,7 +6,7 @@ import { MOBILE_NAV, navSections } from '../ui/Shell'
 export function More() {
   const { pack } = useApp()
   const inBar = new Set(MOBILE_NAV.map((i) => i.path))
-  const sections = navSections(!!pack.sounds, !!pack.tones, !!pack.builder, pack.strokes.type !== 'none', !!pack.numbers)
+  const sections = navSections(!!pack.sounds, !!pack.tones, !!pack.builder, pack.strokes.type !== 'none', !!pack.numbers, !!pack.contrasts)
   return (
     <div>
       <PageTitle>More</PageTitle>
@@ -93,6 +93,13 @@ const PRINCIPLES: Principle[] = [
     why: 'Interleaving similar items forces you to work out which one applies, which is the skill you need in real use.',
     how: 'Grammar reviews mix several patterns and don’t tell you which one each item tests until you answer.',
     source: { label: 'Rohrer & Taylor (2007), Instructional Science', url: 'https://doi.org/10.1007/s11251-007-9015-8' },
+  },
+  {
+    icon: '👂',
+    title: 'Train your ear on pairs of words',
+    why: 'Sounds your first language doesn’t separate tend to blur together. Practice telling apart words that differ only in that sound, with feedback, sharpens hearing it, and that improvement carries over to new words.',
+    how: 'Hear the difference plays one word of a pair (おばさん / おばあさん, 是 / 四, 불 / 뿔 / 풀), you pick which it was, and you can replay each to compare.',
+    source: { label: 'Bradlow et al. (1997), J. Acoust. Soc. Am. 101, 2299', url: 'https://ui.adsabs.harvard.edu/abs/1997ASAJ..101.2299B/abstract' },
   },
 ]
 

@@ -15,6 +15,7 @@ const server = await createServer({ server: { middlewareMode: true }, appType: '
 const { PACKS } = await server.ssrLoadModule('/src/packs/all.ts')
 const { sentenceText } = await server.ssrLoadModule('/src/core/tokens.ts')
 const { audioKey } = await server.ssrLoadModule('/src/core/audioKey.ts')
+const { speechFor } = await server.ssrLoadModule('/src/core/contrasts.ts')
 
 // Must match what the player is asked to say (spaced packs keep spaces between words).
 const plain = (s, spaced) => sentenceText(s, undefined, spaced)
@@ -46,6 +47,8 @@ function harvest(pack) {
     }
   }
   walk({ ...pack, dictionary: undefined })
+  // Hear the difference may speak a word's reading rather than its text (Japanese kana).
+  for (const set of pack.contrasts?.sets ?? []) for (const g of set.groups) for (const x of g) add(speechFor(x.w, pack.contrasts))
   return [...out]
 }
 

@@ -4,6 +4,7 @@ import { GLOSSARY, GRAMMAR, GRAMMAR_UNITS, READINGS, SOUNDS, VOCAB } from './con
 import { BUILDER, SOUND_SHIFTS } from './blocks'
 import { HANGUL_SETS } from './hangul'
 import { KO_NUMBERS } from './numbers'
+import { KO_CONTRASTS } from './contrasts'
 
 export const ko: LanguagePack = {
   ...KO_INFO,
@@ -15,6 +16,7 @@ export const ko: LanguagePack = {
   builder: BUILDER,
   soundShifts: SOUND_SHIFTS,
   numbers: KO_NUMBERS,
+  contrasts: KO_CONTRASTS,
   vocab: VOCAB,
   glossary: GLOSSARY,
   grammar: GRAMMAR,

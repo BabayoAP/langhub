@@ -227,6 +227,23 @@ export interface NumberSystem {
   counterTips?: string[]
 }
 
+/** F21: words that differ by one sound the ear tends to merge. */
+export interface SoundContrast {
+  id: string
+  /** "Long and short vowels". */
+  name: string
+  /** What to listen for, one line. */
+  hint: string
+  /** Groups of 2-3 words that differ only in this sound; each word in token syntax with its meaning. */
+  groups: { w: TokenStr; m: string }[][]
+}
+
+export interface ContrastSystem {
+  sets: SoundContrast[]
+  /** Speak the reading instead of the written word (Japanese: kana avoids a wrong kanji reading). */
+  speakReading?: boolean
+}
+
 /** The part of a pack the language switcher needs; loads with the app, while the pack loads when used. */
 export type PackInfo = Pick<LanguagePack, 'id' | 'name' | 'native' | 'badge' | 'locale' | 'beta' | 'credits'>
 
@@ -259,6 +276,7 @@ export interface LanguagePack {
   builder?: BlockBuilder
   soundShifts?: SoundShift[]
   numbers?: NumberSystem
+  contrasts?: ContrastSystem
   vocab: VocabItem[]
   /** Words that appear in readings but aren't study cards (particles etc.). */
   glossary?: Record<string, string>

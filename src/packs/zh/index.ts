@@ -4,6 +4,7 @@ import { zhDictionary } from './dict'
 import { GLOSSARY, GRAMMAR, GRAMMAR_UNITS, READINGS, SOUNDS, TONES, TRAD, VOCAB } from './content'
 import { HANZI } from './hanzi'
 import { ZH_NUMBERS } from './numbers'
+import { ZH_CONTRASTS } from './contrasts'
 
 export const zh: LanguagePack = {
   ...ZH_INFO,
@@ -22,6 +23,7 @@ export const zh: LanguagePack = {
   sounds: SOUNDS,
   tones: TONES,
   numbers: ZH_NUMBERS,
+  contrasts: ZH_CONTRASTS,
   vocab: VOCAB,
   glossary: GLOSSARY,
   grammar: GRAMMAR,

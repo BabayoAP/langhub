@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { go } from '../app/router'
 import { useSession } from '../app/session'
 import { useApp } from '../app/store'
@@ -9,7 +9,9 @@ import { parseSentence, sentenceText, type Token } from '../core/tokens'
 import type { Dictionary, Reading } from '../core/types'
 import { addCloze, hasCloze } from '../core/cloze'
 import { storyGrammar } from '../core/grammar'
+import { meaningChecks, perMinute, recordRun, storyChars } from '../core/fluency'
 import { AccentReading, AudioButton, Empty, PageTitle, ReportButton, Sentence, VoiceNotice } from '../ui/kit'
+import { Focus } from '../ui/Shell'
 
 const COVER_COLOR = { good: 'bg-brand-100 text-brand-700', ok: 'bg-amber-100 text-amber-700', hard: 'bg-rose-100 text-rose-600' }
 const LEVEL_COLOR = { beginner: 'bg-brand-100 text-brand-700', elementary: 'bg-sky-100 text-sky-700', intermediate: 'bg-violet-100 text-violet-700' }
@@ -292,6 +294,12 @@ export function ReaderView({ id, story, mine }: { id: string; story?: Reading; m
           </div>
         ))}
       </div>
+      {done && !mine && (
+        <a href={`#/read/${r.id}/timed`} className="choice mt-5 flex w-full items-center justify-between py-3">
+          <span>⏱️ Timed re-read: read it again a little faster</span>
+          {lang.fluency[r.id]?.length ? <span className="text-sm text-mute">last {lang.fluency[r.id].at(-1)} chars/min</span> : null}
+        </a>
+      )}
       <button className="btn btn-primary mt-5 w-full" onClick={complete}>
         {mine ? 'Back to texts' : done ? (steps ? 'Continue' : 'Back to stories') : 'Finish story (+10 XP)'}
       </button>
@@ -365,5 +373,131 @@ function StoryGrammar({ r }: { r: Reading }) {
         )
       })}
     </div>
+  )
+}
+
+/** Timed re-read (fluency): read a known story against the clock, then 3 meaning checks. */
+export function TimedRead({ id }: { id: string }) {
+  const { pack, lang, updateLang, gainXp } = useApp()
+  const r = pack.readings.find((x) => x.id === id)
+  const [stage, setStage] = useState<'ready' | 'reading' | 'check' | 'done'>('ready')
+  const [checks, setChecks] = useState(() => (r ? meaningChecks(r) : []))
+  const [k, setK] = useState(0)
+  const [picked, setPicked] = useState<string | null>(null)
+  const [score, setScore] = useState(0)
+  const [cpm, setCpm] = useState(0)
+  const started = useRef(0)
+  if (!r) return <Empty>Unknown story.</Empty>
+  const runs = lang.fluency[r.id] ?? []
+  const close = () => go(`/read/${r.id}`)
+  const start = () => {
+    started.current = Date.now()
+    setStage('reading')
+  }
+  const stop = () => {
+    setCpm(perMinute(storyChars(r), Date.now() - started.current))
+    setStage(checks.length ? 'check' : 'done')
+  }
+  const answer = (o: string) => {
+    if (picked) return
+    setPicked(o)
+    if (o === checks[k].answer) setScore((n) => n + 1)
+  }
+  const next = () => {
+    setPicked(null)
+    if (k + 1 < checks.length) return setK(k + 1)
+    // A run counts only with 2 of 3 understood: speed without meaning isn't fluency.
+    if (score >= Math.ceil((checks.length * 2) / 3)) updateLang((l) => recordRun(l, r.id, cpm))
+    gainXp(5)
+    setStage('done')
+  }
+  const again = () => {
+    setChecks(meaningChecks(r))
+    setK(0)
+    setScore(0)
+    setPicked(null)
+    setStage('ready')
+  }
+
+  if (stage === 'ready')
+    return (
+      <Focus progress={0} onClose={close}>
+        <div className="flex flex-col items-center gap-4 pt-8 text-center">
+          <div className="text-6xl">⏱️</div>
+          <h1 lang={pack.locale} className="text-3xl font-black">{r.title}</h1>
+          <p className="max-w-md font-semibold text-mute">
+            Read the whole story for meaning at a comfortable pace, a little faster than last time, then tap Done. Three quick questions check that you understood.
+          </p>
+          {runs.length > 0 && (
+            <p className="font-bold text-mute">Last {runs.at(-1)} chars/min · best {Math.max(...runs)} · first {runs[0]}</p>
+          )}
+          <button className="btn btn-primary mt-4 min-w-48" onClick={start}>Start reading</button>
+        </div>
+      </Focus>
+    )
+
+  if (stage === 'reading')
+    return (
+      <Focus progress={0.3} onClose={close}>
+        <div className="card mt-4 flex flex-col gap-3 p-5">
+          {r.lines.map((l, i) => (
+            <div key={i} className="flex gap-3 text-2xl">
+              {l.who && <span className="w-6 shrink-0 text-center font-black text-sky-500">{l.who}</span>}
+              <Sentence s={l.s} />
+            </div>
+          ))}
+        </div>
+        <div className="fixed inset-x-0 bottom-0 border-t-2 border-line bg-surface">
+          <div className="mx-auto max-w-3xl px-4 py-4">
+            <button className="btn btn-primary w-full" onClick={stop}>Done reading</button>
+          </div>
+        </div>
+      </Focus>
+    )
+
+  if (stage === 'check') {
+    const c = checks[k]
+    return (
+      <Focus progress={0.6 + (0.4 * k) / checks.length} onClose={close}>
+        <div className="mt-6 flex flex-col items-center gap-5 text-center">
+          <div className="text-xs font-extrabold uppercase tracking-wide text-sky-600">What does this line mean? {k + 1}/{checks.length}</div>
+          <div className="text-2xl"><Sentence s={r.lines[c.line].s} /></div>
+          <div className="flex w-full max-w-md flex-col gap-2">
+            {c.options.map((o) => (
+              <button
+                key={o} onClick={() => answer(o)}
+                className={`choice text-left ${picked && o === c.answer ? 'border-brand-400 bg-brand-50' : picked === o ? 'border-rose-300 bg-rose-50' : ''}`}
+              >
+                {o}
+              </button>
+            ))}
+          </div>
+          {picked && <button className="btn btn-primary min-w-48" onClick={next}>Continue</button>}
+        </div>
+      </Focus>
+    )
+  }
+
+  const counted = !checks.length || score >= Math.ceil((checks.length * 2) / 3)
+  const prev = counted ? runs.at(-2) : runs.at(-1)
+  return (
+    <Focus progress={1} onClose={close}>
+      <div className="pop flex flex-col items-center gap-3 pt-8 text-center">
+        <div className="text-7xl">{counted ? '🏃' : '🐢'}</div>
+        <h1 className="text-3xl font-black">{cpm} characters a minute</h1>
+        {checks.length > 0 && <p className="font-bold text-mute">{score}/{checks.length} understood · +5 XP</p>}
+        <p className="max-w-md font-semibold text-mute">
+          {!counted
+            ? "This run isn't saved: slow down a little, since speed only counts when you follow the meaning."
+            : prev
+              ? cpm > prev ? `${cpm - prev} faster than last time.` : 'About your usual pace. Re-reading the same story a few times is how speed builds.'
+              : 'Your first timed run of this story. Read it again another day and watch the number climb.'}
+        </p>
+        <div className="mt-6 flex gap-3">
+          <button className="btn btn-sky min-w-36" onClick={again}>Read again</button>
+          <button className="btn btn-primary min-w-36" onClick={close}>Back to story</button>
+        </div>
+      </div>
+    </Focus>
   )
 }

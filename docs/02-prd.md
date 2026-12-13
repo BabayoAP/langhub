@@ -124,12 +124,15 @@ _Built after "keep building" once F21 was merged._ Practice → Verb forms, for 
 - ko (54 verbs and describing words): -아요/-어요, -았어요/-었어요, -고 싶어요 (action verbs), -(으)세요 (action verbs except 먹다/자다, which use 드세요/주무세요). Rules: vowel harmony, vowel shrinking (봐요, 마셔요, 줘요; 쉬어요 doesn't shrink), ㅡ dropping (써요, 바빠요), 하다 → 해요, ㅂ-irregular (더워요), ㄷ-irregular (들어요), ㄹ dropping before 세요 (사세요, 만드세요), 아니에요. Mistakes: swapped harmony (먹아요, 앉어요), unshrunk ㅏ (가아요), irregular ignored (덥어요, 듣어요), 으 in the wrong place (읽세요, 살으세요). Correct but bookish spellings (보아요, 하여요) are never offered as wrong. Korean forms show without romanization.
 Tests list the expected forms for every verb and form, and check every course verb has a class. Recorded audio for the forms needs `scripts/gen-audio.mjs` re-run on a Mac. Unchecked by a native speaker (D3).
 
-### Tone changes (F23, 2026-12-13, branch `tone-changes`)
+### Tone changes (F23, 2026-12-13, merged 2026-12-13)
 _Built after "keep building" once F22 was merged; Chinese has no verb endings, so this is its rule-based drill._ Tones now has a Tone changes card listing the three rules, and a drill: a word with its written (dictionary) tones, pick how it is said from 2-3 choices, then hear it and read the rule for that word. 10 rounds, +10 XP, end screen lists the missed words with audio.
 - 3rd + 3rd: the first becomes 2nd (你好 ní hǎo, 水果 shuí guǒ). Controls where nothing changes (老师, 很忙).
 - 不: bú before a 4th tone (不是, 不客气), bù otherwise (不吃, 不好).
 - 一: yí before a 4th tone (一个, 一样), yì before 1st-3rd (一天, 一起, 一点), yī as a number (第一, 十一, 一月, 一号).
 41 two- and three-syllable words, each with its numbered pinyin; how it's said, the wrong choices and the explanation are worked out by rule, and a test lists the expected spoken form for every word. Wrong choices: no change, the change on the wrong syllable, or the wrong 一/不 tone. The voice reads the characters, so it says them with the changes. Three-in-a-row 3rd tones (我很好) are left out: how they split depends on phrasing.
+
+### Timed re-read (F24, 2026-12-13, branch `timed-reading`)
+_Built after "keep building" once F8 recall cards were merged. Fills Nation's fluency strand: easy, already-known material read under some time pressure. Timed repeated reading raised both reading rate and comprehension in Chang & Millett (2013, Reading in a Foreign Language 25(2), https://nflrc.hawaii.edu/rfl/item/276)._ A finished story shows "Timed re-read". Read the whole story at a comfortable pace and tap Done; the app shows characters per minute (kanji, kana, hanzi or Hangul syllables, no punctuation), then 3 checks: pick the English meaning of a line, the wrong choices being other lines of the same story. A run is saved only with 2 of 3 understood, so speed never beats meaning; the last 10 runs per story are kept and the start screen shows last, best and first. +5 XP. No tap-to-look-up while timed.
 
 ### Nice-to-have
 - Handwriting input check for characters (draw and get graded), beyond the stroke-order quiz: **built 2026-12-12 as F20 Write from memory** (merged 2026-12-12)

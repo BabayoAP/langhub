@@ -33,6 +33,7 @@ const MyTextView = lazyScreen(() => reader().then((m) => m.MyTextView))
 const ReaderList = lazyScreen(() => reader().then((m) => m.ReaderList))
 const ReaderView = lazyScreen(() => reader().then((m) => m.ReaderView))
 const TextImport = lazyScreen(() => reader().then((m) => m.TextImport))
+const TimedRead = lazyScreen(() => reader().then((m) => m.TimedRead))
 const ScriptHub = lazyScreen(() => import('./screens/Script').then((m) => m.ScriptHub))
 const Settings = lazyScreen(() => import('./screens/Settings').then((m) => m.Settings))
 const Shadow = lazyScreen(() => import('./screens/Shadow').then((m) => m.Shadow))
@@ -100,6 +101,7 @@ function pick(route: string[], lang: string): { page: ReactNode; focus: boolean 
   if (a === 'verbs' && b) return focus(<VerbDrill key={lang + b} formId={b} />)
   if (a === 'tones' && (b === 'single' || b === 'pairs')) return focus(<ToneDrill key={b} mode={b} />)
   if (a === 'tones' && b === 'changes') return focus(<ToneChangeDrill key={lang} />)
+  if (a === 'read' && b && c === 'timed') return focus(<TimedRead key={lang + b} id={b} />)
 
   let page
   switch (a) {

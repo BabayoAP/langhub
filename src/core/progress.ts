@@ -34,6 +34,8 @@ export interface LangProgress {
   cloze: Record<string, ClozeCard>
   /** Recall cards (F8), keyed by vocab id: meaning → type the word. Added when a word card graduates. */
   recall: Record<string, StoredCard>
+  /** Timed re-reads per story id: characters per minute, oldest first (last 10). */
+  fluency: Record<string, number[]>
   /** Mistakes the learner flagged in the content (F16). */
   reports: Report[]
   /** Texts the learner pasted in (F11), already split into words. */
@@ -116,7 +118,7 @@ export interface Progress {
 export const MAX_FREEZES = 2
 
 export function emptyLang(): LangProgress {
-  return { cards: {}, chars: {}, grammar: {}, grammarCards: {}, readingsDone: [], newByDay: {}, reviewsByDay: {}, reviewLog: {}, cloze: {}, recall: {}, reports: [], texts: [], myWords: [] }
+  return { cards: {}, chars: {}, grammar: {}, grammarCards: {}, readingsDone: [], newByDay: {}, reviewsByDay: {}, reviewLog: {}, cloze: {}, recall: {}, fluency: {}, reports: [], texts: [], myWords: [] }
 }
 
 export function initialProgress(activeLang = 'zh'): Progress {

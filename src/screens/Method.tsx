@@ -63,7 +63,7 @@ const PRINCIPLES: Principle[] = [
     icon: '⚖️',
     title: 'Balance the four strands',
     why: 'A good course splits time between meaning-focused input, meaning-focused output, deliberate study of the language, and fluency practice with what you know. Deliberate study should be about a quarter, not all of it.',
-    how: 'The daily session mixes review (fluency), a grammar pattern and new words (deliberate study), production drills (output) and a story (input).',
+    how: 'The daily session mixes review, a grammar pattern and new words (deliberate study), production drills (output) and a story (input). A timed re-read of a story you already know covers fluency.',
     source: { label: 'Nation, The Four Strands (2007)', url: 'https://en.wikipedia.org/wiki/Paul_Nation' },
   },
   {

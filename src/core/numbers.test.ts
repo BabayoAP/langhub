@@ -17,15 +17,33 @@ describe('number rounds', () => {
       it(`${lang} ${kind}: 10 different rounds, 4 different options with the answer among them`, () => {
         const rounds = numberRounds(sys, kind, 10, seeded(lang.length * 31 + kind.length))
         expect(rounds).toHaveLength(10)
-        expect(new Set(rounds.map((r) => r.item.typed)).size).toBe(10)
+        expect(new Set(rounds.map((r) => r.item.figure)).size).toBe(10)
         for (const r of rounds) {
           expect(r.options).toHaveLength(4)
-          expect(r.options[r.answer].typed).toBe(r.item.typed)
+          expect(r.options[r.answer].figure).toBe(r.item.figure)
           expect(new Set(r.options.map((o) => spoken(o.reading))).size).toBe(4)
           // The answer typed back is accepted.
           expect(checkTyped(r.item, r.item.typed)).toBe(true)
         }
       })
+
+  it('counting things mostly offers the wrong counter for the same count', () => {
+    const rounds = numberRounds(JA_NUMBERS, 'counter', 10, seeded(11))
+    for (const r of rounds) {
+      const [ci, n] = r.item.value as [number, number]
+      const sameCount = r.options.filter((o) => (o.value as number[])[1] === n && (o.value as number[])[0] !== ci)
+      expect(sameCount.length).toBeGreaterThanOrEqual(1)
+    }
+    expect(checkTyped(rounds[0].item, String((rounds[0].item.value as number[])[1]))).toBe(true)
+  })
+
+  it('wrong counters keep the same thing, so only the counter gives them away', () => {
+    for (const r of numberRounds(ZH_NUMBERS, 'counter', 10, seeded(5))) {
+      const noun = (r.item.value as number[])[2]
+      for (const o of r.options) expect((o.value as number[])[2]).toBe(noun)
+      for (const o of r.options) expect(o.figure.split(' ').at(-1)).toBe(r.item.figure.split(' ').at(-1))
+    }
+  })
 
   it('keeps values in range', () => {
     const rng = seeded(3)
@@ -51,6 +69,10 @@ describe('figures', () => {
     expect(makeItem(ZH_NUMBERS, 'time', [7, 5]).figure).toBe('7:05')
     expect(makeItem(ZH_NUMBERS, 'date', [5, 12]).figure).toBe('May 12')
     expect(makeItem(ZH_NUMBERS, 'big', 1_200_000).figure).toBe('1,200,000')
+    expect(makeItem(ZH_NUMBERS, 'counter', [1, 3]).figure).toBe('3 books 📚')
+    expect(makeItem(ZH_NUMBERS, 'counter', [1, 1]).figure).toBe('1 book 📚')
+    // 本 with the cat: the picture is still cats.
+    expect(makeItem(ZH_NUMBERS, 'counter', [1, 3, 3]).figure).toBe('3 cats 🐈')
   })
 })
 

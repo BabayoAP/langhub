@@ -195,6 +195,21 @@ export interface NumberReading {
   say?: string
 }
 
+/** A counter or measure word: 本 (long things), 마리 (animals), 张 (flat things)… */
+export interface Counter {
+  id: string
+  /** What it is used for, e.g. "long, thin things". */
+  what: string
+  /** The example being counted in English, singular and plural, e.g. ["pen", "pens"]. */
+  en: [string, string]
+  icon: string
+  /** Highest count drilled. */
+  max: number
+  /** `n` of this counter's example; with `noun` (another counter's id), that counter's example counted with this
+   *  counter instead (a wrong option, e.g. 三本猫). Languages that don't say the noun ignore it. */
+  say: (n: number, noun?: string) => NumberReading
+}
+
 /** Numbers as they are said (F17): counting, prices, clock times, dates. */
 export interface NumberSystem {
   /** A whole number, 1 to 99,999,999. */
@@ -205,8 +220,11 @@ export interface NumberSystem {
   /** A clock time, hour 1-12, minutes a multiple of 5. */
   time: (hour: number, minute: number) => NumberReading
   date: (month: number, day: number) => NumberReading
+  /** Counting things (F18). */
+  counters?: Counter[]
   /** The tricky bits, one line each, shown on the Numbers page. */
   tips: string[]
+  counterTips?: string[]
 }
 
 export interface LanguagePack {

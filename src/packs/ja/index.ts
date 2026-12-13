@@ -1,5 +1,6 @@
 import { toHiragana, toRomaji } from 'wanakana'
 import type { LanguagePack } from '../../core/types'
+import { JA_INFO } from './info'
 import accents from './accents.json'
 import { jaDictionary } from './dict'
 import { GLOSSARY, GRAMMAR, GRAMMAR_UNITS, READINGS, VOCAB } from './content'
@@ -26,11 +27,7 @@ const kanaSet = (kind: 'hiragana' | 'katakana') => {
 }
 
 export const ja: LanguagePack = {
-  id: 'ja',
-  name: 'Japanese',
-  native: '日本語',
-  badge: '日',
-  locale: 'ja-JP',
+  ...JA_INFO,
   readingLabel: 'Furigana',
   romanize: (r) => toRomaji(r),
   scripts: [
@@ -57,10 +54,4 @@ export const ja: LanguagePack = {
   readings: READINGS,
   accents,
   dictionary: jaDictionary,
-  credits: [
-    jaDictionary.credit,
-    'Stroke order: KanjiVG by Ulrich Apel and contributors, CC BY-SA 3.0 (kanjivg.tagaini.net).',
-    'Pitch accent: Kanjium by mifunetoshiro, CC BY-SA 4.0 (github.com/mifunetoshiro/kanjium).',
-    'Romaji: WanaKana (MIT).',
-  ],
 }

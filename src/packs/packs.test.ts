@@ -4,7 +4,7 @@ import { unknownTokens, vocabId } from '../core/lookup'
 import { focusIndex, lessonDrills } from '../core/grammar'
 import { parseSentence, parseToken } from '../core/tokens'
 import { accentKey, morae } from '../core/accent'
-import { PACKS, getPack } from '.'
+import { PACKS, getPack } from './all'
 
 describe.each(PACKS.map((p) => [p.id, p] as const))('pack %s', (_id, pack) => {
   it('has unique script item ids and vocab ids', () => {

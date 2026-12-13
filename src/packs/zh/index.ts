@@ -1,15 +1,12 @@
 import type { LanguagePack } from '../../core/types'
+import { ZH_INFO } from './info'
 import { zhDictionary } from './dict'
 import { GLOSSARY, GRAMMAR, GRAMMAR_UNITS, READINGS, SOUNDS, TONES, TRAD, VOCAB } from './content'
 import { HANZI } from './hanzi'
 import { ZH_NUMBERS } from './numbers'
 
 export const zh: LanguagePack = {
-  id: 'zh',
-  name: 'Chinese',
-  native: '中文',
-  badge: '中',
-  locale: 'zh-CN',
+  ...ZH_INFO,
   altLocale: 'zh-TW',
   readingLabel: 'Pinyin',
   variants: ['Simplified', 'Traditional'],
@@ -37,8 +34,4 @@ export const zh: LanguagePack = {
   },
   readings: READINGS,
   dictionary: zhDictionary,
-  credits: [
-    zhDictionary.credit,
-    'Stroke order: Hanzi Writer (MIT) with data from Make Me a Hanzi (Arphic Public License / LGPL), loaded from jsDelivr.',
-  ],
 }

@@ -16,8 +16,8 @@ _Write your answer under each entry, then run /away again (or ask Claude). Answe
 **Your answer:**
 
 ### D9 · Keep the new Numbers practice? · when you get to it
-**Context:** You said "keep building" with the approved backlog done and only D3/D8 open. I took the default: one self-contained feature that needs no decision from you. **Numbers** (Practice → Numbers, F17 in the PRD): prices, clock times, dates and big numbers for Chinese, Japanese and Korean, heard (type the figure) or read (pick how it's said). Readings come from rules (零, 两, さんびゃく, よじ, ついたち, 유월 …), not hand-written lists. It is on branch `numbers`, not merged. On top of it, branch `counters` adds **Counting things** (F18): counters and measure words (三只猫, さんぼん, 고양이 세 마리), where the wrong options use the wrong counter.
-**Options:** (a) keep both: merge `counters` (it includes `numbers`) into main (b) keep Numbers only: merge `numbers` (c) drop both (d) change something (say what)
+**Context:** You said "keep building" with the approved backlog done and only D3/D8 open. I took the default: one self-contained feature that needs no decision from you. **Numbers** (Practice → Numbers, F17 in the PRD): prices, clock times, dates and big numbers for Chinese, Japanese and Korean, heard (type the figure) or read (pick how it's said). Readings come from rules (零, 两, さんびゃく, よじ, ついたち, 유월 …), not hand-written lists. It is on branch `numbers`, not merged. On top of it, branch `counters` adds **Counting things** (F18): counters and measure words (三只猫, さんぼん, 고양이 세 마리), where the wrong options use the wrong counter. On top of that, branch `faster-load` (F19) makes the first visit about 45% smaller by loading screens and languages when they are first opened; nothing looks different.
+**Options:** (a) keep all three: merge `faster-load` (it includes the other two) into main (b) keep Numbers only: merge `numbers` (c) drop the practice but keep the faster load (I'd rebase it onto main) (d) change something (say what)
 **What I did meanwhile:** nothing else; main is unchanged.
 **Your answer:**
 

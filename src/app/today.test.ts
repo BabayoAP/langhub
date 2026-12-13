@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { bestReading, buildToday, newWordsLeft } from './today'
 import { dayKey, emptyLang, initialProgress } from '../core/progress'
 import { newCard } from '../core/srs'
-import { getPack } from '../packs'
+import { getPack } from '../packs/all'
 
 describe('today session', () => {
   const settings = initialProgress().settings

@@ -12,7 +12,7 @@ const SCRIPT = { zh: /[㐀-鿿]/g, ja: /[぀-ヿ㐀-鿿]/g, ko: /[가-힣ᄀ-ᇿ
 const only = process.argv.slice(2)
 
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
-const { PACKS } = await server.ssrLoadModule('/src/packs/index.ts')
+const { PACKS } = await server.ssrLoadModule('/src/packs/all.ts')
 const { sentenceText } = await server.ssrLoadModule('/src/core/tokens.ts')
 const { audioKey } = await server.ssrLoadModule('/src/core/audioKey.ts')
 

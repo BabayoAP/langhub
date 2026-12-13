@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { checkDictation, listeningDrills, listenPool } from './listening'
 import { emptyLang } from './progress'
 import { newCard } from './srs'
-import { getPack } from '../packs'
+import { getPack } from '../packs/all'
 
 const seq = () => {
   let x = 0.37

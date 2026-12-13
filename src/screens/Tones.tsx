@@ -3,6 +3,7 @@ import { go } from '../app/router'
 import { useSession } from '../app/session'
 import { useApp } from '../app/store'
 import { distractors, shuffle } from '../core/exercises'
+import { toneChangeRounds } from '../core/toneChanges'
 import { parseToken } from '../core/tokens'
 import type { ToneSystem } from '../core/types'
 import { AudioButton, CheckBar, Empty, PageTitle, VoiceNotice } from '../ui/kit'
@@ -61,6 +62,22 @@ export function Tones() {
         <button className="btn btn-primary py-5" onClick={() => go('/tones/single')}>🎯 Single tones</button>
         <button className="btn btn-sky py-5" onClick={() => go('/tones/pairs')}>🎶 Tone pairs</button>
       </div>
+      {ts.changes && (
+        <div className="card mt-6 p-4">
+          <div className="mb-1 text-lg font-black">Tone changes</div>
+          <p className="mb-3 text-sm font-semibold text-mute">Some tones are said differently from how they're written. Three rules cover nearly all of it.</p>
+          <div className="mb-4 flex flex-col gap-2">
+            {ts.changes.rules.map((r) => (
+              <div key={r.id}>
+                <span className="font-black">{r.name}: </span>
+                <span className="font-semibold">{r.rule}</span>
+                <div lang={pack.locale} className="text-sm font-bold text-sky-700">{r.example}</div>
+              </div>
+            ))}
+          </div>
+          <button className="btn btn-primary w-full py-4" onClick={() => go('/tones/changes')}>🔁 Practise tone changes</button>
+        </div>
+      )}
     </div>
   )
 }
@@ -199,5 +216,121 @@ export function Sounds() {
         </section>
       ))}
     </div>
+  )
+}
+
+const CHANGE_ROUNDS = 10
+
+/** F23: see a word with its written tones, pick how it is said. */
+export function ToneChangeDrill() {
+  const { pack, say, gainXp } = useApp()
+  const { finish, stop } = useSession()
+  const sys = pack.tones?.changes
+  const [round, setRound] = useState(0)
+  const [rounds, setRounds] = useState(() => (sys ? toneChangeRounds(sys, CHANGE_ROUNDS) : []))
+  const [i, setI] = useState(0)
+  const [pick, setPick] = useState<number | null>(null)
+  const [state, setState] = useState<'idle' | 'right' | 'wrong'>('idle')
+  const [score, setScore] = useState(0)
+  const [missed, setMissed] = useState<typeof rounds>([])
+  const r = rounds[i]
+  const close = () => (stop(), go('/tones'))
+  if (!sys) return <Focus progress={0} onClose={close}><Empty>{pack.name} has no tone changes to practise.</Empty></Focus>
+
+  if (!r) {
+    return (
+      <Focus progress={1} onClose={close}>
+        <div className="pop flex flex-col items-center gap-3 pt-8 text-center">
+          <div className="text-7xl">🔁</div>
+          <h1 className="text-3xl font-black">{score}/{rounds.length} right</h1>
+          <p className="font-bold text-mute">+10 XP · {score >= 9 ? 'You have these rules.' : score >= 7 ? 'Nearly there.' : 'Another round will make the rules stick.'}</p>
+          {missed.length > 0 && (
+            <div className="card mt-4 w-full p-4 text-left">
+              <div className="mb-2 font-black">Look at these again</div>
+              <div className="flex flex-col gap-3">
+                {missed.map((m, k) => (
+                  <div key={k}>
+                    <button onClick={() => say(m.item.w)} className="flex flex-wrap items-baseline gap-2 font-bold">
+                      🔊 <span lang={pack.locale}>{m.item.w}</span> <span className="text-sky-700">{m.item.said}</span>
+                      <span className="text-sm text-mute">{m.item.m}</span>
+                    </button>
+                    <div className="text-sm font-semibold text-mute">{m.item.why}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          <div className="mt-6 flex gap-3">
+            <button
+              className="btn btn-sky min-w-36"
+              onClick={() => {
+                setRounds(toneChangeRounds(sys, CHANGE_ROUNDS))
+                setRound(round + 1)
+                setI(0)
+                setScore(0)
+                setMissed([])
+              }}
+            >
+              Another round
+            </button>
+            <button className="btn btn-primary min-w-36" onClick={() => finish('/tones')}>Continue</button>
+          </div>
+        </div>
+      </Focus>
+    )
+  }
+
+  const answer = r.options.indexOf(r.item.said)
+  const check = () => {
+    const right = pick === answer
+    if (right) setScore((s) => s + 1)
+    else setMissed((m) => [...m, r])
+    setState(right ? 'right' : 'wrong')
+    say(r.item.w)
+  }
+  const next = () => {
+    if (i + 1 >= rounds.length) gainXp(10)
+    setI(i + 1)
+    setPick(null)
+    setState('idle')
+  }
+
+  return (
+    <Focus progress={i / rounds.length} onClose={close}>
+      <div key={`${round}-${i}`} className="pop">
+        <h2 className="mb-1 text-2xl font-black">How is it said?</h2>
+        <p className="mb-6 text-sm font-semibold text-mute">The pinyin shows each character's own tone. Pick how the word is said aloud.</p>
+        <div className="mb-6 flex flex-col items-center gap-1">
+          <span lang={pack.locale} className="text-5xl font-bold">{r.item.w}</span>
+          <span className="text-xl font-extrabold text-mute">Written: {r.item.written}</span>
+          <span className="font-bold text-mute">{r.item.m}</span>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {r.options.map((o, k) => (
+            <button
+              key={o}
+              disabled={state !== 'idle'}
+              onClick={() => setPick(k)}
+              className={`choice py-4 text-2xl font-extrabold ${state !== 'idle' && k === answer ? 'good' : state === 'wrong' && k === pick ? 'bad' : pick === k ? 'sel' : ''}`}
+            >
+              {o}
+            </button>
+          ))}
+        </div>
+        {state !== 'idle' && (
+          <div className="pop mt-4 flex flex-col items-center gap-2 text-center">
+            <p className="text-sm font-bold text-mute">{r.item.why}</p>
+            <AudioButton text={r.item.w} label="Hear it said" />
+          </div>
+        )}
+      </div>
+      <CheckBar
+        state={state}
+        canCheck={pick !== null}
+        onCheck={check}
+        onNext={next}
+        correctText={<><span lang={pack.locale}>{r.item.w}</span> · {r.item.said}</>}
+      />
+    </Focus>
   )
 }

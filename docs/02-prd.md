@@ -118,11 +118,18 @@ _Built after "keep building" once F17-F20 were merged._ Practice → Hear the di
 - ko: plain, tense and aspirated (불 / 뿔 / 풀, 달 / 딸 / 탈), ㅓ vs ㅗ (거기 / 고기).
 Tests check the groups really are minimal pairs (zh same tones and one letter of pinyin apart; ko one jamo apart; ja one kana apart). New words have no recorded audio until `scripts/gen-audio.mjs` is re-run on a Mac; until then the device voice reads them, and how clearly it separates the pair depends on the voice. Unchecked by a native speaker (D3). Research note on How it works: Bradlow et al. (1997).
 
-### Verb forms (F22, 2026-12-13, branch `verb-forms`)
+### Verb forms (F22, 2026-12-13, merged 2026-12-13)
 _Built after "keep building" once F21 was merged._ Practice → Verb forms, for ja and ko; hidden for Chinese, whose verbs don't change. Every course verb, worked out by rule from its class like Numbers, so no form is typed by hand. A round shows a verb, its meaning and the form asked for, with 4 choices: the right form and the mistakes learners really make. After checking, one line explains the rule for that verb. 10 rounds per form or Mixed, +10 XP, and the end screen lists the verbs you missed with their rule.
 - ja (22 verbs): ます, ません, ました, ない, て, た. Classes る-verb, う-verb, する, 来る (き/こ readings), 行く (行って), ある (ない). Mistakes: wrong class (食べります, 曲がます), wrong て-pattern (飲って, 行いて), wrong row for ない (買あない, あらない).
 - ko (54 verbs and describing words): -아요/-어요, -았어요/-었어요, -고 싶어요 (action verbs), -(으)세요 (action verbs except 먹다/자다, which use 드세요/주무세요). Rules: vowel harmony, vowel shrinking (봐요, 마셔요, 줘요; 쉬어요 doesn't shrink), ㅡ dropping (써요, 바빠요), 하다 → 해요, ㅂ-irregular (더워요), ㄷ-irregular (들어요), ㄹ dropping before 세요 (사세요, 만드세요), 아니에요. Mistakes: swapped harmony (먹아요, 앉어요), unshrunk ㅏ (가아요), irregular ignored (덥어요, 듣어요), 으 in the wrong place (읽세요, 살으세요). Correct but bookish spellings (보아요, 하여요) are never offered as wrong. Korean forms show without romanization.
 Tests list the expected forms for every verb and form, and check every course verb has a class. Recorded audio for the forms needs `scripts/gen-audio.mjs` re-run on a Mac. Unchecked by a native speaker (D3).
+
+### Tone changes (F23, 2026-12-13, branch `tone-changes`)
+_Built after "keep building" once F22 was merged; Chinese has no verb endings, so this is its rule-based drill._ Tones now has a Tone changes card listing the three rules, and a drill: a word with its written (dictionary) tones, pick how it is said from 2-3 choices, then hear it and read the rule for that word. 10 rounds, +10 XP, end screen lists the missed words with audio.
+- 3rd + 3rd: the first becomes 2nd (你好 ní hǎo, 水果 shuí guǒ). Controls where nothing changes (老师, 很忙).
+- 不: bú before a 4th tone (不是, 不客气), bù otherwise (不吃, 不好).
+- 一: yí before a 4th tone (一个, 一样), yì before 1st-3rd (一天, 一起, 一点), yī as a number (第一, 十一, 一月, 一号).
+41 two- and three-syllable words, each with its numbered pinyin; how it's said, the wrong choices and the explanation are worked out by rule, and a test lists the expected spoken form for every word. Wrong choices: no change, the change on the wrong syllable, or the wrong 一/不 tone. The voice reads the characters, so it says them with the changes. Three-in-a-row 3rd tones (我很好) are left out: how they split depends on phrasing.
 
 ### Nice-to-have
 - Handwriting input check for characters (draw and get graded), beyond the stroke-order quiz: **built 2026-12-12 as F20 Write from memory** (merged 2026-12-12)

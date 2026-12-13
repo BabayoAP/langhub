@@ -45,6 +45,7 @@ const NumberDrill = lazyScreen(() => numbers().then((m) => m.NumberDrill))
 const Numbers = lazyScreen(() => numbers().then((m) => m.Numbers))
 const Sounds = lazyScreen(() => tones().then((m) => m.Sounds))
 const ToneDrill = lazyScreen(() => tones().then((m) => m.ToneDrill))
+const ToneChangeDrill = lazyScreen(() => tones().then((m) => m.ToneChangeDrill))
 const Tones = lazyScreen(() => tones().then((m) => m.Tones))
 const Write = lazyScreen(() => write().then((m) => m.Write))
 const WriteDrill = lazyScreen(() => write().then((m) => m.WriteDrill))
@@ -98,6 +99,7 @@ function pick(route: string[], lang: string): { page: ReactNode; focus: boolean 
   if (a === 'hear' && b) return focus(<HearDrill key={lang + b} setId={b} />)
   if (a === 'verbs' && b) return focus(<VerbDrill key={lang + b} formId={b} />)
   if (a === 'tones' && (b === 'single' || b === 'pairs')) return focus(<ToneDrill key={b} mode={b} />)
+  if (a === 'tones' && b === 'changes') return focus(<ToneChangeDrill key={lang} />)
 
   let page
   switch (a) {

@@ -1,6 +1,7 @@
 import type { LanguagePack } from '../../core/types'
 import { ZH_INFO } from './info'
 import { zhDictionary } from './dict'
+import { ZH_TONE_CHANGES } from './toneChanges'
 import { GLOSSARY, GRAMMAR, GRAMMAR_UNITS, READINGS, SOUNDS, TONES, TRAD, VOCAB } from './content'
 import { HANZI } from './hanzi'
 import { ZH_NUMBERS } from './numbers'
@@ -21,7 +22,7 @@ export const zh: LanguagePack = {
   ],
   strokes: { type: 'hanzi-writer' },
   sounds: SOUNDS,
-  tones: TONES,
+  tones: { ...TONES, changes: ZH_TONE_CHANGES },
   numbers: ZH_NUMBERS,
   contrasts: ZH_CONTRASTS,
   vocab: VOCAB,

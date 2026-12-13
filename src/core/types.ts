@@ -123,7 +123,26 @@ export interface ToneSystem {
   singles: ToneSyllable[]
   pairs: ToneWord[]
   tip?: string
+  /** F23: words whose tones change in speech, with the rule for each. */
+  changes?: ToneChangeSystem
 }
+
+/** F23 Tone changes: a rule (3+3, 不, 一) and the words drilled for it. */
+export interface ToneChangeRule { id: string; name: string; rule: string; example: string }
+export interface ToneChangeItem {
+  /** Characters, spoken by the voice. */
+  w: string
+  m: string
+  /** Rule id, or 'none' where the tones stay as written. */
+  rule: string
+  /** Pinyin with dictionary tones, and as it is said. */
+  written: string
+  said: string
+  /** Plausible wrong ways to say it (never the same as said). */
+  wrong: string[]
+  why: string
+}
+export interface ToneChangeSystem { rules: ToneChangeRule[]; items: ToneChangeItem[] }
 
 export type StrokeSource =
   | { type: 'hanzi-writer' }

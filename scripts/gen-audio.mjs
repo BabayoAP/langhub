@@ -49,6 +49,8 @@ function harvest(pack) {
   walk({ ...pack, dictionary: undefined })
   // Hear the difference may speak a word's reading rather than its text (Japanese kana).
   for (const set of pack.contrasts?.sets ?? []) for (const g of set.groups) for (const x of g) add(speechFor(x.w, pack.contrasts))
+  // Tone changes speaks each word as characters.
+  for (const x of pack.tones?.changes?.items ?? []) add(x.w)
   // Verb forms speaks each verb and the right answer of every form (worked out by the pack, so not in its data).
   const vf = pack.verbForms
   if (vf) for (const v of vf.verbs) {

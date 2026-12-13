@@ -7,6 +7,7 @@ import { deckIndex, vocabId } from '../core/lookup'
 import { dayKey, type ClozeCard } from '../core/progress'
 import { logReview } from '../core/stats'
 import { CLOZE_PREFIX } from '../core/cloze'
+import { checkRecall, maybeAddRecall, RECALL_PREFIX } from '../core/recall'
 import { checkTyped } from '../core/grammar'
 import { countReview, isLeech, LEECH_LAPSES, reviewQueue } from '../core/load'
 import { GRADES, formatInterval, newCard, previewIntervals, review } from '../core/srs'
@@ -76,6 +77,40 @@ function ClozeFace({ c, flipped, typed, setTyped, reveal }: { c: ClozeCard; flip
   )
 }
 
+/** Recall card (F8): the meaning is shown, the learner types the word. */
+function RecallFace({ v, flipped, typed, setTyped, reveal }: { v: VocabItem; flipped: boolean; typed: string; setTyped: (s: string) => void; reveal: () => void }) {
+  const { pack, textLocale } = useApp()
+  const t = parseToken(v.w)
+  const res = flipped ? checkRecall(pack, t, typed) : 'none'
+  const preview = pack.typing?.preview?.(typed)
+  if (flipped)
+    return (
+      <div className="flex w-full flex-col items-center gap-3 text-center">
+        {res !== 'none' && (
+          <div className={`font-extrabold ${res === 'right' ? 'text-brand-600' : res === 'tones' ? 'text-amber-600' : 'text-rose-500'}`}>
+            {res === 'right' ? '✓ Correct' : res === 'tones' ? `Right word, but the tones are off (you typed ${typed})` : `✗ You typed ${typed}`}
+          </div>
+        )}
+        <Word t={v.w} readings={false} className="text-5xl font-bold" />
+        <CardBack v={v} />
+      </div>
+    )
+  return (
+    <div className="flex w-full flex-col items-center gap-4 text-center">
+      <div className="text-xs font-extrabold uppercase tracking-wide text-sky-600">Say it in {pack.name}</div>
+      <div className="text-3xl font-black">{v.m}</div>
+      <input
+        value={typed} lang={textLocale} autoFocus onChange={(e) => setTyped(e.target.value)}
+        onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), reveal())}
+        placeholder="Type the word, then Enter"
+        className="w-full max-w-sm rounded-2xl border-2 border-line bg-surface px-4 py-2.5 text-center font-bold outline-none focus:border-sky-300"
+      />
+      {preview && preview !== typed && <div className="-mt-2 text-xl font-bold text-mute">{preview}</div>}
+      {pack.typing && <div className="max-w-sm text-sm font-semibold text-mute">{pack.typing.hint}</div>}
+    </div>
+  )
+}
+
 const parseSentenceText = (s: string, spaced?: boolean) => sentenceText(s, undefined, spaced)
 
 export function Review() {
@@ -89,8 +124,9 @@ export function Review() {
   const all = useMemo(() => [...queue, ...again], [queue, again])
   const id = all[i]
   const clozeCard = id?.startsWith(CLOZE_PREFIX) ? lang.cloze[id.slice(CLOZE_PREFIX.length)] : undefined
-  const v = id && !clozeCard ? idx.get(id) : undefined
-  const card = clozeCard ? clozeCard.card : id ? lang.cards[id] : undefined
+  const recallId = id?.startsWith(RECALL_PREFIX) ? id.slice(RECALL_PREFIX.length) : undefined
+  const v = recallId ? idx.get(recallId) : id && !clozeCard ? idx.get(id) : undefined
+  const card = clozeCard ? clozeCard.card : recallId ? lang.recall[recallId] : id ? lang.cards[id] : undefined
   const [typed, setTyped] = useState('')
 
   useEffect(() => {
@@ -101,7 +137,7 @@ export function Review() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!v && !clozeCard) return
-      if (clozeCard && !flipped && (e.target as HTMLElement)?.tagName === 'INPUT') return
+      if ((clozeCard || recallId) && !flipped && (e.target as HTMLElement)?.tagName === 'INPUT') return
       if (!flipped && (e.key === ' ' || e.key === 'Enter')) {
         e.preventDefault()
         setFlipped(true)
@@ -155,7 +191,9 @@ export function Review() {
       const cz = clozeCard && l.cloze[clozeCard.id]
       const next = cz
         ? { ...l, cloze: { ...l.cloze, [cz.id]: { ...cz, card: review(cz.card, g) } } }
-        : { ...l, cards: { ...l.cards, [id]: review(l.cards[id], g) } }
+        : recallId
+          ? { ...l, recall: { ...l.recall, [recallId]: review(l.recall[recallId], g) } }
+          : maybeAddRecall({ ...l, cards: { ...l.cards, [id]: review(l.cards[id], g) } }, id, p.settings.recallCards)
       return logReview(first ? countReview(next) : next, g !== GRADES[0].grade)
     })
     gainXp(2)
@@ -177,6 +215,8 @@ export function Review() {
         )}
         {clozeCard ? (
           <ClozeFace c={clozeCard} flipped={flipped} typed={typed} setTyped={setTyped} reveal={() => setFlipped(true)} />
+        ) : v && recallId ? (
+          <RecallFace v={v} flipped={flipped} typed={typed} setTyped={setTyped} reveal={() => setFlipped(true)} />
         ) : v ? (
           <>
             <Word t={v.w} readings={false} className="text-6xl font-bold" />
@@ -253,7 +293,7 @@ export function Learn() {
       // "I know this" schedules it out with an Easy rating right away.
       if (known) c = review(c, GRADES[3].grade)
       const today = dayKey()
-      return { ...l, cards: { ...l.cards, [id]: c }, newByDay: { ...l.newByDay, [today]: (l.newByDay[today] ?? 0) + 1 } }
+      return { ...maybeAddRecall({ ...l, cards: { ...l.cards, [id]: c } }, id, p.settings.recallCards), newByDay: { ...l.newByDay, [today]: (l.newByDay[today] ?? 0) + 1 } }
     })
     gainXp(3)
     setI((n) => n + 1)

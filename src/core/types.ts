@@ -339,6 +339,8 @@ export interface LanguagePack {
     /** Shown under the input, e.g. "Type in romaji; it turns into kana." */
     hint: string
     normalize: (s: string) => string
+    /** Like normalize but keeps tones, so recall cards can tell a wrong tone from a right one. */
+    toned?: (s: string) => string
     /** Live preview of the input (e.g. romaji → kana). */
     preview?: (s: string) => string
     /** Extra accepted answers for a whole token, e.g. は → わ. */

@@ -18,6 +18,7 @@ const numbers = () => import('./screens/Numbers')
 const tones = () => import('./screens/Tones')
 const write = () => import('./screens/Write')
 const hear = () => import('./screens/Hear')
+const verbs = () => import('./screens/Verbs')
 const Blocks = lazyScreen(() => blocks().then((m) => m.Blocks))
 const Shifts = lazyScreen(() => blocks().then((m) => m.Shifts))
 const GrammarList = lazyScreen(() => grammar().then((m) => m.GrammarList))
@@ -49,6 +50,8 @@ const Write = lazyScreen(() => write().then((m) => m.Write))
 const WriteDrill = lazyScreen(() => write().then((m) => m.WriteDrill))
 const Hear = lazyScreen(() => hear().then((m) => m.Hear))
 const HearDrill = lazyScreen(() => hear().then((m) => m.HearDrill))
+const Verbs = lazyScreen(() => verbs().then((m) => m.Verbs))
+const VerbDrill = lazyScreen(() => verbs().then((m) => m.VerbDrill))
 
 function Done() {
   const { todayXp, p } = useApp()
@@ -93,6 +96,7 @@ function pick(route: string[], lang: string): { page: ReactNode; focus: boolean 
   if (a === 'numbers' && b && c) return focus(<NumberDrill key={lang + b + c} kind={b} mode={c} />)
   if (a === 'write' && b) return focus(<WriteDrill key={lang + b} setId={b} />)
   if (a === 'hear' && b) return focus(<HearDrill key={lang + b} setId={b} />)
+  if (a === 'verbs' && b) return focus(<VerbDrill key={lang + b} formId={b} />)
   if (a === 'tones' && (b === 'single' || b === 'pairs')) return focus(<ToneDrill key={b} mode={b} />)
 
   let page
@@ -111,6 +115,7 @@ function pick(route: string[], lang: string): { page: ReactNode; focus: boolean 
     case 'draw': page = <Draw />; break
     case 'write': page = <Write />; break
     case 'hear': page = <Hear />; break
+    case 'verbs': page = <Verbs />; break
     case 'settings': page = <Settings />; break
     case 'method': page = <Method />; break
     case 'more': page = <More />; break

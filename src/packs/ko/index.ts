@@ -5,6 +5,7 @@ import { BUILDER, SOUND_SHIFTS } from './blocks'
 import { HANGUL_SETS } from './hangul'
 import { KO_NUMBERS } from './numbers'
 import { KO_CONTRASTS } from './contrasts'
+import { KO_VERB_FORMS } from './verbs'
 
 export const ko: LanguagePack = {
   ...KO_INFO,
@@ -17,6 +18,7 @@ export const ko: LanguagePack = {
   soundShifts: SOUND_SHIFTS,
   numbers: KO_NUMBERS,
   contrasts: KO_CONTRASTS,
+  verbForms: KO_VERB_FORMS,
   vocab: VOCAB,
   glossary: GLOSSARY,
   grammar: GRAMMAR,

@@ -227,6 +227,38 @@ export interface NumberSystem {
   counterTips?: string[]
 }
 
+/** F22: one verb form drilled in Verb forms, e.g. polite past. */
+export interface VerbForm {
+  id: string
+  /** "Polite past". */
+  name: string
+  /** A worked example, shown with the prompt: "食べる → 食べました (ate)". */
+  example: string
+  /** The rule in one or two lines, shown on the hub. */
+  rule: string
+  /** Verb classes this form applies to; all when absent (e.g. Korean "want to" is for action verbs only). */
+  classes?: string[]
+}
+
+/** A verb or adjective of the course with its conjugation class. */
+export interface VerbEntry { w: TokenStr; m: string; cls: string }
+
+/** Verb forms by rule (F22): the pack conjugates; core picks verbs and builds the options. */
+export interface VerbFormSystem {
+  forms: VerbForm[]
+  verbs: VerbEntry[]
+  /** Names of the classes, for the explanation: { ichidan: "る-verb (ichidan)" }. */
+  classNames: Record<string, string>
+  /** The correct form, in token syntax. */
+  conjugate: (v: VerbEntry, form: string) => TokenStr
+  /** Plausible wrong answers a learner makes (wrong class, wrong vowel, irregular ignored); may include the right one, which core drops. */
+  mistakes: (v: VerbEntry, form: string) => TokenStr[]
+  /** Why the right answer looks the way it does, one line. */
+  explain: (v: VerbEntry, form: string) => string
+  /** Speak the reading instead of the written form (Japanese kana). */
+  speakReading?: boolean
+}
+
 /** F21: words that differ by one sound the ear tends to merge. */
 export interface SoundContrast {
   id: string
@@ -277,6 +309,7 @@ export interface LanguagePack {
   soundShifts?: SoundShift[]
   numbers?: NumberSystem
   contrasts?: ContrastSystem
+  verbForms?: VerbFormSystem
   vocab: VocabItem[]
   /** Words that appear in readings but aren't study cards (particles etc.). */
   glossary?: Record<string, string>

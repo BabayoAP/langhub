@@ -6,7 +6,7 @@ import { MOBILE_NAV, navSections } from '../ui/Shell'
 export function More() {
   const { pack } = useApp()
   const inBar = new Set(MOBILE_NAV.map((i) => i.path))
-  const sections = navSections(!!pack.sounds, !!pack.tones, !!pack.builder, pack.strokes.type !== 'none', !!pack.numbers, !!pack.contrasts)
+  const sections = navSections(!!pack.sounds, !!pack.tones, !!pack.builder, pack.strokes.type !== 'none', !!pack.numbers, !!pack.contrasts, !!pack.verbForms)
   return (
     <div>
       <PageTitle>More</PageTitle>

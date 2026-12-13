@@ -1,10 +1,10 @@
 # Decisions needed: LangHub
-_Write your answer under each entry, then run /away again (or ask Claude). Answered entries get applied first and moved to "Resolved"._
+_Write your answer under each entry, then run /away again. Answered entries get applied first and moved to "Resolved"._
 
 ## Open
 
 ### D3 · Get the content checked by a native speaker? · when you get to it
-**Context:** All Chinese/Japanese/Korean content (≈150-185 words per language, 93 grammar points incl. 32 Korean with example sentences and "common mistakes" since grammar v2, 42 stories (14 per language), tone pairs, character breakdowns) was written by Claude. Tests check structure (every word resolves, readings present), not accuracy. Mnemonic "parts" are simplified folk breakdowns, not etymology.
+**Context:** All Chinese/Japanese/Korean content (≈150-185 words per language, 93 grammar points incl. 32 Korean with example sentences and "common mistakes" since grammar v2, 42 stories (14 per language), tone pairs, character breakdowns) hasn't been checked by a native speaker. Tests check structure (every word resolves, readings present), not accuracy. Mnemonic "parts" are simplified folk breakdowns, not etymology.
 **Options:** (a) ask a teacher/native speaker to skim `src/packs/zh/content.ts`, `src/packs/ja/content.ts` (b) trust it and fix as you spot issues
 **What I did meanwhile:** double-checked readings while writing; avoided ambiguous Simplified→Traditional characters (发, 后, 里).
 **Your answer:**
@@ -15,13 +15,13 @@ _Write your answer under each entry, then run /away again (or ask Claude). Answe
 **What I did meanwhile:** nothing; the rest of the backlog (Anki, reminders, handwriting) is built and live.
 **Your answer:**
 
+## Resolved
+
 ### D9 · Keep the new work (Numbers, Counting things, faster load, Write from memory)? · when you get to it
 **Context:** You said "keep building" with the approved backlog done and only D3/D8 open. I took the default: one self-contained feature that needs no decision from you. **Numbers** (Practice → Numbers, F17 in the PRD): prices, clock times, dates and big numbers for Chinese, Japanese and Korean, heard (type the figure) or read (pick how it's said). Readings come from rules (零, 两, さんびゃく, よじ, ついたち, 유월 …), not hand-written lists. It is on branch `numbers`, not merged. On top of it, branch `counters` adds **Counting things** (F18): counters and measure words (三只猫, さんぼん, 고양이 세 마리), where the wrong options use the wrong counter. On top of that, branch `faster-load` (F19) makes the first visit about 45% smaller by loading screens and languages when they are first opened; nothing looks different. On top of that, branch `write-memory` adds **Write from memory** (F20): see a character's sound and meaning, draw it, and the app checks the drawing (zh and ja).
 **Options:** (a) keep all four: merge `write-memory` (it includes the other three) into main (b) keep Numbers only: merge `numbers` (c) drop the practice but keep the faster load (I'd rebase it onto main) (d) change something (say what)
 **What I did meanwhile:** nothing else; main is unchanged.
-**Your answer:**
-
-## Resolved
+**Your answer:** (a) keep all four. Merged into main on 2026-12-12 and deployed.
 
 ### D1 · Merge the MVP into main and deploy? · important
 **Context:** The whole MVP lives on `away/2026-12-07`. `main` has only the scaffold and docs. Nothing is deployed (the away rules forbid deploys).

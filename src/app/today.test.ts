@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { bestReading, buildToday, newWordsLeft } from './today'
+import { bestReading, buildToday, extraPractice, newWordsLeft } from './today'
 import { dayKey, emptyLang, initialProgress } from '../core/progress'
+import { addSlip } from '../core/slips'
 import { newCard } from '../core/srs'
-import { getPack } from '../packs/all'
+import { getPack, PACKS } from '../packs/all'
 
 describe('today session', () => {
   const settings = initialProgress().settings
@@ -30,6 +31,20 @@ describe('today session', () => {
     expect(buildToday(getPack('zh'), lang, light).map((s) => s.route)).toEqual(['/review'])
     expect(newWordsLeft(getPack('zh'), lang, light)).toBe(0)
   })
+  it('mistakes due come after the reviews and never push the story or the new pattern out', () => {
+    const at = newCard(new Date('2026-01-01'))
+    const busy = { ...emptyLang(), cards: { 我: at }, grammarCards: { shi: at } }
+    const lang = addSlip(busy, 'changes|你好', '2026-01-01')
+    const without = buildToday(getPack('zh'), busy, settings).map((s) => s.route)
+    expect(buildToday(getPack('zh'), lang, settings).map((s) => s.route)).toEqual([...without.slice(0, 2), '/mistakes/review', ...without.slice(2)])
+    expect(without.at(-1)).toMatch(/^\/read\//)
+    // A light day is reviews only, and these are reviews.
+    expect(buildToday(getPack('zh'), lang, { ...settings, lightDay: dayKey() }).map((s) => s.route)).toEqual(['/review', '/grammar/review', '/mistakes/review'])
+  })
+  it('mistakes that are not due yet stay out', () => {
+    const lang = addSlip(emptyLang(), 'changes|你好')
+    expect(buildToday(getPack('zh'), lang, settings).map((s) => s.route)).not.toContain('/mistakes/review')
+  })
   it('caps new words per day', () => {
     expect(newWordsLeft(getPack('ko'), emptyLang(), settings)).toBe(settings.newPerDay)
   })
@@ -47,5 +62,16 @@ describe('bestReading', () => {
     const zh = getPack('zh')
     const lang = { ...emptyLang(), readingsDone: zh.readings.slice(0, -1).map((r) => r.id) }
     expect(bestReading(zh, lang)?.id).toBe(zh.readings.at(-1)!.id)
+  })
+})
+
+describe('extra practice after the session', () => {
+  it('goes through every drill, one a day', () => {
+    for (const pack of PACKS) {
+      const days = Array.from({ length: 40 }, (_, k) => extraPractice(pack, `2026-0${k < 28 ? 2 : 3}-${String(k < 28 ? k + 1 : k - 27).padStart(2, '0')}`)!.route)
+      const n = new Set(days).size
+      expect(n).toBeGreaterThan(8)
+      expect(new Set(days.slice(0, n)).size).toBe(n)
+    }
   })
 })

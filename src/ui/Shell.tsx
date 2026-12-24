@@ -23,6 +23,7 @@ export function navSections(hasSounds: boolean, hasTones: boolean, hasLab = fals
       items: [
         { path: '/review', label: 'Flashcards', icon: '🧠' },
         { path: '/grammar/review/mixed', label: 'Grammar mix', icon: '🔀' },
+        { path: '/mistakes', label: 'Mistakes', icon: '🩹' },
         { path: '/listen', label: 'Listening', icon: '🎧' },
         { path: '/shadow', label: 'Shadowing', icon: '🎙️' },
         ...(hasTones ? [{ path: '/tones', label: 'Tones', icon: '🎵' }] : []),
@@ -115,7 +116,7 @@ export function Shell({ route, children }: { route: string[]; children: ReactNod
   const current = '/' + (route[0] ?? '')
   return (
     <div className="min-h-screen pb-24 md:pb-8 md:pl-60">
-      <aside className="fixed inset-y-0 left-0 z-10 hidden w-60 flex-col gap-1 border-r-2 border-line bg-surface px-4 py-6 md:flex">
+      <aside className="fixed inset-y-0 left-0 z-10 hidden w-60 flex-col gap-1 overflow-y-auto border-r-2 border-line bg-surface px-4 py-6 md:flex">
         <a href="#/" className="mb-5 px-3 text-3xl font-black tracking-tight text-brand-500">langhub</a>
         {sections.map((sec) => (
           <div key={sec.title} className="mb-3">
@@ -124,7 +125,7 @@ export function Shell({ route, children }: { route: string[]; children: ReactNod
               <a
                 key={it.path}
                 href={'#' + it.path}
-                className={`flex items-center gap-3 rounded-2xl border-2 px-3 py-2 font-extrabold ${
+                className={`flex items-center gap-3 rounded-2xl border-2 px-3 py-1.5 font-extrabold ${
                   current === it.path ? 'border-sky-300 bg-sky-50 text-sky-600' : 'border-transparent text-mute hover:bg-gray-50'
                 }`}
               >
@@ -136,7 +137,7 @@ export function Shell({ route, children }: { route: string[]; children: ReactNod
         ))}
         <a
           href="#/settings"
-          className={`mt-auto flex items-center gap-3 rounded-2xl border-2 px-3 py-2 font-extrabold ${
+          className={`mt-auto flex items-center gap-3 rounded-2xl border-2 px-3 py-1.5 font-extrabold ${
             current === '/settings' ? 'border-sky-300 bg-sky-50 text-sky-600' : 'border-transparent text-mute hover:bg-gray-50'
           }`}
         >

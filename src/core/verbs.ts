@@ -30,6 +30,13 @@ export function verbsFor(sys: VerbFormSystem, formId: string): VerbEntry[] {
   return form ? sys.verbs.filter((v) => appliesTo(form, v)) : []
 }
 
+/** The verb's class and the rule for its form, naming the class once (some packs' rules open with it). */
+export function whyForm(sys: VerbFormSystem, v: VerbEntry, form: string): string {
+  const name = sys.classNames[v.cls] ?? v.cls
+  const rule = sys.explain(v, form)
+  return rule.startsWith(name) ? rule : `${name}: ${rule}`
+}
+
 /** The answer and up to 3 wrong options: the pack's typical mistakes first, then other forms of the same verb. */
 export function optionsFor(sys: VerbFormSystem, v: VerbEntry, form: VerbForm, rng: () => number = Math.random): TokenStr[] {
   const answer = sys.conjugate(v, form.id)

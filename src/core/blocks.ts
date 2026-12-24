@@ -50,11 +50,11 @@ export interface ShiftRound {
   answer: number
 }
 
+export function shiftRound(item: SoundShift, rng: Rng = Math.random): ShiftRound {
+  const options = shuffle([item.said, ...item.wrong], rng)
+  return { item, options, answer: options.indexOf(item.said) }
+}
+
 export function shiftRounds(items: SoundShift[], count = 8, rng: Rng = Math.random): ShiftRound[] {
-  return shuffle(items, rng)
-    .slice(0, count)
-    .map((item) => {
-      const options = shuffle([item.said, ...item.wrong], rng)
-      return { item, options, answer: options.indexOf(item.said) }
-    })
+  return shuffle(items, rng).slice(0, count).map((item) => shiftRound(item, rng))
 }

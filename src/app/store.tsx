@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { addXp, dayKey, initialProgress, langOf, withLang, type LangProgress, type Progress } from '../core/progress'
+import { addSlip } from '../core/slips'
 import { localStorageAdapter, type StorageAdapter } from '../core/storage'
 import { parseToken, variantText, type Token } from '../core/tokens'
 import type { LanguagePack } from '../core/types'
@@ -15,6 +16,8 @@ interface AppState {
   setProgress: (fn: (p: Progress) => Progress) => void
   updateLang: (fn: (l: LangProgress) => LangProgress) => void
   gainXp: (n: number) => void
+  /** A practice answer was wrong: bring it back tomorrow (key from core/slips). */
+  missed: (key: string) => void
   todayXp: number
   /** Text of a token in the user's chosen script variant. */
   show: (t: Token | string) => string
@@ -63,6 +66,7 @@ export function AppProvider({ children, storage = localStorageAdapter }: { child
   }, [active])
   const setProgress = useCallback((fn: (p: Progress) => Progress) => setP(fn), [])
   const updateLang = useCallback((fn: (l: LangProgress) => LangProgress) => setP((q) => withLang(q, q.settings.activeLang, fn)), [])
+  const missed = useCallback((key: string) => updateLang((l) => addSlip(l, key)), [updateLang])
   const gainXp = useCallback((n: number) => {
     setP((q) => {
       const before = q.xpByDay[dayKey()] ?? 0
@@ -87,6 +91,7 @@ export function AppProvider({ children, storage = localStorageAdapter }: { child
       setProgress,
       updateLang,
       gainXp,
+      missed,
       todayXp: p.xpByDay[dayKey()] ?? 0,
       show: (t) => {
         const tok = typeof t === 'string' ? parseToken(t) : t
@@ -96,7 +101,7 @@ export function AppProvider({ children, storage = localStorageAdapter }: { child
       say: (text) => speak(text, pack.locale, p.settings.speechRate),
       toast,
     }) : null,
-    [p, pack, setProgress, updateLang, gainXp, useVariant, toast],
+    [p, pack, setProgress, updateLang, gainXp, missed, useVariant, toast],
   )
   if (!value) return failed ? <LoadFailed /> : <Loading />
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>

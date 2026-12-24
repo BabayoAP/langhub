@@ -3,9 +3,10 @@ import { go } from '../app/router'
 import { useSession } from '../app/session'
 import { useApp } from '../app/store'
 import { speechFor } from '../core/contrasts'
+import { verbSlip } from '../core/slips'
 import { speak } from '../core/tts'
 import type { TokenStr } from '../core/types'
-import { MIXED, verbRounds, verbsFor, type VerbRound } from '../core/verbs'
+import { MIXED, verbRounds, verbsFor, whyForm, type VerbRound } from '../core/verbs'
 import { CheckBar, Empty, PageTitle, Word } from '../ui/kit'
 import { DrillEnd } from '../ui/DrillEnd'
 import { Focus } from '../ui/Shell'
@@ -39,7 +40,7 @@ export function Verbs() {
 }
 
 export function VerbDrill({ formId }: { formId: string }) {
-  const { pack, p, gainXp } = useApp()
+  const { pack, p, gainXp, missed: slip } = useApp()
   const { finish, stop } = useSession()
   const sys = pack.verbForms
   const known = !!sys && (formId === MIXED || sys.forms.some((f) => f.id === formId))
@@ -93,7 +94,10 @@ export function VerbDrill({ formId }: { formId: string }) {
   const check = () => {
     const right = pick === answer
     if (right) setScore((s) => s + 1)
-    else setMissed((m) => [...m, r])
+    else {
+      setMissed((m) => [...m, r])
+      slip(verbSlip(r.form.id, r.verb.w))
+    }
     setState(right ? 'right' : 'wrong')
     play(r.answer)
   }
@@ -130,7 +134,7 @@ export function VerbDrill({ formId }: { formId: string }) {
         </div>
         {state !== 'idle' && (
           <p className="pop mt-4 text-center text-sm font-bold text-mute">
-            {sys.classNames[r.verb.cls] ?? r.verb.cls}: {sys.explain(r.verb, r.form.id)}
+            {whyForm(sys, r.verb, r.form.id)}
           </p>
         )}
       </div>

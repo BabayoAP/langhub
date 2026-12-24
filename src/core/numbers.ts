@@ -119,7 +119,7 @@ export function randomValue(sys: NumberSystem, kind: NumberKind, rng: Rng = Math
 
 const same = (a: NumberValue, b: NumberValue) => JSON.stringify(a) === JSON.stringify(b)
 
-function validValue(sys: NumberSystem, kind: NumberKind, v: NumberValue): boolean {
+export function validValue(sys: NumberSystem, kind: NumberKind, v: NumberValue): boolean {
   if (kind === 'time') {
     const [h, m] = v as [number, number]
     return h >= 1 && h <= 12 && m >= 0 && m < 60 && m % 5 === 0
@@ -182,6 +182,30 @@ export interface NumberRound {
   answer: number
 }
 
+/** The round for one figure: the item and, for the read drill, three near misses to pick from. */
+export function numberRound(sys: NumberSystem, kind: NumberKind, value: NumberValue, rng: Rng = Math.random): NumberRound {
+  const item = makeItem(sys, kind, value)
+  const picks: NumberValue[] = [value]
+  const say = (x: NumberValue) => spoken(makeItem(sys, kind, x).reading)
+  const seen = new Set([say(value)])
+  const add = (x: NumberValue) => {
+    if (picks.length >= 4 || !validValue(sys, kind, x) || picks.some((p) => same(p, x))) return
+    // Small numbers have few neighbours; keep them to the same size so the figure's length doesn't give it away.
+    if (kind === 'small' && String(x).length !== String(value).length && rng() < 0.7) return
+    const k = say(x)
+    if (seen.has(k)) return
+    seen.add(k)
+    picks.push(x)
+  }
+  const near = nearValues(kind, value, sys.currency.decimals, sys.counters?.length ?? 0)
+  // Counting things: mostly the wrong counter, so the counter (not just the number) has to be known.
+  const order = kind === 'counter' ? [...shuffle(near.slice(0, -4), rng).slice(0, 2), ...shuffle(near.slice(-4), rng)] : shuffle(near, rng)
+  order.forEach(add)
+  for (let k = 0; picks.length < 4 && k < 50; k++) add(randomValue(sys, kind, rng))
+  const options = shuffle(picks, rng).map((x) => makeItem(sys, kind, x))
+  return { item, options, answer: options.findIndex((o) => same(o.value, value)) }
+}
+
 export function numberRounds(sys: NumberSystem, kind: NumberKind, count = 10, rng: Rng = Math.random): NumberRound[] {
   const rounds: NumberRound[] = []
   const used: NumberValue[] = []
@@ -189,26 +213,7 @@ export function numberRounds(sys: NumberSystem, kind: NumberKind, count = 10, rn
     const value = randomValue(sys, kind, rng)
     if (used.some((u) => same(u, value))) continue
     used.push(value)
-    const item = makeItem(sys, kind, value)
-    const picks: NumberValue[] = [value]
-    const say = (x: NumberValue) => spoken(makeItem(sys, kind, x).reading)
-    const seen = new Set([say(value)])
-    const add = (x: NumberValue) => {
-      if (picks.length >= 4 || !validValue(sys, kind, x) || picks.some((p) => same(p, x))) return
-      // Small numbers have few neighbours; keep them to the same size so the figure's length doesn't give it away.
-      if (kind === 'small' && String(x).length !== String(value).length && rng() < 0.7) return
-      const k = say(x)
-      if (seen.has(k)) return
-      seen.add(k)
-      picks.push(x)
-    }
-    const near = nearValues(kind, value, sys.currency.decimals, sys.counters?.length ?? 0)
-    // Counting things: mostly the wrong counter, so the counter (not just the number) has to be known.
-    const order = kind === 'counter' ? [...shuffle(near.slice(0, -4), rng).slice(0, 2), ...shuffle(near.slice(-4), rng)] : shuffle(near, rng)
-    order.forEach(add)
-    for (let k = 0; picks.length < 4 && k < 50; k++) add(randomValue(sys, kind, rng))
-    const options = shuffle(picks, rng).map((x) => makeItem(sys, kind, x))
-    rounds.push({ item, options, answer: options.findIndex((o) => same(o.value, value)) })
+    rounds.push(numberRound(sys, kind, value, rng))
   }
   return rounds
 }

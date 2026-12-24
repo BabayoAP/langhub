@@ -2,36 +2,14 @@ import { useMemo, useState } from 'react'
 import { go } from '../app/router'
 import { useSession } from '../app/session'
 import { useApp } from '../app/store'
-import { distractors, shuffle } from '../core/exercises'
 import { toneChangeRounds } from '../core/toneChanges'
+import { changeSlip, toneSlip } from '../core/slips'
+import { toneQuestions } from '../core/tones'
 import { parseToken } from '../core/tokens'
-import type { ToneSystem } from '../core/types'
+import { Contour } from '../ui/Contour'
 import { AudioButton, CheckBar, Empty, PageTitle, VoiceNotice } from '../ui/kit'
-import { DrillEnd } from '../ui/DrillEnd'
+import { ComesBack, DrillEnd } from '../ui/DrillEnd'
 import { Focus } from '../ui/Shell'
-
-const TONE_COLORS: Record<number, string> = { 1: '#ef4444', 2: '#f59e0b', 3: '#10b981', 4: '#3b82f6', 0: '#9ca3af' }
-
-/** Draws a tone contour on a 5-level pitch scale (Chao numbers). */
-export function Contour({ contour, n, w = 64, h = 48 }: { contour: number[]; n: number; w?: number; h?: number }) {
-  const pad = 6
-  const y = (v: number) => h - pad - ((v - 1) / 4) * (h - 2 * pad)
-  if (contour.length === 1)
-    return (
-      <svg width={w} height={h}>
-        <circle cx={w / 2} cy={y(contour[0])} r={5} fill={TONE_COLORS[n]} />
-      </svg>
-    )
-  const pts = contour.map((v, k) => `${pad + (k / (contour.length - 1)) * (w - 2 * pad)},${y(v)}`).join(' ')
-  return (
-    <svg width={w} height={h}>
-      {[1, 2, 3, 4, 5].map((v) => (
-        <line key={v} x1={0} x2={w} y1={y(v)} y2={y(v)} style={{ stroke: 'var(--color-gray-100)' }} />
-      ))}
-      <polyline points={pts} fill="none" stroke={TONE_COLORS[n]} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
 
 export function Tones() {
   const { pack } = useApp()
@@ -83,29 +61,11 @@ export function Tones() {
   )
 }
 
-type Q = { say: string; shown: string; pinyin: string; answer: string; options: string[]; en?: string }
-
-function buildQuestions(ts: ToneSystem, mode: 'single' | 'pairs', n = 10): Q[] {
-  const name = (k: number) => (k === 0 ? '·' : String(k))
-  if (mode === 'single') {
-    return shuffle(ts.singles).slice(0, n).map((s) => ({
-      say: s.char, shown: s.char, pinyin: s.pinyin, answer: String(s.tone), options: ts.tones.map((t) => String(t.n)),
-    }))
-  }
-  const combos = (tones: number[]) => tones.map(name).join('-')
-  const all = [...new Set(ts.pairs.map((p) => combos(p.tones)))]
-  return shuffle(ts.pairs).slice(0, n).map((p) => {
-    const ans = combos(p.tones)
-    const opts = shuffle([ans, ...distractors(ans, all, (x) => x, 3)])
-    return { say: p.word, shown: p.word, pinyin: p.pinyin, answer: ans, options: opts, en: p.en }
-  })
-}
-
 export function ToneDrill({ mode }: { mode: 'single' | 'pairs' }) {
-  const { pack, say, gainXp } = useApp()
+  const { pack, say, gainXp, missed: slip } = useApp()
   const { finish, stop } = useSession()
   const ts = pack.tones
-  const questions = useMemo(() => (ts ? buildQuestions(ts, mode) : []), [ts, mode])
+  const questions = useMemo(() => (ts ? toneQuestions(ts, mode) : []), [ts, mode])
   const [i, setI] = useState(0)
   const [pick, setPick] = useState<string | null>(null)
   const [state, setState] = useState<'idle' | 'right' | 'wrong'>('idle')
@@ -120,6 +80,7 @@ export function ToneDrill({ mode }: { mode: 'single' | 'pairs' }) {
           <div className="text-7xl">🎵</div>
           <h1 className="text-3xl font-black">{score}/{questions.length} correct</h1>
           <p className="font-bold text-mute">+10 XP · {score >= 8 ? 'Great ear!' : 'Tones take time. Keep listening.'}</p>
+          {score < questions.length && <ComesBack />}
           <button className="btn btn-primary mt-6 min-w-48" onClick={() => finish('/tones')}>Continue</button>
         </div>
       </Focus>
@@ -176,6 +137,7 @@ export function ToneDrill({ mode }: { mode: 'single' | 'pairs' }) {
         onCheck={() => {
           const ok = pick === q.answer
           if (ok) setScore((s) => s + 1)
+          else slip(toneSlip(mode, q))
           setState(ok ? 'right' : 'wrong')
         }}
         onNext={next}
@@ -224,7 +186,7 @@ const CHANGE_ROUNDS = 10
 
 /** F23: see a word with its written tones, pick how it is said. */
 export function ToneChangeDrill() {
-  const { pack, say, gainXp } = useApp()
+  const { pack, say, gainXp, missed: slip } = useApp()
   const { finish, stop } = useSession()
   const sys = pack.tones?.changes
   const [round, setRound] = useState(0)
@@ -275,7 +237,10 @@ export function ToneChangeDrill() {
   const check = () => {
     const right = pick === answer
     if (right) setScore((s) => s + 1)
-    else setMissed((m) => [...m, r])
+    else {
+      setMissed((m) => [...m, r])
+      slip(changeSlip(r.item.w))
+    }
     setState(right ? 'right' : 'wrong')
     say(r.item.w)
   }

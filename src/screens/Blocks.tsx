@@ -3,10 +3,12 @@ import { go } from '../app/router'
 import { useSession } from '../app/session'
 import { useApp } from '../app/store'
 import { buildRounds, shiftRounds } from '../core/blocks'
+import { shiftSlip } from '../core/slips'
 import { AudioButton, Empty, ReportButton, Word } from '../ui/kit'
+import { ComesBack } from '../ui/DrillEnd'
 import { Focus } from '../ui/Shell'
 
-function Done({ icon, title, score, total, back }: { icon: string; title: string; score: number; total: number; back: string }) {
+function Done({ icon, title, score, total, back, comesBack }: { icon: string; title: string; score: number; total: number; back: string; comesBack?: boolean }) {
   const { finish, stop } = useSession()
   return (
     <Focus progress={1} onClose={() => (stop(), go(back))}>
@@ -14,6 +16,7 @@ function Done({ icon, title, score, total, back }: { icon: string; title: string
         <div className="text-7xl">{icon}</div>
         <h1 className="text-3xl font-black">{title}</h1>
         <p className="font-bold text-mute">{score}/{total} right · +10 XP</p>
+        {comesBack && score < total && <ComesBack />}
         <button className="btn btn-primary mt-6 min-w-48" onClick={() => finish(back)}>Continue</button>
       </div>
     </Focus>
@@ -98,7 +101,7 @@ export function Blocks() {
 
 /** "How is it said?" for linking, nasalization and tensing. */
 export function Shifts() {
-  const { pack, gainXp, say } = useApp()
+  const { pack, gainXp, say, missed } = useApp()
   const { stop } = useSession()
   const [rounds] = useState(() => (pack.soundShifts ? shiftRounds(pack.soundShifts, 8) : []))
   const [i, setI] = useState(0)
@@ -106,12 +109,13 @@ export function Shifts() {
   const [score, setScore] = useState(0)
   if (!pack.soundShifts) return <Empty>No sound-change drills for {pack.name}.</Empty>
   const r = rounds[i]
-  if (!r) return <Done icon="🔊" title="Sounds sorted" score={score} total={rounds.length} back="/" />
+  if (!r) return <Done icon="🔊" title="Sounds sorted" score={score} total={rounds.length} back="/" comesBack />
 
   const choose = (k: number) => {
     if (pick !== null) return
     setPick(k)
     if (k === r.answer) setScore((s) => s + 1)
+    else missed(shiftSlip(r.item.written))
   }
   const next = () => {
     if (i + 1 >= rounds.length) gainXp(10)

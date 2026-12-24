@@ -3,6 +3,7 @@ import { go } from '../app/router'
 import { useSession } from '../app/session'
 import { useApp } from '../app/store'
 import { contrastRounds, speechFor, type ContrastWord } from '../core/contrasts'
+import { hearSlip } from '../core/slips'
 import { speak } from '../core/tts'
 import { CheckBar, Empty, PageTitle, VoiceNotice, Word } from '../ui/kit'
 import { DrillEnd } from '../ui/DrillEnd'
@@ -65,7 +66,7 @@ function Choice({ x, cls, onPick, disabled, onPlay, showPlay }: {
 }
 
 export function HearDrill({ setId }: { setId: string }) {
-  const { pack, p, gainXp } = useApp()
+  const { pack, p, gainXp, missed: slip } = useApp()
   const { finish, stop } = useSession()
   const sys = pack.contrasts
   const set = sys?.sets.find((s) => s.id === setId)
@@ -129,7 +130,10 @@ export function HearDrill({ setId }: { setId: string }) {
   const check = () => {
     const right = pick === r.answer
     if (right) setScore((s) => s + 1)
-    else setMissed((m) => [...m, r.group])
+    else {
+      setMissed((m) => [...m, r.group])
+      slip(hearSlip(set.id, set.groups[r.group]))
+    }
     setState(right ? 'right' : 'wrong')
   }
   const next = () => {

@@ -1,6 +1,7 @@
 import { Suspense, type ReactNode } from 'react'
 import { useRoute } from './app/router'
 import { SessionProvider } from './app/session'
+import { extraPractice } from './app/today'
 import { AppProvider, useApp } from './app/store'
 import { lazyScreen } from './app/lazyScreen'
 import { LoadError, Loading } from './ui/Loading'
@@ -19,6 +20,7 @@ const tones = () => import('./screens/Tones')
 const write = () => import('./screens/Write')
 const hear = () => import('./screens/Hear')
 const verbs = () => import('./screens/Verbs')
+const mistakes = () => import('./screens/Mistakes')
 const Blocks = lazyScreen(() => blocks().then((m) => m.Blocks))
 const Shifts = lazyScreen(() => blocks().then((m) => m.Shifts))
 const GrammarList = lazyScreen(() => grammar().then((m) => m.GrammarList))
@@ -54,9 +56,12 @@ const Hear = lazyScreen(() => hear().then((m) => m.Hear))
 const HearDrill = lazyScreen(() => hear().then((m) => m.HearDrill))
 const Verbs = lazyScreen(() => verbs().then((m) => m.Verbs))
 const VerbDrill = lazyScreen(() => verbs().then((m) => m.VerbDrill))
+const Mistakes = lazyScreen(() => mistakes().then((m) => m.Mistakes))
+const MistakeReview = lazyScreen(() => mistakes().then((m) => m.MistakeReview))
 
 function Done() {
-  const { todayXp, p } = useApp()
+  const { todayXp, p, pack } = useApp()
+  const extra = extraPractice(pack)
   return (
     <div className="pop flex flex-col items-center gap-3 pt-10 text-center">
       <div className="text-7xl">🌟</div>
@@ -65,6 +70,15 @@ function Done() {
         {todayXp} XP today{todayXp >= p.settings.dailyGoal ? ' · daily goal reached' : ''}. See you tomorrow!
       </p>
       <a href="#/" className="btn btn-primary mt-6 min-w-48">Home</a>
+      {extra && (
+        <a href={`#${extra.route}`} className="card mt-4 flex max-w-md items-center gap-3 p-4 text-left hover:border-sky-300">
+          <span className="text-2xl">🎯</span>
+          <span>
+            <span className="block text-sm font-bold text-mute">Got two more minutes?</span>
+            <span className="font-black">{extra.label}</span>
+          </span>
+        </a>
+      )}
     </div>
   )
 }
@@ -99,6 +113,7 @@ function pick(route: string[], lang: string): { page: ReactNode; focus: boolean 
   if (a === 'write' && b) return focus(<WriteDrill key={lang + b} setId={b} />)
   if (a === 'hear' && b) return focus(<HearDrill key={lang + b} setId={b} />)
   if (a === 'verbs' && b) return focus(<VerbDrill key={lang + b} formId={b} />)
+  if (a === 'mistakes' && b) return focus(<MistakeReview key={lang + b} early={b === 'early'} />)
   if (a === 'tones' && (b === 'single' || b === 'pairs')) return focus(<ToneDrill key={b} mode={b} />)
   if (a === 'tones' && b === 'changes') return focus(<ToneChangeDrill key={lang} />)
   if (a === 'read' && b && c === 'timed') return focus(<TimedRead key={lang + b} id={b} />)
@@ -120,6 +135,7 @@ function pick(route: string[], lang: string): { page: ReactNode; focus: boolean 
     case 'write': page = <Write />; break
     case 'hear': page = <Hear />; break
     case 'verbs': page = <Verbs />; break
+    case 'mistakes': page = <Mistakes />; break
     case 'settings': page = <Settings />; break
     case 'method': page = <Method />; break
     case 'more': page = <More />; break

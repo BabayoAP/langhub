@@ -1,7 +1,9 @@
 import { setMastery } from '../core/exercises'
 import { dueGrammar, nextGrammar } from '../core/grammar'
 import { coverage, vocabId } from '../core/lookup'
-import { dayKey, type LangProgress, type Settings } from '../core/progress'
+import { dayKey, daysBetween, type LangProgress, type Settings } from '../core/progress'
+import { kindsFor } from '../core/numbers'
+import { dueSlips, SLIP_ROUND } from '../core/slips'
 import { isLightDay, reviewQueue } from '../core/load'
 import type { LanguagePack, Reading } from '../core/types'
 import type { SessionStep } from './session'
@@ -40,12 +42,14 @@ export function bestReading(pack: LanguagePack, lang: LangProgress): Reading | u
 const MAX_STEPS = 5
 
 /** The daily session, balanced across Nation's four strands:
- *  review (fluency + retrieval, capped per day) → grammar review → new words → script → a new pattern → a story (input). */
+ *  review (fluency + retrieval, capped per day) → grammar review → missed practice answers → new words → script → a new pattern → a story (input). */
 export function buildToday(pack: LanguagePack, lang: LangProgress, settings: Settings): SessionStep[] {
   const steps: SessionStep[] = []
   if (reviewQueue(lang, settings).queue.length) steps.push({ route: '/review', label: 'Review due cards' })
   const gDue = dueGrammar(pack, lang).length
   if (gDue) steps.push({ route: '/grammar/review', label: `Grammar review (${gDue})` })
+  const slips = Math.min(SLIP_ROUND, dueSlips(pack, lang).length)
+  if (slips) steps.push({ route: '/mistakes/review', label: `Fix mistakes (${slips})` })
   // Light day: reviews only, nothing new.
   if (isLightDay(settings)) return steps
   if (newWordsLeft(pack, lang, settings) > 0) steps.push({ route: '/learn', label: 'Learn new words' })
@@ -57,7 +61,23 @@ export function buildToday(pack: LanguagePack, lang: LangProgress, settings: Set
   if (g) steps.push({ route: `/grammar/${g.id}/practice`, label: `New pattern: ${g.title}` })
   const r = bestReading(pack, lang)
   if (r) steps.push({ route: `/read/${r.id}`, label: `Read: ${r.title}` })
+  // Fixing mistakes is a minute or two, so it comes on top of the five.
+  const max = MAX_STEPS + (slips ? 1 : 0)
   // Too long? Drop the script lesson first (it is also reachable from the Script page).
-  if (steps.length > MAX_STEPS && scriptStep) steps.splice(steps.indexOf(scriptStep), 1)
-  return steps.slice(0, MAX_STEPS)
+  if (steps.length > max && scriptStep) steps.splice(steps.indexOf(scriptStep), 1)
+  return steps.slice(0, max)
+}
+
+/** One Practice drill to offer after the session, a different one each day: the session itself has none,
+ *  and what gets missed there feeds Mistakes. */
+export function extraPractice(pack: LanguagePack, day = dayKey()): SessionStep | null {
+  const drills: SessionStep[] = [
+    ...(pack.contrasts?.sets.map((s) => ({ route: `/hear/${s.id}`, label: `Hear the difference: ${s.name}` })) ?? []),
+    ...(pack.tones ? [{ route: '/tones/pairs', label: 'Tone pairs' }] : []),
+    ...(pack.tones?.changes ? [{ route: '/tones/changes', label: 'Tone changes' }] : []),
+    ...(pack.soundShifts ? [{ route: '/shifts', label: 'Sound changes' }] : []),
+    ...(pack.verbForms?.forms.map((f) => ({ route: `/verbs/${f.id}`, label: `Verb forms: ${f.name}` })) ?? []),
+    ...(pack.numbers ? kindsFor(pack.numbers).map((k) => ({ route: `/numbers/${k.kind}/listen`, label: `Numbers: ${k.title}` })) : []),
+  ]
+  return drills.length ? drills[Math.abs(daysBetween('2026-01-01', day)) % drills.length] : null
 }

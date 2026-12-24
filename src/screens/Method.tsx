@@ -85,7 +85,7 @@ const PRINCIPLES: Principle[] = [
     icon: '🔁',
     title: 'Retrieve it, spaced out over time',
     why: 'Recalling something from memory strengthens it more than re-reading it, and spacing reviews beats cramming. This holds for grammar, not just words.',
-    how: 'Words and grammar patterns are both scheduled with FSRS. A miss brings a pattern back sooner; a clean review spaces it out.',
+    how: 'Words and grammar patterns are both scheduled with FSRS. A miss brings a pattern back sooner; a clean review spaces it out. Answers you miss in Practice come back too, in Mistakes.',
     source: { label: 'Karpicke & Roediger (2008), Science', url: 'https://doi.org/10.1126/science.1152408' },
   },
   {
@@ -120,10 +120,10 @@ const DROPPED = [
 
 /** How to use LangHub day to day. */
 const USE: [string, string][] = [
-  ['Press Start today', 'It strings together what is due, in order: card reviews, grammar review, new words, a script lesson, one new pattern and a story. Finish it and the day is covered.'],
+  ['Press Start today', 'It strings together what is due, in order: card reviews, grammar review, mistakes to fix, new words, a script lesson, one new pattern and a story. Finish it and the day is covered.'],
   ['Grade cards honestly', 'Press Again when you forgot, even if it was close. The schedule decides when to show each card from your grades, so true grades mean fewer wasted reviews.'],
   ['Read, and save words as you go', 'Tap any word in a story to see what it means, and save the ones you want to learn. They join your flashcards.'],
-  ['Use Practice for weak spots', 'Listening, shadowing, sound contrasts, verb forms and numbers are there for extra time or for whatever feels shaky.'],
+  ['Use Practice for weak spots', 'Listening, shadowing, sound contrasts, verb forms and numbers are there for extra time or for whatever feels shaky. What you miss in tones, numbers, verb forms and sound drills comes back in Mistakes.'],
   ['Keep the pace steady', 'Each new word adds reviews for weeks, so 5 to 10 new words a day (in Settings) is easier to keep up than a big burst. On a busy day, press Light day for reviews only; your streak stays.'],
 ]
 
@@ -132,6 +132,7 @@ const PROGRESS: [string, string][] = [
   ['Cards spread out', 'A new word comes back the next day, then after a few days, then weeks and months, each time you remember it. The schedule aims for you to remember about 90% of cards when they come due.'],
   ['Recognize first, then produce', 'Once you know a word by sight, a recall card shows its meaning and you type the word. Saying a word is harder than recognizing it, so it comes second.'],
   ['Grammar comes in units', 'Patterns open one at a time, in order. Each one you learn comes back later in grammar review and in the Grammar mix.'],
+  ['Mistakes get fixed', 'An answer you miss in Practice comes back the next day, then after 3, 7 and 16 days. Right every time and it is fixed; another miss starts it over.'],
   ['Stories get harder', 'Today picks the next story that fits what you know, from beginner to elementary to intermediate.'],
   ['Speed gets measured', 'Once you finish a story, a timed re-read tracks how many characters a minute you read, as long as you still answer the meaning checks.'],
   ['Stats show the trend', 'Stats shows how many cards you remember, how your deck is maturing and what is due this week. Today shows your XP for the week.'],

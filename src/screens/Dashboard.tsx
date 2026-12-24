@@ -4,6 +4,7 @@ import { buildToday, newWordsLeft } from '../app/today'
 import { setMastery } from '../core/exercises'
 import { byUnit, dueGrammar, learnedGrammar } from '../core/grammar'
 import { dayKey, visibleStreak } from '../core/progress'
+import { dueSlips, waitingSlips } from '../core/slips'
 import { isLightDay, reviewQueue } from '../core/load'
 import { ProgressBar, Ring, VoiceNotice } from '../ui/kit'
 
@@ -37,6 +38,8 @@ export function Dashboard() {
   const grammarDue = dueGrammar(pack, lang).length
   const units = byUnit(pack)
   const unit = units.find((u) => u.points.some((g) => !lang.grammarCards[g.id])) ?? units[units.length - 1]
+  const mistakes = waitingSlips(pack, lang).length
+  const mistakesDue = dueSlips(pack, lang).length
   const cheer = CHEERS[new Date().getDate() % CHEERS.length]
 
   return (
@@ -106,6 +109,9 @@ export function Dashboard() {
           <section className="grid gap-3 sm:grid-cols-2">
             <Module href="#/read" icon="📖" title="Read" text={`${lang.readingsDone.length}/${pack.readings.length} stories read. Tap any word to look it up and save it.`} />
             <Module href="#/listen" icon="🎧" title="Listening" text="Hear a sentence, then arrange or type it. Text and translation appear only after you check." />
+            {mistakes > 0 && (
+              <Module href="#/mistakes" icon="🩹" title="Mistakes" text={`${mistakesDue ? `${mistakesDue} to fix today` : 'None due today'}, ${mistakes} waiting. Practice answers you missed come back until they stick.`} />
+            )}
             {pack.tones && <Module href="#/tones" icon="🎵" title="Tone trainer" text="Hear it, pick the tone. Singles and pairs." />}
             {pack.sounds && <Module href="#/sounds" icon="🔤" title={pack.sounds.title} text={pack.sounds.description} />}
             <Module href="#/method" icon="💡" title="How it works" text="How to use LangHub, the order to learn in, and the research behind it." />

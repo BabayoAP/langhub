@@ -36,12 +36,25 @@ export interface LangProgress {
   recall: Record<string, StoredCard>
   /** Timed re-reads per story id: characters per minute, oldest first (last 10). */
   fluency: Record<string, number[]>
+  /** Practice answers missed, waiting to come back (F26), keyed by drill and item (see core/slips). */
+  slips: Record<string, Slip>
+  /** Missed answers since got right every time they came back. */
+  slipsFixed: number
   /** Mistakes the learner flagged in the content (F16). */
   reports: Report[]
   /** Texts the learner pasted in (F11), already split into words. */
   texts: MyText[]
   /** Words saved from the dictionary that aren't in the pack's word list. */
   myWords: VocabItem[]
+}
+
+/** A practice answer the learner missed. */
+export interface Slip {
+  /** How many times it has come back and been right since the last miss. */
+  step: number
+  /** Day (YYYY-MM-DD) it comes back. */
+  due: string
+  misses: number
 }
 
 /** A sentence with one word blanked. `s` is a token string; `at` is the blanked token's index. */
@@ -118,7 +131,7 @@ export interface Progress {
 export const MAX_FREEZES = 2
 
 export function emptyLang(): LangProgress {
-  return { cards: {}, chars: {}, grammar: {}, grammarCards: {}, readingsDone: [], newByDay: {}, reviewsByDay: {}, reviewLog: {}, cloze: {}, recall: {}, fluency: {}, reports: [], texts: [], myWords: [] }
+  return { cards: {}, chars: {}, grammar: {}, grammarCards: {}, readingsDone: [], newByDay: {}, reviewsByDay: {}, reviewLog: {}, cloze: {}, recall: {}, fluency: {}, slips: {}, slipsFixed: 0, reports: [], texts: [], myWords: [] }
 }
 
 export function initialProgress(activeLang = 'zh'): Progress {
@@ -136,6 +149,12 @@ export function dayKey(d: Date = new Date()): string {
   const m = String(d.getMonth() + 1).padStart(2, '0')
   const day = String(d.getDate()).padStart(2, '0')
   return `${y}-${m}-${day}`
+}
+
+export function addDays(day: string, n: number): string {
+  const d = new Date(day + 'T00:00:00')
+  d.setDate(d.getDate() + n)
+  return dayKey(d)
 }
 
 export function daysBetween(a: string, b: string): number {

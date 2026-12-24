@@ -3,7 +3,9 @@ import { go } from '../app/router'
 import { useSession } from '../app/session'
 import { useApp } from '../app/store'
 import { checkTyped, kindsFor, NUMBER_KINDS, numberRounds, spoken, typingHint, type NumberItem, type NumberKind, type NumberMode } from '../core/numbers'
+import { numberSlip } from '../core/slips'
 import { AudioButton, CheckBar, Empty, PageTitle, VoiceNotice, Word } from '../ui/kit'
+import { ComesBack } from '../ui/DrillEnd'
 import { Focus } from '../ui/Shell'
 
 const isKind = (k: string | undefined): k is NumberKind => NUMBER_KINDS.some((x) => x.kind === k)
@@ -58,7 +60,7 @@ function Said({ item, className = '' }: { item: NumberItem; className?: string }
 }
 
 export function NumberDrill({ kind, mode }: { kind: string; mode: string }) {
-  const { pack, say, gainXp } = useApp()
+  const { pack, say, gainXp, missed } = useApp()
   const { finish, stop } = useSession()
   const sys = pack.numbers
   const ok = !!sys && isKind(kind) && kindsFor(sys).some((k) => k.kind === kind) && (mode === 'listen' || mode === 'read')
@@ -91,6 +93,7 @@ export function NumberDrill({ kind, mode }: { kind: string; mode: string }) {
           <div className="text-7xl">{meta.icon}</div>
           <h1 className="text-3xl font-black">{score}/{rounds.length} right</h1>
           <p className="font-bold text-mute">+10 XP · {score >= 8 ? 'Numbers are no match for you.' : 'Numbers take practice. Try another round.'}</p>
+          {score < rounds.length && <ComesBack />}
           <button className="btn btn-primary mt-6 min-w-48" onClick={() => finish('/numbers')}>Continue</button>
         </div>
       </Focus>
@@ -99,6 +102,7 @@ export function NumberDrill({ kind, mode }: { kind: string; mode: string }) {
   const check = () => {
     const right = listen ? checkTyped(r.item, typed) : pick === r.answer
     if (right) setScore((s) => s + 1)
+    else missed(numberSlip(sys!, mode as NumberMode, r.item))
     setState(right ? 'right' : 'wrong')
     if (!listen) say(spoken(r.item.reading))
   }

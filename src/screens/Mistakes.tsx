@@ -18,7 +18,7 @@ function dueText(due: string, today: string): string {
 
 /** F26: practice answers you missed, and when each comes back. */
 export function Mistakes() {
-  const { pack, lang, updateLang } = useApp()
+  const { pack, lang, updateLang, show, textLocale } = useApp()
   const today = dayKey()
   const waiting = useMemo(() => waitingSlips(pack, lang), [pack, lang])
   const rows = useMemo(() => waiting.map((x) => ({ ...x, q: questionFor(pack, x.key)! })), [pack, waiting])
@@ -49,7 +49,7 @@ export function Mistakes() {
               <li key={key} className="card flex items-center gap-3 p-4">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline gap-x-3">
-                    <span className="text-xl font-bold">{label.word ? <Word t={label.word} readings={false} /> : <span lang={pack.locale}>{label.text}</span>}</span>
+                    <span className="text-xl font-bold">{label.word ? <span lang={textLocale}>{show(label.word)}</span> : <span lang={pack.locale}>{label.text}</span>}</span>
                     {label.sub && <span className="text-sm font-bold text-mute">{label.sub}</span>}
                   </div>
                   <div className="text-xs font-bold text-mute">
@@ -72,7 +72,7 @@ export function Mistakes() {
         </ul>
       ) : (
         <Empty>
-          Miss something in {practiceNames(pack)} and it will show up here the next day.
+          Miss something in {practiceNames(pack)} and it shows up here, to try again the next day.
         </Empty>
       )}
       <p className="mt-4 text-sm font-semibold text-mute">
@@ -240,7 +240,7 @@ export function MistakeReview({ early = false }: { early?: boolean }) {
         )}
         {state !== 'idle' && (
           <div className="pop mt-5 flex flex-col items-center gap-2 text-center">
-            <Reveal q={q} />
+            <Reveal q={q} center />
             {q.why && <p className="text-sm font-bold text-mute">{q.why}</p>}
           </div>
         )}
@@ -272,10 +272,10 @@ function Label({ label }: { label: FixLabel }): ReactNode {
 }
 
 /** The right answer in full. */
-function Reveal({ q }: { q: FixQuestion }) {
+function Reveal({ q, center = false }: { q: FixQuestion; center?: boolean }) {
   const { word, text, sub } = q.reveal
   return (
-    <div className="flex flex-wrap items-baseline gap-x-3 font-bold">
+    <div className={`flex flex-wrap items-baseline gap-x-3 font-bold ${center ? 'justify-center' : ''}`}>
       {word && <Word t={word} readings className="text-2xl" />}
       {text && <span className="text-lg font-extrabold text-brand-700">{text}</span>}
       {sub && <span className="text-mute">{sub}</span>}

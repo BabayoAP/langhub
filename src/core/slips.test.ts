@@ -132,6 +132,18 @@ describe('mistake questions', () => {
     expect([...played].sort()).toEqual(set.groups[0].map((x) => speechFor(x.w, ja.contrasts!)).sort())
   })
 
+  it('the list names a sound pair with its readings, always in the same order', () => {
+    const label = (id: string, set: number, group: number) => {
+      const pack = getPack(id)
+      const s = pack.contrasts!.sets[set]
+      const labels = [1, 2, 3, 4, 5].map((n) => slipLabel(questionFor(pack, hearSlip(s.id, s.groups[group]), seeded(n * 99))!).text)
+      expect(new Set(labels).size).toBe(1)
+      return labels[0]
+    }
+    expect(label('zh', 0, 0)).toBe('是 shì · 四 sì')
+    expect(label('ko', 0, 0)).toBe('불 bul · 뿔 ppul · 풀 pul')
+  })
+
   it('damaged keys are ignored', () => {
     const zh = getPack('zh')
     for (const k of ['', 'numbers', 'numbers|small|read', 'numbers|small|read|{', 'numbers|small|read|"x"', 'numbers|small|read|null', 'numbers|time|listen|7', 'numbers|time|listen|[13,0]', 'numbers|date|read|[2,30]', 'numbers|counter|read|["no",3]', 'numbers|counter|read|3', 'numbers|small|sing|7', 'verbs|te|x', 'tones|single|妈', 'hear|retroflex|x'])

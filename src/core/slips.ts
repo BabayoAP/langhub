@@ -221,10 +221,17 @@ function numberValue(sys: NumberSystem, kind: NumberKind, json: string): NumberV
   return validValue(sys, kind, v as NumberValue) ? (v as NumberValue) : null
 }
 
+function withReading(w: TokenStr): string {
+  const { text } = parseToken(w)
+  const reading = readingOf(w)
+  return reading === text ? text : `${text} ${reading}`
+}
+
 /** One line for the list of waiting mistakes: the item, without its answer when that would give it away. */
 export function slipLabel(q: FixQuestion): { word?: TokenStr; text?: string; sub?: string } {
   if (q.typed) return { word: q.reveal.word, sub: q.typed.item.figure }
   if (q.prompt) return q.prompt.word ? { word: q.prompt.word, sub: q.prompt.sub } : { text: q.prompt.text }
-  if (q.drill === 'Hear the difference') return { text: q.options.map((o) => ('word' in o.label ? readingOf(o.label.word) : '')).join(' · ') }
+  // Sound pairs, in the pack's order (the question shuffles them): 是 shì · 四 sì.
+  if (q.key.startsWith('hear|')) return { text: q.key.split('|')[2].split('/').map(withReading).join(' · ') }
   return { word: q.reveal.word, sub: q.reveal.text }
 }

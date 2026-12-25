@@ -116,7 +116,7 @@ export function Shell({ route, children }: { route: string[]; children: ReactNod
   const current = '/' + (route[0] ?? '')
   return (
     <div className="min-h-screen pb-24 md:pb-8 md:pl-60">
-      <aside className="fixed inset-y-0 left-0 z-10 hidden w-60 flex-col gap-1 overflow-y-auto border-r-2 border-line bg-surface px-4 py-6 md:flex">
+      <aside className="fixed inset-y-0 left-0 z-10 hidden w-60 flex-col gap-1 overflow-y-auto [scrollbar-width:none] border-r-2 border-line bg-surface px-4 py-6 md:flex">
         <a href="#/" className="mb-5 px-3 text-3xl font-black tracking-tight text-brand-500">langhub</a>
         {sections.map((sec) => (
           <div key={sec.title} className="mb-3">

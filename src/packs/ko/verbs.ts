@@ -20,12 +20,14 @@ export const KO_VERB_CLASS: Record<string, Cls> = {
   듣다: 'verb', 말하다: 'verb', 일하다: 'verb', 주다: 'verb', 앉다: 'verb', 일어나다: 'verb', 살다: 'verb', 알다: 'verb',
   운동하다: 'verb', 싸다: 'adj', 비싸다: 'adj', 맵다: 'adj', 어렵다: 'adj', 쉽다: 'adj', 쉬다: 'verb', 괜찮다: 'adj',
   물어보다: 'verb', 만들다: 'verb', 노래하다: 'verb', 따뜻하다: 'adj', 빌리다: 'verb', 아프다: 'adj', 달리다: 'verb',
+  닫다: 'verb', 열다: 'verb', 입다: 'verb', 요리하다: 'verb', 가르치다: 'verb', 기다리다: 'verb', 전화하다: 'verb',
+  길다: 'adj', 짧다: 'adj', 높다: 'adj', 멀다: 'adj', 가깝다: 'adj',
 }
-/** Not drilled: 싶다 only follows -고, and 감사합니다/죄송합니다 are set phrases. */
-export const KO_NOT_DRILLED = ['싶다', '감사합니다', '죄송합니다']
+/** Not drilled: 싶다 only follows -고, 감사합니다/죄송합니다 are set phrases, and 바다 is a noun. */
+export const KO_NOT_DRILLED = ['싶다', '감사합니다', '죄송합니다', '바다']
 
 /** ㅂ-irregular stems: ㅂ becomes 우 before a vowel (덥다 → 더워요). */
-const B_IRREGULAR = new Set(['덥', '춥', '맵', '어렵', '쉽'])
+const B_IRREGULAR = new Set(['덥', '춥', '맵', '어렵', '쉽', '가깝'])
 /** ㄷ-irregular stems: ㄷ becomes ㄹ before a vowel (듣다 → 들어요). */
 const D_IRREGULAR = new Set(['듣'])
 

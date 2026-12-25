@@ -1,3 +1,4 @@
+import { withExamples } from '../../core/lookup'
 import { toHiragana, toRomaji } from 'wanakana'
 import type { LanguagePack } from '../../core/types'
 import { JA_PATH } from './path'
@@ -5,6 +6,7 @@ import { JA_INFO } from './info'
 import accents from './accents.json'
 import { jaDictionary } from './dict'
 import { GLOSSARY, GRAMMAR, GRAMMAR_UNITS, READINGS, VOCAB } from './content'
+import { JA_EXAMPLES, JA_HELPER_USES } from './examples'
 import { kanaGrid, kanaRows } from './kana'
 import { KANJI } from './kanji'
 import { JA_NUMBERS } from './numbers'
@@ -47,7 +49,8 @@ export const ja: LanguagePack = {
   numbers: JA_NUMBERS,
   contrasts: JA_CONTRASTS,
   verbForms: JA_VERB_FORMS,
-  vocab: VOCAB,
+  vocab: withExamples(VOCAB, JA_EXAMPLES),
+  helperUses: JA_HELPER_USES,
   glossary: GLOSSARY,
   grammar: GRAMMAR,
   grammarUnits: GRAMMAR_UNITS,

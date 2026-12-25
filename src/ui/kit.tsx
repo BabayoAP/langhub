@@ -38,13 +38,13 @@ export function Word({ t, className = '', readings }: { t: Token | string; class
   )
 }
 
-/** A sentence; tokens are tappable when onTap is given. */
-export function Sentence({ s, onTap, active, className = '' }: { s: string; onTap?: (t: Token, i: number) => void; active?: string; className?: string }) {
+/** A sentence; tokens are tappable when onTap is given. `mark` highlights the token at that index. */
+export function Sentence({ s, onTap, active, mark, className = '' }: { s: string; onTap?: (t: Token, i: number) => void; active?: string; mark?: number; className?: string }) {
   const { pack } = useApp()
   const toks = parseSentence(s)
   const word = (t: Token, i: number) =>
     t.punct || !onTap ? (
-      <Word key={i} t={t} className={t.punct ? '' : 'mx-[1px]'} />
+      <Word key={i} t={t} className={t.punct ? '' : i === mark ? 'mx-[1px] rounded-lg bg-brand-200 px-1' : 'mx-[1px]'} />
     ) : (
       <button
         key={i}

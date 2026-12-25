@@ -1,7 +1,9 @@
+import { withExamples } from '../../core/lookup'
 import type { LanguagePack } from '../../core/types'
 import { KO_PATH } from './path'
 import { KO_INFO } from './info'
 import { GLOSSARY, GRAMMAR, GRAMMAR_UNITS, READINGS, SOUNDS, VOCAB } from './content'
+import { KO_EXAMPLES, KO_HELPER_USES } from './examples'
 import { BUILDER, SOUND_SHIFTS } from './blocks'
 import { HANGUL_SETS } from './hangul'
 import { KO_NUMBERS } from './numbers'
@@ -21,7 +23,8 @@ export const ko: LanguagePack = {
   numbers: KO_NUMBERS,
   contrasts: KO_CONTRASTS,
   verbForms: KO_VERB_FORMS,
-  vocab: VOCAB,
+  vocab: withExamples(VOCAB, KO_EXAMPLES),
+  helperUses: KO_HELPER_USES,
   glossary: GLOSSARY,
   grammar: GRAMMAR,
   grammarUnits: GRAMMAR_UNITS,

@@ -26,6 +26,9 @@ localStorage only, static deploy. PRD: `docs/02-prd.md`.
   (`src/core/contrasts.test.ts` checks the one-sound difference).
 - Changed a pack's `path.ts`: every `where` route and `scripts` id must exist in that pack
   (`src/packs/packs.test.ts`).
+- Added a word: it needs a sentence. If no grammar point or story uses it, write one in the pack's `examples.ts`
+  with course words only; if a grammar pattern uses it as a helper, add that to `HELPER_USES`
+  (`src/core/examples.test.ts` checks both).
 - Added a Practice drill: give it a key and a `questionFor` case in `src/core/slips.ts` and call `missed(key)`
   on a wrong answer, so its mistakes come back. Don't change existing keys: they are in people's saves.
 - Data sources (CC-CEDICT, JMdict, KanjiVG, hanzi-writer-data, Kanjium) stay credited on the

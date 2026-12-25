@@ -208,6 +208,7 @@ export const GLOSSARY: Record<string, string> = {
   말다: 'to stop, not do (-지 마세요 = please don’t)', 같다: 'to be like; to seem (감기 같아요 = I think it’s a cold)',
   민수: 'Minsu (a name)',
   그리고: 'and, and then',
+  이: 'this (before a noun)', 명: 'counter for people', 시: 'o’clock',
   만나서: 'on meeting (you)',
   반갑습니다: 'I am glad (formal)',
   안녕하세요: 'hello',

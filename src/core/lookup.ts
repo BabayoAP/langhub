@@ -1,6 +1,6 @@
 import { parseSentence, parseToken, type Token } from './tokens'
 import type { LangProgress } from './progress'
-import type { DictEntry, LanguagePack, VocabItem } from './types'
+import type { DictEntry, ExampleSentences, LanguagePack, VocabItem } from './types'
 
 export interface Entry {
   /** Vocab id when the word is a study card. */
@@ -11,6 +11,14 @@ export interface Entry {
   vocab?: VocabItem
   /** Dictionary entries (pasted texts), best first. */
   dict?: DictEntry[]
+}
+
+/** The word list with the pack's extra example sentences filled in. */
+export function withExamples(vocab: VocabItem[], extra: ExampleSentences): VocabItem[] {
+  return vocab.map((v) => {
+    const e = extra[parseToken(v.w).text]
+    return e ? { ...v, ex: e[0], exEn: e[1] } : v
+  })
 }
 
 export const vocabId = (v: VocabItem) => parseToken(v.w).text

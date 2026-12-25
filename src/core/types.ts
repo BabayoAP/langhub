@@ -51,6 +51,13 @@ export interface VocabItem {
   pos?: string
 }
 
+/** Sentences for words no grammar point or story uses, by word: [sentence, translation] (F27). */
+export type ExampleSentences = Record<string, [SentenceStr, string]>
+
+/** Uses of a word that don't show its card's meaning, like 在 before a verb or Japanese いる after a て-form.
+ *  Tested on the plain words before and after it, joined by spaces; a sentence that matches isn't borrowed for the card. */
+export type HelperUses = Record<string, { before?: RegExp; after?: RegExp }>
+
 export interface GrammarExercise {
   /** Correct sentence; its non-punctuation tokens become tiles. */
   s: SentenceStr
@@ -343,6 +350,8 @@ export interface LanguagePack {
   contrasts?: ContrastSystem
   verbForms?: VerbFormSystem
   vocab: VocabItem[]
+  /** Which uses of a word not to borrow as its card's example (F27). */
+  helperUses?: HelperUses
   /** Words that appear in readings but aren't study cards (particles etc.). */
   glossary?: Record<string, string>
   grammar: GrammarPoint[]

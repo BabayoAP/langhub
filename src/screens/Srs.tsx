@@ -8,6 +8,7 @@ import { dayKey, type ClozeCard } from '../core/progress'
 import { logReview } from '../core/stats'
 import { CLOZE_PREFIX } from '../core/cloze'
 import { checkRecall, maybeAddRecall, RECALL_PREFIX } from '../core/recall'
+import { exampleFor } from '../core/examples'
 import { checkTyped } from '../core/grammar'
 import { countReview, isLeech, LEECH_LAPSES, reviewQueue } from '../core/load'
 import { GRADES, formatInterval, newCard, previewIntervals, review } from '../core/srs'
@@ -16,24 +17,25 @@ import type { VocabItem } from '../core/types'
 import { AccentReading, AudioButton, Empty, PageTitle, ReportButton, Sentence, VoiceNotice, Word } from '../ui/kit'
 import { Focus, Shell } from '../ui/Shell'
 
-/** Card face shared by review and learn. */
-function CardBack({ v }: { v: VocabItem }) {
-  const { pack } = useApp()
+/** Card face shared by review and learn. `turn` is how often the card was reviewed: the example sentence changes with it (F27). */
+function CardBack({ v, turn = 0 }: { v: VocabItem; turn?: number }) {
+  const { pack, lang } = useApp()
   const t = parseToken(v.w)
+  const ex = exampleFor(pack, v, (id) => !!lang.cards[id], turn)
   return (
     <div className="pop flex flex-col items-center gap-3 text-center">
       <AccentReading text={t.text} reading={t.reading} className="text-2xl font-black text-brand-700" />
       {pack.romanize && t.reading !== t.text && <div className="-mt-2 text-sm font-bold text-mute">{pack.romanize(t.reading)}</div>}
       <div className="text-xl font-bold">{v.m}</div>
       <ReportButton text={v.w} where="Word card" />
-      {v.ex && (
+      {ex && (
         <div className="mt-2 w-full rounded-2xl bg-gray-50 p-4">
           <div className="flex items-center justify-center gap-2 text-xl">
-            <Sentence s={v.ex} />
-            <AudioButton size="sm" text={parseSentenceText(v.ex, pack.spaced)} />
+            <Sentence s={ex.s} mark={ex.at} />
+            <AudioButton size="sm" text={parseSentenceText(ex.s, pack.spaced)} />
           </div>
-          <div className="font-semibold text-mute">{v.exEn}</div>
-          <ReportButton text={v.ex} where={`Example: ${t.text}`} />
+          {ex.en && <div className="font-semibold text-mute">{ex.en}</div>}
+          <ReportButton text={ex.s} where={`Example: ${t.text}`} />
         </div>
       )}
     </div>
@@ -78,7 +80,7 @@ function ClozeFace({ c, flipped, typed, setTyped, reveal }: { c: ClozeCard; flip
 }
 
 /** Recall card (F8): the meaning is shown, the learner types the word. */
-function RecallFace({ v, flipped, typed, setTyped, reveal }: { v: VocabItem; flipped: boolean; typed: string; setTyped: (s: string) => void; reveal: () => void }) {
+function RecallFace({ v, turn, flipped, typed, setTyped, reveal }: { v: VocabItem; turn: number; flipped: boolean; typed: string; setTyped: (s: string) => void; reveal: () => void }) {
   const { pack, textLocale } = useApp()
   const t = parseToken(v.w)
   const res = flipped ? checkRecall(pack, t, typed) : 'none'
@@ -92,7 +94,7 @@ function RecallFace({ v, flipped, typed, setTyped, reveal }: { v: VocabItem; fli
           </div>
         )}
         <Word t={v.w} readings={false} className="text-5xl font-bold" />
-        <CardBack v={v} />
+        <CardBack v={v} turn={turn} />
       </div>
     )
   return (
@@ -216,11 +218,11 @@ export function Review() {
         {clozeCard ? (
           <ClozeFace c={clozeCard} flipped={flipped} typed={typed} setTyped={setTyped} reveal={() => setFlipped(true)} />
         ) : v && recallId ? (
-          <RecallFace v={v} flipped={flipped} typed={typed} setTyped={setTyped} reveal={() => setFlipped(true)} />
+          <RecallFace v={v} turn={card.reps} flipped={flipped} typed={typed} setTyped={setTyped} reveal={() => setFlipped(true)} />
         ) : v ? (
           <>
             <Word t={v.w} readings={false} className="text-6xl font-bold" />
-            {flipped ? <CardBack v={v} /> : <div className="font-bold text-mute">Recall the reading and meaning, then flip.</div>}
+            {flipped ? <CardBack v={v} turn={card.reps} /> : <div className="font-bold text-mute">Recall the reading and meaning, then flip.</div>}
           </>
         ) : null}
       </div>

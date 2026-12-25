@@ -1,9 +1,11 @@
+import { withExamples } from '../../core/lookup'
 import type { LanguagePack } from '../../core/types'
 import { ZH_PATH } from './path'
 import { ZH_INFO } from './info'
 import { markSyllable, zhDictionary } from './dict'
 import { ZH_TONE_CHANGES } from './toneChanges'
 import { GLOSSARY, GRAMMAR, GRAMMAR_UNITS, READINGS, SOUNDS, TONES, TRAD, VOCAB } from './content'
+import { ZH_EXAMPLES, ZH_HELPER_USES } from './examples'
 import { HANZI } from './hanzi'
 import { ZH_NUMBERS } from './numbers'
 import { ZH_CONTRASTS } from './contrasts'
@@ -27,7 +29,8 @@ export const zh: LanguagePack = {
   tones: { ...TONES, changes: ZH_TONE_CHANGES },
   numbers: ZH_NUMBERS,
   contrasts: ZH_CONTRASTS,
-  vocab: VOCAB,
+  vocab: withExamples(VOCAB, ZH_EXAMPLES),
+  helperUses: ZH_HELPER_USES,
   glossary: GLOSSARY,
   grammar: GRAMMAR,
   grammarUnits: GRAMMAR_UNITS,

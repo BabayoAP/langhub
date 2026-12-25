@@ -5,6 +5,7 @@
 // it has one (as for words saved from pasted texts).
 
 import { findWord } from './byotext'
+import { exampleFor } from './examples'
 import { deckIndex, vocabId } from './lookup'
 import type { LangProgress } from './progress'
 import { parseToken, sentenceText } from './tokens'
@@ -136,7 +137,8 @@ export function deckToAnki(pack: LanguagePack, lang: LangProgress): string {
   for (const [id, v] of deckIndex(pack, lang)) {
     if (!lang.cards[id]) continue
     const t = parseToken(v.w)
-    const ex = v.ex ? `${sentenceText(v.ex, undefined, pack.spaced)}${v.exEn ? ` (${v.exEn})` : ''}` : ''
+    const e = exampleFor(pack, v, (x) => !!lang.cards[x])
+    const ex = e ? `${sentenceText(e.s, undefined, pack.spaced)}${e.en ? ` (${e.en})` : ''}` : ''
     const back = [t.reading !== t.text ? t.reading : '', v.m, ex].filter(Boolean).join(' · ')
     rows.push([tsv(t.text), tsv(back)].join('\t'))
   }
